@@ -1,11 +1,22 @@
 \subsubsection{Subproceso 3.B: Confirmaci\'on y Registro Transaccional Oficial}
 
-% TODO: Describir e insertar el modelo BPMN TO BE (en Bizagi) del subproceso propuesto.
-\textit{[Pendiente: Adjuntar el modelo BPMN TO BE del Subproceso 3.B.]}
+El modelo TO BE conserva el orden can\'onico del proceso y automatiza sus puntos cr\'iticos. El flujo inicia cuando la DIRCE recibe la pre-ficha aprobada del Subproceso 3.A y la valida en autom\'atico (aprobaci\'on autom\'atica, TUPA PA5400954D)~\cite{tupa2024}. El asiento en el SIGA y la generaci\'on del Reporte de Matr\'icula ocurren sin digitaci\'on manual. La figura~\ref{fig:tobe_3b_bpmn} muestra el modelo con carriles por actor.
 
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.9\textwidth]{tobe_subproceso_3b_bpmn.png}
-%     \caption{Modelo BPMN (TO BE) del Subproceso 3.B}
-%     \label{fig:tobe_3b_bpmn}
-% \end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{tobe_subproceso_3b_bpmn.png}
+    \caption{Modelo BPMN (TO BE) del Subproceso 3.B}
+    \label{fig:tobe_3b_bpmn}
+\end{figure}
+
+La modificaci\'on de la matr\'icula deja de ser un tr\'amite externo. La Oficina de Estad\'istica de la Facultad cuenta con un perfil de edici\'on acotada para registrar ajustes de horario y de carga dentro de las reglas del cierre. Cada cambio queda con trazabilidad de autor y de resoluci\'on, lo que responde al problema P1 del diagn\'ostico.
+
+El visado se convierte en una revisi\'on en l\'inea. El sistema valida los campos antes de la revisi\'on humana y el bucle de observaci\'on se resuelve con correcci\'on en l\'inea. El visado electr\'onico mantiene la validez jur\'idica del documento y reduce el reproceso que hoy satura a Estad\'istica.
+
+El cierre pasa de aviso a verificaci\'on conjunta (Art.~78\textdegree{}~\cite{reglamento2022}). El sistema cruza los archivos digitales remitidos con lo registrado en el SIGA y genera un acta digital. Las observaciones vuelven a la Facultad antes de que el padr\'on se considere definitivo.
+
+Los padrones de clase se generan autom\'aticamente desde el registro. Los docentes acceden al padr\'on de su asignatura el primer d\'ia h\'abil de la segunda semana, tal como exige el Reglamento. El desfase de n\'ominas de la primera semana desaparece porque las rectificaciones tard\'ias ya est\'an en el registro.
+
+El reporte externo se transmite con validaci\'on previa de campos a SUNEDU y MINEDU dentro del plazo legal de veinte d\'ias (Art.~79\textdegree{})~\cite{reglamento2022}. La transmisi\'on autom\'atica elimina las extracciones manuales que hoy generan las observaciones del padr\'on global.
+
+Tras el cierre, la DIRCE pone el registro, las Boletas y el SIGA actualizado a disposici\'on de las Facultades en hasta diez d\'ias h\'abiles (Art.~80\textdegree{}). El estudiante consulta y descarga su Boleta visada desde el SIGA, sin filas ni esperas adicionales. El proceso culmina con la matr\'icula oficializada.
