@@ -19,7 +19,8 @@ permissions:
   contents: write
   pull-requests: write
 
-jobs:detect-changes:
+jobs:
+  detect-changes:
     name: Detectar proyectos modificados
     runs-on: ubuntu-latest
     if: ${{ github.event_name != 'pull_request' || github.event.action != 'closed' }}
