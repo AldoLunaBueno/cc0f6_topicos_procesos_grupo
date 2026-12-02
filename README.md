@@ -83,12 +83,45 @@ trabajo_grupal/
     │   └── 09_actividades/               # actividades_subproceso_{1,2,3a,3b}.tex
     │
     ├── 04_levantamiento_informacion.tex  # Sección 4: Levantamiento de Información
-    └── 04_levantamiento_informacion/
-        ├── 01_tecnica_utilizada/         # tecnica_subproceso_{1,2,3a,3b}.tex
-        ├── 02_instrumento_utilizado/     # instrumento_subproceso_{1,2,3a,3b}.tex
-        ├── 03_fuentes_consultadas/       # fuentes_subproceso_{1,2,3a,3b}.tex
-        ├── 04_resultados/                # resultados_subproceso_{1,2,3a,3b}.tex
-        └── 05_evidencias/                # evidencias_subproceso_{1,2,3a,3b}.tex
+    ├── 04_levantamiento_informacion/
+    │   ├── 01_tecnica_utilizada/         # tecnica_subproceso_{1,2,3a,3b}.tex
+    │   ├── 02_instrumento_utilizado/     # instrumento_subproceso_{1,2,3a,3b}.tex
+    │   ├── 03_fuentes_consultadas/       # fuentes_subproceso_{1,2,3a,3b}.tex
+    │   ├── 04_resultados/                # resultados_subproceso_{1,2,3a,3b}.tex
+    │   └── 05_evidencias/                # evidencias_subproceso_{1,2,3a,3b}.tex
+    │
+    ├── 05_proceso_asis.tex               # Sección 5: Proceso AS IS
+    ├── 05_proceso_asis/
+    │   ├── 01_diagrama_flujo/            # diagrama_flujo_subproceso_{1,2,3a,3b}.tex
+    │   ├── 02_modelo_bpmn/               # bpmn_subproceso_{1,2,3a,3b}.tex
+    │   └── 03_explicacion/               # explicacion_subproceso_{1,2,3a,3b}.tex
+    │
+    ├── 06_diagnostico.tex                # Sección 6: Diagnóstico (N.º 9 de la guía)
+    ├── 06_diagnostico/
+    │   ├── 01_problemas/                 # problemas_subproceso_{1,2,3a,3b}.tex
+    │   ├── 02_causas/                    # causas_subproceso_{1,2,3a,3b}.tex
+    │   ├── 03_consecuencias/             # consecuencias_subproceso_{1,2,3a,3b}.tex
+    │   ├── 04_actividades_criticas/      # actividades_criticas_subproceso_{1,2,3a,3b}.tex
+    │   └── 05_oportunidades_mejora/      # oportunidades_mejora_subproceso_{1,2,3a,3b}.tex
+    │
+    ├── 07_proceso_tobe.tex               # Sección 7: Proceso TO BE (N.º 10 de la guía)
+    ├── 07_proceso_tobe/
+    │   ├── 01_propuesta_mejora/          # propuesta_mejora_subproceso_{1,2,3a,3b}.tex
+    │   ├── 02_modelo_bpmn/               # bpmn_tobe_subproceso_{1,2,3a,3b}.tex
+    │   ├── 03_comparacion_asis_tobe/     # comparacion_subproceso_{1,2,3a,3b}.tex
+    │   └── 04_beneficios_esperados/      # beneficios_subproceso_{1,2,3a,3b}.tex
+    │
+    ├── 08_sistema_propuesto.tex          # Sección 8: Sistema Propuesto (N.º 11 de la guía)
+    ├── 08_sistema_propuesto/
+    │   ├── 01_objetivo.tex               # Transversal
+    │   ├── 02_usuarios_y_roles.tex       # Transversal
+    │   ├── 03_modulos.tex                # Transversal
+    │   ├── 04_requerimientos_funcionales/# rf_subproceso_{1,2,3a,3b}.tex
+    │   ├── 05_requerimientos_no_funcionales.tex # Transversal
+    │   ├── 06_casos_de_uso/              # casos_uso_subproceso_{1,2,3a,3b}.tex
+    │   └── 07_historias_usuario/         # historias_usuario_subproceso_{1,2,3a,3b}.tex
+    │
+    └── 99_referencias.tex                # Referencias bibliográficas
 ```
 
 ---
@@ -129,6 +162,6 @@ Dentro de cada archivo encontrarás:
 
 ## 4. Recomendaciones al editar y subir cambios
 
-- **No modifiques `main.tex` ni los archivos principales de sección (`02_organizacion.tex`, `03_subproceso_seleccionado.tex`, `04_levantamiento_informacion.tex`)** a menos que sea estrictamente necesario, ya que estos archivos ya importan automáticamente todos los subarchivos mediante `\input{...}`.
+- **No modifiques `main.tex` ni los archivos principales de sección (`02_organizacion.tex`, `03_subproceso_seleccionado.tex`, `04_levantamiento_informacion.tex`, `05_proceso_asis.tex`, `06_diagnostico.tex`, `07_proceso_tobe.tex`, `08_sistema_propuesto.tex`)** a menos que sea estrictamente necesario, ya que estos archivos ya importan automáticamente todos los subarchivos mediante `\input{...}`.
 - Si necesitas agregar imágenes para tus evidencias o diagramas, guárdalas en `trabajo_grupal/images/` con un nombre identificable (por ejemplo, `evidencia_subproceso_2_portal.png`).
 - Antes de hacer `git commit` y `git push`, verifica que solo estés agregando tus archivos correspondientes (`git status`) y que el documento compile sin errores de LaTeX.
