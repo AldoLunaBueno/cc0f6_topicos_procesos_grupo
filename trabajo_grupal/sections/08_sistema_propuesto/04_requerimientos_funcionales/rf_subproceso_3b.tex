@@ -1,14 +1,23 @@
 \subsubsection{Subproceso 3.B: Confirmaci\'on y Registro Transaccional Oficial}
 
-% TODO: Listar los requerimientos funcionales que debe realizar el sistema para este subproceso (registrar, consultar, calcular, validar, modificar, etc.).
-\textit{[Pendiente: Completar el catálogo de requerimientos funcionales del Subproceso 3.B.]}
+El cat\'alogo de requerimientos responde directamente a los problemas P1 a P5 del diagn\'ostico. Cada requerimiento se asocia al m\'odulo del sistema que lo implementa. La tabla~\ref{tab:rf_3b} presenta el cat\'alogo del subproceso.
 
-% \begin{table}[H]
-% \centering
-% \begin{tabular}{|l|l|p{8.5cm}|}
-% \hline
-% \textbf{Código} & \textbf{Módulo} & \textbf{Requerimiento funcional} \\ \hline
-% RF01 & ... & ... \\ \hline
-% \end{tabular}
-% \caption{Requerimientos funcionales del Subproceso 3.B}
-% \end{table}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|p{8.5cm}|}
+\hline
+\textbf{Código} & \textbf{Módulo} & \textbf{Requerimiento funcional} \\ \hline
+RF01 & Registro de Matrícula & Registrar autom\'aticamente en el SIGA la matr\'icula aprobada por el Subproceso 3.A, con la validaci\'on de la pre-ficha. \\ \hline
+RF02 & Registro de Matrícula & Generar el Reporte de Matr\'icula por estudiante a partir del registro \'unico. \\ \hline
+RF03 & Gestión de Modificaciones & Registrar los ajustes de horario y de carga enviados por la Facultad con su perfil de edici\'on acotada. \\ \hline
+RF04 & Gestión de Modificaciones & Mantener la trazabilidad de cada ajuste con autor, resoluci\'on y fecha. \\ \hline
+RF05 & Cierre y Verificación & Ejecutar el cierre por Facultad con cruce autom\'atico de los archivos digitales y generaci\'on del acta digital. \\ \hline
+RF06 & Cierre y Verificación & Registrar el visado electr\'onico del Reporte y la Boleta tras la validaci\'on previa de campos. \\ \hline
+RF07 & Emisión de Documentos & Emitir la Boleta de Matr\'icula oficial y habilitar su descarga por el estudiante. \\ \hline
+RF08 & Padrones & Generar y publicar los padrones por asignatura y secci\'on para los docentes. \\ \hline
+RF09 & Reportes Externos & Generar y transmitir el padr\'on nacional a SUNEDU y MINEDU con validaci\'on de campos previa. \\ \hline
+RF10 & Reportes Externos & Poner a disposici\'on de las Facultades el registro, las Boletas y el SIGA actualizado tras el cierre. \\ \hline
+\end{tabular}
+\caption{Requerimientos funcionales del Subproceso 3.B}
+\label{tab:rf_3b}
+\end{table}

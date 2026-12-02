@@ -1,0 +1,53 @@
+@startuml casos_uso_subproceso_3b
+title Casos de Uso - Subproceso 3.B: Confirmación y Registro Oficial
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam ArrowColor #333333
+skinparam ActorBorderColor #333333
+skinparam UsecaseBorderColor #333333
+skinparam UsecaseBackgroundColor #FFFFFF
+skinparam dpi 100
+skinparam UsecaseFontSize 12
+skinparam ActorFontSize 12
+
+actor "Estudiante" as Estudiante
+actor "Docente de\nAsignatura" as Docente
+actor "Usuario\nInstitucional" as Inst
+actor "SUNEDU /\nMINEDU" as Estado
+
+Inst <|-- "Oficina de Estadística\nde la Facultad"
+Inst <|-- "Personal de la\nDIRCE"
+
+rectangle "Sistema de Información de Matrícula Regular (SIGA)" {
+  usecase "UC01\nRegistrar la matrícula\nen el SIGA" as UC01
+  usecase "UC02\nValidar la pre-ficha\naprobada" as UC02
+  usecase "UC03\nModificar la matrícula\ncon perfil acotado" as UC03
+  usecase "UC04\nValidar las reglas\ndel cierre" as UC04
+  usecase "UC05\nTramitar la resolución\nextemporánea" as UC05
+  usecase "UC06\nVisar el Reporte\ny la Boleta" as UC06
+  usecase "UC07\nVerificar los campos\nen línea" as UC07
+  usecase "UC08\nCerrar la matrícula\npor Facultad" as UC08
+  usecase "UC09\nCruzar los archivos\ndigitales" as UC09
+  usecase "UC10\nGenerar los padrones\nde clase" as UC10
+  usecase "UC11\nConsultar el padrón\nde la asignatura" as UC11
+  usecase "UC12\nTransmitir el padrón\nnacional" as UC12
+  usecase "UC13\nDescargar la Boleta\nde Matrícula visada" as UC13
+}
+
+"Personal de la\nDIRCE" --> UC01
+UC01 ..> UC02 : <<include>>
+"Oficina de Estadística\nde la Facultad" --> UC03
+UC03 ..> UC04 : <<include>>
+UC05 ..> UC03 : <<extend>>
+"Oficina de Estadística\nde la Facultad" --> UC06
+UC06 ..> UC07 : <<include>>
+"Oficina de Estadística\nde la Facultad" --> UC08
+UC08 ..> UC09 : <<include>>
+"Personal de la\nDIRCE" --> UC10
+"Personal de la\nDIRCE" --> UC12
+Estado --> UC12
+Docente --> UC11
+Estudiante --> UC13
+UC12 ..> UC10 : <<include>>
+@enduml

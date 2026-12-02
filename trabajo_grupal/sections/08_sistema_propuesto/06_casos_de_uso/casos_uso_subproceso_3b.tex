@@ -1,11 +1,16 @@
 \subsubsection{Subproceso 3.B: Confirmaci\'on y Registro Transaccional Oficial}
 
-% TODO: Representar los casos de uso (actores, interacciones y relaciones <<include>>, <<extend>>, generalización) correspondientes a este subproceso.
-\textit{[Pendiente: Adjuntar el diagrama y descripción de casos de uso del Subproceso 3.B.]}
+El diagrama de casos de uso cubre el ciclo completo de la confirmaci\'on y el registro oficial dentro del SIGA. Act\'uan el estudiante, los docentes de asignatura, la Oficina de Estad\'istica de la Facultad, el personal de la DIRCE y los organismos SUNEDU y MINEDU. La figura~\ref{fig:casos_uso_3b} muestra el modelo.
 
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.9\textwidth]{casos_uso_subproceso_3b.png}
-%     \caption{Diagrama de casos de uso del Subproceso 3.B}
-%     \label{fig:cu_3b}
-% \end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{casos_uso_subproceso_3b.png}
+    \caption{Diagrama de casos de uso del Subproceso 3.B}
+    \label{fig:casos_uso_3b}
+\end{figure}
+
+Los usuarios internos comparten el perfil de Usuario Institucional. La Oficina de Estad\'istica de la Facultad registra ajustes con su perfil acotado, visa documentos y ejecuta el cierre. El personal de la DIRCE registra la matr\'icula, genera los padrones y transmite el padr\'on nacional.
+
+Las validaciones se modelan con inclusiones. Registrar la matr\'icula incluye validar la pre-ficha (UC01, UC02). Modificar la matr\'icula incluye validar las reglas del cierre (UC03, UC04). Visar el Reporte y la Boleta incluye la verificaci\'on de campos en l\'inea (UC06, UC07). El cierre por Facultad incluye el cruce de los archivos digitales (UC08, UC09). La transmisi\'on del padr\'on nacional incluye su generaci\'on (UC12, UC10).
+
+La resoluci\'on extempor\'anea extiende la modificaci\'on de la matr\'icula (UC05, UC03). Este caso de uso representa los cambios posteriores al cierre, que contin\'uan requiriendo resoluci\'on decanal o rectoral conforme al Reglamento.
