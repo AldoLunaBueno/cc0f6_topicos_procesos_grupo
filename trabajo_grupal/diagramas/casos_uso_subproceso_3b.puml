@@ -1,5 +1,5 @@
 @startuml casos_uso_subproceso_3b
-title Casos de Uso - Subproceso 3.B: Confirmación y Registro Oficial
+title Casos de Uso - Subproceso 3.B: Confirmación y Registro Transaccional Oficial
 left to right direction
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
@@ -33,6 +33,8 @@ rectangle "Sistema de Información de Matrícula Regular (SIGA)" {
   usecase "UC11\nConsultar el padrón\nde la asignatura" as UC11
   usecase "UC12\nTransmitir el padrón\nnacional" as UC12
   usecase "UC13\nDescargar la Boleta\nde Matrícula visada" as UC13
+  usecase "UC14\nConsultar el estado\nde la matrícula" as UC14
+  usecase "UC15\nConsultar la bitácora\nde modificaciones" as UC15
 }
 
 "Personal de la\nDIRCE" --> UC01
@@ -46,8 +48,10 @@ UC06 ..> UC07 : <<include>>
 UC08 ..> UC09 : <<include>>
 "Personal de la\nDIRCE" --> UC10
 "Personal de la\nDIRCE" --> UC12
-Estado --> UC12
+UC12 -- Estado
 Docente --> UC11
 Estudiante --> UC13
+Estudiante --> UC14
+"Personal de la\nDIRCE" --> UC15
 UC12 ..> UC10 : <<include>>
 @enduml

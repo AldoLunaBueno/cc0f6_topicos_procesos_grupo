@@ -38,20 +38,20 @@ note right
   la revisión manual secuencial
 end note
 
-|Dirección de Registro\nCentral y Estadística (DIRCE)|
-:Ejecuta el cierre de matrícula con
+|Oficina de Estadística de la Facultad|
+:Prepara el cierre de matrícula con
 cruce automático de los archivos
 digitales y genera el acta digital
 (verificación conjunta, Art. 78°);
 if (¿Cruce conforme?) then (no)
-  :Devuelve las observaciones
-  a la Facultad para subsanar;
-  |Oficina de Estadística de la Facultad|
-  :Subsana las observaciones
-  y reenvía el archivo digital;
-  |Dirección de Registro\nCentral y Estadística (DIRCE)|
+  :Subsana las observaciones y
+  regenera el acta digital;
 else (sí)
 endif
+:Remite el archivo digital de
+consolidación y el acta a la DIRCE;
+
+|Dirección de Registro\nCentral y Estadística (DIRCE)|
 :Genera los padrones de clase
 automáticamente desde el registro;
 
