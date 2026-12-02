@@ -1,7 +1,93 @@
 \subsubsection{Subproceso 2: Selecci\'on y Registro de Cursos}
 
 % TODO: Listar los requerimientos funcionales que debe realizar el sistema para este subproceso (registrar, consultar, calcular, validar, modificar, etc.).
-\textit{[Pendiente: Completar el catálogo de requerimientos funcionales del Subproceso 2.]}
+\textit{[\subsection*{Requerimientos funcionales — Subproceso 2: Selección y Registro de Cursos}
+
+\begin{table}[H]
+\centering
+\caption{Requerimientos funcionales del Subproceso 2}
+\label{tab:rf_sp2}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{1.5cm}|p{3.5cm}|p{8.5cm}|}
+\hline
+\textbf{Código} & \textbf{Módulo} & \textbf{Requerimiento funcional} \\
+\hline
+RF2-01 & Catálogo de cursos &
+  El sistema debe mostrar el catálogo de cursos disponibles para el semestre
+  académico activo, incluyendo código, nombre, créditos, pre-requisitos, horario,
+  aula y número de vacantes disponibles en tiempo real. \\
+\hline
+RF2-02 & Catálogo de cursos &
+  El sistema debe actualizar automáticamente el número de vacantes disponibles
+  por sección cada vez que un estudiante confirme o retire un registro de curso,
+  sin necesidad de recargar la página. \\
+\hline
+RF2-03 & Catálogo de cursos &
+  El sistema debe indicar visualmente el estado de disponibilidad de cada sección
+  mediante indicadores de color: verde (más del 50\,\% de vacantes disponibles),
+  amarillo (entre 10\,\% y 50\,\%) y rojo (menos del 10\,\% o sin vacantes). \\
+\hline
+RF2-04 & Validación académica &
+  El sistema debe validar automáticamente, antes de confirmar el registro, que el
+  estudiante ha aprobado los pre-requisitos de cada curso seleccionado, consultando
+  el historial académico del estudiante en la base de datos. \\
+\hline
+RF2-05 & Validación académica &
+  El sistema debe verificar que la carga académica total del estudiante (suma de
+  créditos de los cursos seleccionados) no supere el límite de créditos establecido
+  por el reglamento académico para el ciclo académico correspondiente. \\
+\hline
+RF2-06 & Validación académica &
+  El sistema debe detectar y alertar al estudiante sobre posibles conflictos de
+  horario entre los cursos seleccionados antes de confirmar el registro, mostrando
+  de forma específica qué cursos se solapan y en qué horario. \\
+\hline
+RF2-07 & Registro de cursos &
+  El sistema debe reservar temporalmente el cupo del estudiante en la sección
+  seleccionada durante un periodo de diez (10) minutos mientras el estudiante
+  revisa y confirma su selección. Al vencer el tiempo, la reserva se libera
+  automáticamente. \\
+\hline
+RF2-08 & Registro de cursos &
+  El sistema debe confirmar el registro del curso de forma inmediata una vez que
+  el estudiante lo apruebe, formalizando la matrícula en la base de datos y
+  actualizando el contador de vacantes de la sección. \\
+\hline
+RF2-09 & Notificaciones &
+  El sistema debe enviar automáticamente una notificación al correo electrónico
+  institucional del estudiante confirmando cada curso registrado, con los detalles
+  del curso (nombre, sección, horario, aula) y un número de transacción único. \\
+\hline
+RF2-10 & Notificaciones &
+  El sistema debe generar y poner a disposición del estudiante un comprobante de
+  matrícula en formato PDF, descargable desde la plataforma, que incluya el resumen
+  de todos los cursos registrados al finalizar el proceso de selección. \\
+\hline
+RF2-11 & Modificación de matrícula &
+  El sistema debe permitir al estudiante solicitar la adición o el retiro de un
+  curso a través del módulo digital de gestión de cambios, dentro del periodo
+  habilitado por la universidad, con validación automática de las mismas reglas
+  académicas que aplican al registro inicial. \\
+\hline
+RF2-12 & Modificación de matrícula &
+  El sistema debe notificar al estudiante el resultado de su solicitud de
+  modificación (aprobada o rechazada) en un plazo máximo de 24 horas, indicando
+  el motivo en caso de rechazo. \\
+\hline
+RF2-13 & Supervisión y control &
+  El sistema debe proporcionar al área de registros un tablero de control en tiempo
+  real con las siguientes métricas: total de matrículas registradas, vacantes
+  disponibles por sección, número de solicitudes de modificación pendientes y
+  alertas de secciones próximas a llenarse. \\
+\hline
+RF2-14 & Supervisión y control &
+  El sistema debe permitir al personal administrativo con perfil de supervisor
+  ampliar el cupo de una sección directamente desde el tablero de control,
+  con registro del cambio en el histórico de modificaciones administrativas. \\
+\hline
+\end{tabular}
+\end{table}
+]}
 
 % \begin{table}[H]
 % \centering

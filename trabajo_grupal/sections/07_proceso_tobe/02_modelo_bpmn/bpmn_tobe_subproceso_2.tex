@@ -1,7 +1,57 @@
 \subsubsection{Subproceso 2: Selecci\'on y Registro de Cursos}
 
 % TODO: Describir e insertar el modelo BPMN TO BE (en Bizagi) del subproceso propuesto.
-\textit{[Pendiente: Adjuntar el modelo BPMN TO BE del Subproceso 2.]}
+\textit{[
+\subsection*{Modelo BPMN TO BE — Subproceso 2: Selección y Registro de Cursos}
+
+\subsubsection*{Descripción del modelo TO BE}
+
+El modelo TO BE del subproceso de selección y registro de cursos representa
+el flujo rediseñado que incorpora las mejoras propuestas en el diagnóstico.
+El proceso se articula en torno a tres carriles principales: el \textbf{Estudiante},
+el \textbf{Sistema Académico} y el \textbf{Área de Registros / Supervisión}.
+
+\paragraph{Carril: Estudiante.}
+El estudiante accede al portal académico con sus credenciales institucionales
+y navega directamente al módulo de selección de cursos. A diferencia del proceso
+actual, la nueva interfaz presenta en tiempo real la disponibilidad de vacantes
+por sección, con indicadores visuales de color (verde, amarillo o rojo) que
+facilitan la decisión. El estudiante selecciona el curso y la sección deseados
+y espera la validación automática del sistema antes de confirmar.
+
+\paragraph{Carril: Sistema Académico.}
+Una vez recibida la solicitud de selección, el sistema ejecuta de forma inmediata
+un motor de reglas que verifica: (1) el cumplimiento de pre-requisitos, (2) el
+límite de créditos permitido por semestre y (3) la compatibilidad de horarios
+entre los cursos ya seleccionados y el nuevo. Si la validación es exitosa, el
+sistema genera una reserva temporal del cupo por diez minutos. Tras la
+confirmación del estudiante, el registro queda formalizado en la base de datos,
+el contador de vacantes de la sección se actualiza automáticamente y se emite
+un comprobante en PDF junto con una notificación por correo electrónico
+institucional.
+
+\paragraph{Carril: Área de Registros / Supervisión.}
+El personal administrativo supervisa el proceso en tiempo real a través de un
+tablero de control (\textit{dashboard}) que muestra el estado de las secciones y
+el volumen de matrículas registradas. Las solicitudes de modificación
+(adición o retiro de cursos) se gestionan digitalmente a través de un módulo
+habilitado en la plataforma, con validación automática del periodo vigente y
+notificación al estudiante del resultado.
+
+\begin{figure}[H]
+\centering
+% Reemplazar con la imagen generada desde el archivo .puml
+% Comando para generar: plantuml bpmn_tobe_subproceso_2.puml
+\includegraphics[width=\textwidth]{sections/07_proceso_tobe/02_modelo_bpmn/images/bpmn_tobe_subproceso_2.png}
+\caption{Modelo BPMN TO BE — Subproceso 2: Selección y Registro de Cursos}
+\label{fig:bpmn_tobe_sp2}
+\end{figure}
+
+\textit{Nota: el diagrama fue modelado con notación de carriles (swimlanes) en
+PlantUML. El archivo fuente editable se encuentra en
+\texttt{diagramas/bpmn\_tobe\_subproceso\_2.puml}.}
+
+]}
 
 % \begin{figure}[H]
 %     \centering

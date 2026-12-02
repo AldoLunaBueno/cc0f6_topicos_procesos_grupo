@@ -1,4 +1,69 @@
 \subsubsection{Subproceso 2: Selecci\'on y Registro de Cursos}
 
 % TODO: Comparar el proceso actual (AS IS) frente al proceso propuesto (TO BE), destacando actividades eliminadas, simplificadas o automatizadas.
-\textit{[Pendiente: Redactar la comparación AS IS vs. TO BE del Subproceso 2.]}
+\textit{[
+
+\subsection*{Comparación AS IS vs.\ TO BE — Subproceso 2: Selección y Registro de Cursos}
+
+\begin{table}[H]
+\centering
+\caption{Comparación AS IS vs.\ TO BE — Subproceso 2}
+\label{tab:comparacion_sp2}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{2.5cm}|p{5.5cm}|p{5.5cm}|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Dimensión}} &
+\multicolumn{1}{c|}{\textbf{Proceso actual (AS IS)}} &
+\multicolumn{1}{c|}{\textbf{Proceso propuesto (TO BE)}} \\
+\hline
+Interfaz del estudiante &
+  Interfaz estática, sin información de vacantes en tiempo real. El estudiante
+  descubre la falta de cupo al intentar el registro. &
+  Interfaz SPA dinámica con actualización en tiempo real de vacantes, horarios
+  e indicadores visuales por sección. \\
+\hline
+Validación de reglas académicas &
+  Validación manual posterior al registro por el área académica. Permite
+  registros inválidos que se anulan días después. &
+  Motor de reglas automatizado que valida pre-requisitos, créditos y horarios
+  en el momento de la selección, antes de confirmar. \\
+\hline
+Estabilidad del sistema &
+  Caídas frecuentes durante el pico de apertura; pérdida de sesiones activas
+  y necesidad de reiniciar el proceso. &
+  Infraestructura con escalado automático y sistema de colas que garantiza
+  la disponibilidad durante la alta demanda. \\
+\hline
+Confirmación del registro &
+  Sin confirmación inmediata. El estudiante verifica su matrícula horas
+  después, lo que genera reintentos y registros duplicados. &
+  Confirmación inmediata en la plataforma y por correo electrónico, con
+  comprobante descargable en PDF. \\
+\hline
+Modificación post-registro &
+  Trámite exclusivamente presencial con esperas de hasta 3 días hábiles. &
+  Módulo digital de adición y retiro de cursos, con validación automática
+  y notificación del resultado en tiempo real. \\
+\hline
+Control y supervisión &
+  El área de registros no tiene visibilidad en tiempo real del avance del
+  proceso de matrícula. &
+  Tablero de control (\textit{dashboard}) con métricas en tiempo real:
+  matrículas registradas, vacantes por sección y alertas de incidencias. \\
+\hline
+Tiempo promedio del proceso por estudiante &
+  Estimado en 45–60 minutos (incluyendo reintentos y esperas del sistema). &
+  Estimado en 10–15 minutos con el nuevo flujo automatizado y sin
+  interrupciones por caídas del sistema. \\
+\hline
+Número de actores involucrados &
+  3 actores directos: Estudiante, Sistema académico y Área de registros
+  (intervención manual frecuente). &
+  3 actores directos con intervención humana reducida a supervisión y
+  gestión de excepciones; el sistema resuelve la mayoría de los casos. \\
+\hline
+\end{tabular}
+\end{table}
+
+
+]}

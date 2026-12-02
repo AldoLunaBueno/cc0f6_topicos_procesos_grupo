@@ -1,4 +1,59 @@
 \subsubsection{Subproceso 2: Selecci\'on y Registro de Cursos}
 
 % TODO: Describir las posibilidades de modificar, simplificar, automatizar o eliminar actividades para mejorar el desempeño del subproceso.
-\textit{[Pendiente: Redactar las oportunidades de mejora del Subproceso 2.]}
+\textit{[
+\subsection*{Oportunidades de mejora — Subproceso 2: Selección y Registro de Cursos}
+
+\begin{table}[H]
+\centering
+\caption{Oportunidades de mejora identificadas en el Subproceso 2}
+\label{tab:oportunidades_sp2}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{1.5cm}|p{4.5cm}|p{8cm}|}
+\hline
+\textbf{Código} & \textbf{Problema} & \textbf{Oportunidad de mejora} \\
+\hline
+P2-01 &
+  Interfaz desactualizada &
+  Rediseñar el módulo de selección de cursos con una interfaz web moderna
+  (SPA — Single Page Application) que muestre en tiempo real la disponibilidad
+  de vacantes, horarios y posibles conflictos. Incluir alertas visuales
+  inmediatas ante cruces de horario o incompatibilidades. \\
+\hline
+P2-02 &
+  Validación manual de pre-requisitos &
+  Implementar un motor de reglas académicas integrado en el sistema que valide
+  automáticamente pre-requisitos, límite de créditos y compatibilidad de horarios
+  en el momento de la selección, antes de confirmar el registro. \\
+\hline
+P2-03 &
+  Saturación del sistema &
+  Migrar la infraestructura del módulo de matrícula a una arquitectura con
+  escalado automático (contenedores o servicios en la nube) y establecer un
+  sistema de colas virtualizado que distribuya la carga durante el pico de
+  apertura del periodo de matrícula. \\
+\hline
+P2-04 &
+  Sin confirmación inmediata &
+  Integrar un sistema de notificaciones automatizadas (correo electrónico y/o
+  mensaje en la plataforma) que confirme cada registro de curso en tiempo real,
+  incluyendo un comprobante descargable en PDF. \\
+\hline
+P2-05 &
+  Dificultad para modificar la selección &
+  Habilitar un módulo digital de gestión de cambios de matrícula (adición y
+  retiro de cursos) accesible desde la misma plataforma, con flujo de aprobación
+  en línea y confirmación automática, disponible dentro del periodo habilitado
+  por la universidad. \\
+\hline
+P2-06 &
+  Sin visibilidad del cupo disponible &
+  Exponer en la interfaz de selección el número de vacantes disponibles por
+  sección, con actualización automática al registrarse o retirarse estudiantes.
+  Incluir indicadores visuales (semáforo: verde, amarillo, rojo) para facilitar
+  la decisión del estudiante. \\
+\hline
+\end{tabular}
+\end{table}
+
+]}

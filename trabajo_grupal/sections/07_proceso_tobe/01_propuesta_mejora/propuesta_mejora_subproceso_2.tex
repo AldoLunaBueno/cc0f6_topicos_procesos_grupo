@@ -1,14 +1,58 @@
 \subsubsection{Subproceso 2: Selecci\'on y Registro de Cursos}
 
 % TODO: Presentar el conjunto de cambios propuestos para solucionar los problemas detectados en el diagnóstico (cuadro Situación Actual vs. Mejora propuesta).
-\textit{[Pendiente: Redactar la propuesta de mejora del Subproceso 2.]}
+\textit{[
+\subsection*{Propuesta de mejora — Subproceso 2: Selección y Registro de Cursos}
 
-% \begin{table}[H]
-% \centering
-% \begin{tabular}{|p{6.5cm}|p{6.5cm}|}
-% \hline
-% \textbf{Situación Actual (AS IS)} & \textbf{Mejora Propuesta (TO BE)} \\ \hline
-% ... & ... \\ \hline
-% \end{tabular}
-% \caption{Propuesta de mejora del Subproceso 2}
-% \end{table}
+La propuesta de mejora para el subproceso de selección y registro de cursos se
+orienta a digitalizar, automatizar y simplificar cada etapa del flujo, eliminando
+las validaciones manuales, los cuellos de botella tecnológicos y la ausencia de
+retroalimentación para el estudiante.
+
+\begin{table}[H]
+\centering
+\caption{Cuadro comparativo: Situación actual vs.\ Mejora propuesta — Subproceso 2}
+\label{tab:propuesta_mejora_sp2}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{6.5cm}|p{7.5cm}|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Situación actual}} &
+\multicolumn{1}{c|}{\textbf{Mejora propuesta}} \\
+\hline
+La interfaz de selección de cursos no muestra
+disponibilidad de vacantes en tiempo real; el estudiante
+descubre la falta de cupo solo al intentar registrarse. &
+Nueva interfaz SPA que despliega en tiempo real el número
+de vacantes por sección, con indicadores de color
+(verde / amarillo / rojo) y alertas preventivas. \\
+\hline
+La validación de pre-requisitos se realiza manualmente
+por el área académica días después del registro,
+permitiendo inscripciones inválidas. &
+Motor de reglas integrado que valida pre-requisitos,
+créditos y compatibilidad de horarios en el instante de la
+selección, antes de confirmar el registro. \\
+\hline
+El sistema colapsa durante el pico de apertura de la
+matrícula; los estudiantes pierden la sesión y deben
+reiniciar el proceso. &
+Infraestructura con escalado automático y sistema de
+colas que garantiza la disponibilidad del servicio durante
+los periodos de alta demanda. \\
+\hline
+No existe confirmación automática del registro; el
+estudiante verifica su matrícula horas después, generando
+incertidumbre y registros duplicados. &
+Confirmación inmediata por correo electrónico y en la
+plataforma, con comprobante en PDF disponible para
+descarga al concluir el registro. \\
+\hline
+Los cambios de selección (adición o retiro de cursos)
+requieren trámite presencial con esperas de hasta 3 días. &
+Módulo digital de modificación de matrícula accesible en
+la plataforma, con flujo de aprobación en línea dentro del
+periodo habilitado por la universidad. \\
+\hline
+\end{tabular}
+\end{table}
+]}
