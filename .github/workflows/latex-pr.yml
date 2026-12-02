@@ -1,7 +1,7 @@
 name: Compilar LaTeX
 
 on:
-  pull_request_target:
+  pull_request:
     branches:
       - main
     types: [opened, synchronize, reopened, closed]
@@ -17,74 +17,53 @@ on:
 
 permissions:
   contents: write
-  actions: write
   pull-requests: write
-  issues: write
 
-jobs:
-  # =========================================================================
-  # 1. Detectar qué proyectos fueron modificados
-  # =========================================================================
-  detect-changes:
+jobs:detect-changes:
     name: Detectar proyectos modificados
-    if: github.event.action != 'closed'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'pull_request' || github.event.action != 'closed' }}
     outputs:
-      projects: ${{ steps.filter.outputs.projects }}
-      has_changes: ${{ steps.filter.outputs.has_changes }}
+      projects: ${{ steps.changes.outputs.projects }}
+      has_changes: ${{ steps.changes.outputs.has_changes }}
     steps:
       - name: Checkout del repositorio
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
-          allow-unsafe-pr-checkout: true
 
       - name: Identificar carpetas con cambios
-        id: filter
+        id: changes
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            if [ "${{ inputs.project }}" = "all" ]; then
-              DIRS=$(find . -maxdepth 2 -mindepth 2 -name "main.tex" -not -path "*/temp/*" -not -path "*/.*/*" | cut -d'/' -f2 | sort -u)
+            PROJECTS='["${{ github.event.inputs.project }}"]'
+          else
+            if [ "${{ github.event_name }}" = "pull_request" ]; then
+              git fetch origin "${{ github.base_ref }}"
+              CHANGED_FILES=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
             else
-              DIRS="${{ inputs.project }}"
+              CHANGED_FILES=$(git diff --name-only HEAD~1..HEAD 2>/dev/null || git ls-files)
             fi
-          elif [ "${{ github.event_name }}" = "pull_request" ] || [ "${{ github.event_name }}" = "pull_request_target" ]; then
-            git fetch origin "${{ github.base_ref }}" --depth=50 || true
-            CHANGED_FILES=$(git diff --name-only "${{ github.event.pull_request.base.sha }}..HEAD" 2>/dev/null || git diff --name-only "origin/${{ github.base_ref }}...HEAD")
-            echo "Archivos modificados en la PR:"
+
+            echo "Archivos modificados:"
             echo "$CHANGED_FILES"
-            DIRS=$(echo "$CHANGED_FILES" | grep '/' | cut -d'/' -f1 | sort -u || true)
-          else
-            # Push (merge) en la rama main
-            BEFORE_SHA="${{ github.event.before }}"
-            if [ -z "$BEFORE_SHA" ] || [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
-              BEFORE_SHA="HEAD~1"
-            fi
-            CHANGED_FILES=$(git diff --name-only "$BEFORE_SHA..${{ github.sha }}" 2>/dev/null || git diff --name-only HEAD~1..HEAD || true)
-            echo "Archivos modificados en el merge a main:"
-            echo "$CHANGED_FILES"
-            DIRS=$(echo "$CHANGED_FILES" | grep '/' | cut -d'/' -f1 | sort -u || true)
+
+            # Detecta carpetas de primer nivel que contengan archivos .tex o .puml modificados
+            PROJECTS=$(echo "$CHANGED_FILES" | awk -F/ 'NF>1 {print $1}' | sort -u | while read -r dir; do
+              if [ -d "$dir" ] && find "$dir" -maxdepth 3 -name "*.tex" | grep -q .; then
+                echo "$dir"
+              fi
+            done | jq -R -s -c 'split("\n")[:-1]')
           fi
 
-          VALID_DIRS=()
-          for dir in $DIRS; do
-            if [ -d "$dir" ] && [ -f "$dir/main.tex" ] && [ "$dir" != "temp" ]; then
-              VALID_DIRS+=("$dir")
-            fi
-          done
+          echo "Proyectos detectados: $PROJECTS"
+          echo "projects=$PROJECTS" >> "$GITHUB_OUTPUT"
 
-          if [ ${#VALID_DIRS[@]} -eq 0 ]; then
-            echo "No se detectaron cambios en carpetas con main.tex."
-            echo "projects=[]" >> "$GITHUB_OUTPUT"
-            echo "has_changes=false" >> "$GITHUB_OUTPUT"
-          else
-            JSON_ARRAY=$(printf '%s\n' "${VALID_DIRS[@]}" | jq -R . | jq -sc .)
-            echo "Proyectos a compilar: $JSON_ARRAY"
-            echo "projects=$JSON_ARRAY" >> "$GITHUB_OUTPUT"
+          if [ "$PROJECTS" != "[]" ] && [ -n "$PROJECTS" ]; then
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
           fi
-
   # =========================================================================
   # 2. Compilar cada proyecto modificado de forma independiente
   # =========================================================================
