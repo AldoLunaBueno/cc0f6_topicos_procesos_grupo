@@ -1,14 +1,19 @@
-\subsubsection{Subproceso 1: Acreditaci\'on y Pre-requisitos}
+\subsubsection{Subproceso 1: Acreditación y Pre-requisitos}
 
-% TODO: Presentar el conjunto de cambios propuestos para solucionar los problemas detectados en el diagnóstico (cuadro Situación Actual vs. Mejora propuesta).
-\textit{[Pendiente: Redactar la propuesta de mejora del Subproceso 1.]}
+Para resolver los cinco problemas identificados en el diagnóstico (\textbf{P1.1}--\textbf{P1.5}), se propone rediseñar el Subproceso 1 mediante automatización de validaciones, digitalización de trámites académicos y disponibilidad continua del portal. La Tabla~\ref{tab:tobe_propuesta_sp1} contrasta la situación actual con cada mejora propuesta.
 
-% \begin{table}[H]
-% \centering
-% \begin{tabular}{|p{6.5cm}|p{6.5cm}|}
-% \hline
-% \textbf{Situación Actual (AS IS)} & \textbf{Mejora Propuesta (TO BE)} \\ \hline
-% ... & ... \\ \hline
-% \end{tabular}
-% \caption{Propuesta de mejora del Subproceso 1}
-% \end{table}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|p{5.8cm}|p{6.6cm}|}
+\hline
+\textbf{Código} & \textbf{Situación Actual (AS IS)} & \textbf{Mejora Propuesta (TO BE)} \\ \hline
+\textbf{M1.1} & El sistema no valida en línea los adeudos de bibliotecas y laboratorios de Facultad; en 2026-2 solo verificó el pago del autoseguro. & Integrar los registros de adeudos por Facultad en el sistema central, aplicando bloqueo automático parametrizable (excluyendo carné y multas electorales) y desbloqueo inmediato al regularizar la deuda. \\ \hline
+\textbf{M1.2} & Los portales Intralu e Intranet DIRCE salen de servicio desde las 11:00~p.\,m. y se saturan durante la matrícula. & Implementar un Portal Unificado 24/7 con alta disponibilidad, ventanas de mantenimiento sin corte de servicio, escalado automático y notificaciones en tiempo real. \\ \hline
+\textbf{M1.3} & Las convalidaciones, exoneraciones y cambios de plan se tramitan manualmente con expedientes físicos y fichas estáticas del ciclo previo. & Digitalizar las solicitudes en línea entre Escuela y DIRCE, aplicar tablas digitales de equivalencia curricular y recalcular la ficha de forma reactiva al aprobarse el trámite. \\ \hline
+\textbf{M1.4} & La Escuela envía nóminas manuales de egresantes, ocasionando omisiones en el turno preferencial de promoción. & Detectar automáticamente desde el historial del SIGA a los alumnos con $\le 30$ créditos faltantes y habilitar su validación digital en línea por la Escuela Profesional. \\ \hline
+\textbf{M1.5} & Las actas o reclamos retrasados y el registro demorado de tutorías postergaban el cálculo de promedios y turnos. & Incorporar alertas automáticas de vencimiento de actas (3 días hábiles antes) y habilitar el registro digital directo de la consejería por parte del docente tutor. \\ \hline
+\end{tabular}
+\caption{Propuesta de mejora (TO BE) para el Subproceso 1}
+\label{tab:tobe_propuesta_sp1}
+\end{table}

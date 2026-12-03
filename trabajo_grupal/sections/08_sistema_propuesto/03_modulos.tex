@@ -1,10 +1,27 @@
-% TODO: Agrupar lógicamente las funcionalidades del sistema en módulos que atiendan las necesidades del negocio e incluir el diagrama de módulos del sistema.
+Para atender de manera integral los problemas identificados a lo largo de los cuatro subprocesos de la Matrícula Regular, el sistema propuesto ---denominado \textbf{Plataforma Integrada de Matrícula Regular UNI}--- se organiza en seis módulos funcionales desacoplados, agrupando tanto los servicios transversales de la plataforma como la lógica específica de cada etapa del proceso. Esta modularización facilita el desarrollo progresivo, la asignación granular de permisos entre la DIRCE y las Facultades, el mantenimiento evolutivo y la seguridad de la información.
 
-\textit{[Pendiente: Describir los módulos del sistema propuesto e incluir su diagrama.]}
+La Tabla~\ref{tab:sistema_modulos} resume el alcance y las responsabilidades de cada módulo, cuya estructura se representa gráficamente en la Figura~\ref{fig:sistema_modulos}.
 
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.9\textwidth]{sistema_diagrama_modulos.png}
-%     \caption{Diagrama de módulos del sistema propuesto}
-%     \label{fig:sistema_modulos}
-% \end{figure}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|p{4.0cm}|p{8.5cm}|}
+\hline
+\textbf{Módulo} & \textbf{Cobertura} & \textbf{Funcionalidades principales} \\ \hline
+\textbf{M1} & Seguridad, Roles y Auditoría \textit{(Transversal)} & Autenticación con cuenta institucional (\texttt{@uni.pe}), control de acceso basado en roles (RBAC) con permisos delegados por Facultad y bitácora inmutable de operaciones. \\ \hline
+\textbf{M2} & Acreditación, Habilitación y Turnos \textit{(Subproceso 1)} & Sincronización de autoseguro, control en línea de adeudos de Facultad, pase digital de tutoría, equivalencias y convalidaciones digitales, cálculo de mérito, nómina de promoción, asignación de turnos y ficha reactiva. \\ \hline
+\textbf{M3} & Oferta Académica y Selección \textit{(Subproceso 2)} & Carga y validación previa de horarios y secciones, simulador de matrícula, control en tiempo real de topes de créditos y cruces, y reserva concurrente de vacantes. \\ \hline
+\textbf{M4} & Auditoría Académica y Rectificaciones \textit{(Subproceso 3.A)} & Verificación de prerrequisitos, inscripción obligatoria del Grupo Cero, control de sanciones (3.\textsuperscript{a} y 4.\textsuperscript{a} desaprobación) y bandeja única de solicitudes digitales. \\ \hline
+\textbf{M5} & Confirmación Oficial e Interoperabilidad \textit{(Subproceso 3.B)} & Cierre conjunto Facultad--DIRCE, asentamiento definitivo, visado digital de Reportes y Boletas de Matrícula, emisión de padrones de aula y exportación validada hacia SUNEDU y MINEDU. \\ \hline
+\textbf{M6} & Notificaciones y Reportes de Gestión \textit{(Transversal)} & Alertas automáticas de cierre de actas y plazos reglamentarios, avisos en tiempo real sobre habilitación o turnos, y tableros de seguimiento para Escuelas y DIRCE. \\ \hline
+\end{tabular}
+\caption{Módulos funcionales de la Plataforma Integrada de Matrícula Regular UNI}
+\label{tab:sistema_modulos}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{sistema_diagrama_modulos.png}
+    \caption{Diagrama de módulos del sistema propuesto}
+    \label{fig:sistema_modulos}
+\end{figure}

@@ -1,0 +1,89 @@
+@startuml tobe_subproceso_1_bpmn
+title Modelo BPMN TO BE - Subproceso 1: Acreditación y Pre-requisitos (carriles por actor)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #333333
+skinparam ConditionEndStyle diamond
+skinparam dpi 120
+skinparam ActivityFontSize 12
+skinparam NoteFontSize 11
+
+|Estudiante Regular|
+start
+:Consulta estado preliminar y genera orden
+de pago de autoseguro en Portal Unificado (24/7);
+:Cancela autoseguro (Caja UNI / pasarela)
+y devuelve materiales pendientes en Facultad;
+
+|Caja UNI / Pasarela y Dependencias de Facultad|
+:Registra pago de autoseguro con
+conciliación en tiempo real;
+:Actualiza en línea el estado de adeudos
+(bibliotecas y laboratorios de Facultad);
+
+|Comisión de Matrícula, Escuela y Tutores|
+:Recibe alertas automáticas y cierra actas y
+reclamos de notas (3 días hábiles antes, Art. 6°);
+
+if (¿Estudiante en riesgo académico (desaprobó >= 2 veces)?) then (sí)
+  :Realiza consejería previa y registra pase
+  digital de tutoría directamente en plataforma;
+else (no)
+endif
+
+if (¿Candidato a promoción detectado (<= 30 créditos)?) then (sí)
+  :Valida en un clic la nómina pregenerada
+  de egresantes para turno preferencial (Art. 42°);
+else (no)
+endif
+
+if (¿Solicitud digital de cambio de plan o convalidación?) then (sí)
+  :Revisa expediente digital y aplica tabla
+  de equivalencias curriculares en línea;
+  note right
+  Mejora M1.3:
+  Elimina expedientes físicos y
+  actualiza la ficha de forma reactiva
+  end note
+else (no)
+endif
+
+|Dirección de Registro Central y Estadística (DIRCE / SIGA)|
+:Ejecuta validación automática integrada
+(autoseguro + adeudos de Facultad + tutoría);
+
+if (¿Cumple autoseguro, cero adeudos y pase vigente?) then (no)
+  :Mantiene bloqueo automático en línea y envía
+  alerta al estudiante indicando requisito pendiente;
+  note right
+  Mejora M1.1:
+  Al regularizar el pago o deuda, el sistema
+  desbloquea la ficha en tiempo real
+  end note
+  stop
+else (sí)
+  :Calcula automáticamente promedio ponderado
+  de los 2 últimos semestres regulares (Art. 9°);
+  :Asigna tope de créditos, orden de mérito y grupo
+  (Riesgo, Promoción o Regular por promedio);
+  :Genera Ficha de Matrícula reactiva con
+  equivalencias e historial actualizado;
+endif
+
+|Portal Unificado de Matrícula (24/7)|
+:Publica cronograma de turnos, cuatro controles
+en verde y notifica fecha/hora al estudiante;
+note right
+Mejora M1.2:
+Servicio continuo 24/7 con alta disponibilidad
+y escalado automático en semana de matrícula
+end note
+
+|Estudiante Regular|
+:Verifica ficha actualizada y turno asignado
+sin restricción horaria;
+:Fin: Estudiante acreditado y habilitado
+(pasa al Subproceso 2: Selección y Registro de Cursos);
+stop
+@enduml

@@ -1,14 +1,19 @@
-\subsubsection{Subproceso 1: Acreditaci\'on y Pre-requisitos}
+\subsubsection{Subproceso 1: Acreditación y Pre-requisitos}
 
-% TODO: Identificar los problemas que afectan el funcionamiento del subproceso (código P1, problema identificado y descripción).
-\textit{[Pendiente: Redactar los problemas identificados del Subproceso 1.]}
+A partir del levantamiento de información realizado en el periodo académico 2026-2 y del modelado AS IS del Subproceso 1, se identificaron cinco problemas principales que afectan la habilitación oportuna, precisa y continua de los estudiantes antes del inicio de la matrícula regular. Estos problemas se detallan en la Tabla~\ref{tab:diag_problemas_sp1}.
 
-% \begin{table}[H]
-% \centering
-% \begin{tabular}{|l|p{4.5cm}|p{7.5cm}|}
-% \hline
-% \textbf{Código} & \textbf{Problema identificado} & \textbf{Descripción} \\ \hline
-% P1 & ... & ... \\ \hline
-% \end{tabular}
-% \caption{Problemas identificados en el Subproceso 1}
-% \end{table}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|p{4.0cm}|p{8.5cm}|}
+\hline
+\textbf{Código} & \textbf{Problema identificado} & \textbf{Descripción} \\ \hline
+\textbf{P1.1} & Inoperatividad del control de adeudos de Facultad & Aunque el TUPA (PA5400954D, Nota~1)~\cite{tupa2024} y el Reglamento de Matrícula (Arts.~46\textdegree{} y 47\textdegree{})~\cite{reglamento2022} exigen no registrar deudas de libros, equipos o materiales con la Facultad, en el ciclo 2026-2 el sistema no aplicó bloqueos efectivos por adeudos y habilitó la matrícula únicamente con el pago del autoseguro estudiantil~\cite{autoseguro2023}. \\ \hline
+\textbf{P1.2} & Indisponibilidad nocturna y saturación de portales & Durante el trabajo de campo se verificó que los portales Intralu e Intranet DIRCE quedaron fuera de servicio desde las 11:00~p.\,m. (\texttt{ERR\_CONNECTION\_REFUSED}; ver Figura~\ref{fig:ev1_caidos}), sumado a caídas y lentitud por concurrencia durante la semana de matrícula, impidiendo consultar requisitos, pagos, ficha y turnos. \\ \hline
+\textbf{P1.3} & Gestión manual y asíncrona de convalidaciones y cambios de plan & La ficha se genera con la base congelada del ciclo previo y los expedientes de convalidación, exoneración o cambio de plan se remiten manualmente de la Facultad a la DIRCE. En 2026-2 esto bloqueó a alumnos con trámites vigentes y dejó cursos ya aprobados sin convalidar tras un cambio de plan en Ingeniería Física. \\ \hline
+\textbf{P1.4} & Asignación errónea del turno preferencial de promoción & La identificación de egresantes ($\le 30$ créditos pendientes) depende de nóminas manuales enviadas por cada Escuela Profesional. En 2026-2 el sistema no reconoció a los alumnos de promoción de la escuela de Física y les asignó turno regular por promedio en lugar de su turno preferencial~\cite[Art.~42\textdegree{}]{reglamento2022}. \\ \hline
+\textbf{P1.5} & Retrasos en el cierre de actas y reclamos de notas previos & Las demoras en cerrar actas de evaluación y resolver reclamos de notas del ciclo anterior impiden consolidar a tiempo el promedio ponderado de los dos últimos semestres regulares~\cite[Arts.~6\textdegree{} y 9\textdegree{}]{reglamento2022}, postergando el orden de mérito y la publicación de turnos. \\ \hline
+\end{tabular}
+\caption{Problemas identificados en el Subproceso 1: Acreditación y Pre-requisitos}
+\label{tab:diag_problemas_sp1}
+\end{table}

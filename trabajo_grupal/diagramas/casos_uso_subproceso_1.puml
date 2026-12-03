@@ -1,0 +1,54 @@
+@startuml casos_uso_subproceso_1
+title Diagrama de Casos de Uso - Subproceso 1: Acreditación y Pre-requisitos
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 130
+skinparam defaultFontSize 12
+skinparam nodesep 20
+skinparam ranksep 50
+skinparam actorStyle awesome
+skinparam usecase {
+    BackgroundColor #EAF2F8
+    BorderColor #1B365D
+    ArrowColor #333333
+}
+
+actor "Estudiante Regular" as Est
+actor "Escuela Profesional\n/ Comisión" as Esc
+actor "Docente Tutor" as Tut
+actor "Operador DIRCE" as Dirce
+
+actor "Sistema de Recaudación\n/ Caja UNI" as Caja
+actor "Dependencia de Facultad\n(Biblioteca / Lab.)" as Fac
+
+rectangle "Módulo M2: Acreditación, Habilitación y Turnos (y soporte M6)" {
+    usecase "CU1.1\nConsultar habilitación,\nficha y turno (24/7)" as CU1
+    usecase "CU1.5\nGestionar convalidaciones\ny equivalencias de plan" as CU5
+    usecase "CU1.6\nValidar nómina de\npromoción (egresantes)" as CU6
+    usecase "CU1.4\nRegistrar consejería y\npase de tutoría" as CU4
+    usecase "CU1.8\nMonitorear cierre de actas\ny enviar alertas" as CU8
+
+    usecase "CU1.7\nCalcular mérito, generar\nficha y asignar turnos" as CU7
+
+    usecase "CU1.3\nValidar pago de\nautoseguro en línea" as CU3
+    usecase "CU1.2\nRegistrar y levantar\nadeudos de Facultad" as CU2
+}
+
+Est --> CU1
+Est --> CU5
+Esc --> CU5
+Esc --> CU6
+Tut --> CU4
+Dirce --> CU8
+Dirce --> CU7
+
+CU7 ..> CU3 : <<include>>
+CU7 ..> CU2 : <<include>>
+CU5 ..> CU7 : <<extend>>
+CU6 ..> CU7 : <<extend>>
+CU4 ..> CU7 : <<extend>>
+
+CU3 <-- Caja
+CU2 <-- Fac
+@enduml

@@ -1,11 +1,31 @@
-\subsubsection{Subproceso 1: Acreditaci\'on y Pre-requisitos}
+\subsubsection{Subproceso 1: Acreditación y Pre-requisitos}
 
-% TODO: Representar los casos de uso (actores, interacciones y relaciones <<include>>, <<extend>>, generalización) correspondientes a este subproceso.
-\textit{[Pendiente: Adjuntar el diagrama y descripción de casos de uso del Subproceso 1.]}
+Los casos de uso del Subproceso 1 representan las interacciones entre los actores académicos, administrativos y tecnológicos dentro del módulo \textbf{M2} (con soporte de alertas en \textbf{M6}) para garantizar la habilitación oportuna del estudiante. En la Figura~\ref{fig:cu_1} se muestran las asociaciones principales junto con las relaciones \texttt{<<include>>} (validaciones obligatorias de pago de autoseguro y adeudos para generar la ficha y asignar turnos) y \texttt{<<extend>>} (flujos condicionales para estudiantes en riesgo académico, con cambio de plan/convalidación o en condición de promoción).
 
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.9\textwidth]{casos_uso_subproceso_1.png}
-%     \caption{Diagrama de casos de uso del Subproceso 1}
-%     \label{fig:cu_1}
-% \end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{casos_uso_subproceso_1.png}
+    \caption{Diagrama de casos de uso del Subproceso 1}
+    \label{fig:cu_1}
+\end{figure}
+
+La Tabla~\ref{tab:cu_sp1} resume la especificación de cada caso de uso identificado.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{|l|p{3.6cm}|p{3.2cm}|p{5.3cm}|}
+\hline
+\textbf{Código} & \textbf{Caso de uso} & \textbf{Actor principal} & \textbf{Descripción} \\ \hline
+\textbf{CU1.1} & Consultar habilitación, ficha y turno & Estudiante Regular & Permite visualizar 24/7 los cuatro controles de estado, la ficha personalizada y el turno asignado. \\ \hline
+\textbf{CU1.2} & Registrar y levantar adeudos de Facultad & Dependencia de Facultad & Registra deudas de biblioteca o laboratorio y levanta el bloqueo en línea al regularizarse. \\ \hline
+\textbf{CU1.3} & Validar pago de autoseguro & Sistema de Recaudación / Caja UNI & Sincroniza el comprobante del autoseguro estudiantil en tiempo real para habilitar el código. \\ \hline
+\textbf{CU1.4} & Registrar consejería y pase de tutoría & Docente Tutor & Registra la atención obligatoria de alumnos en riesgo académico y activa su habilitación. \\ \hline
+\textbf{CU1.5} & Gestionar convalidaciones y equivalencias & Estudiante / Escuela Profesional & Tramita digitalmente convalidaciones y aplica equivalencias al cambiar de plan de estudios. \\ \hline
+\textbf{CU1.6} & Validar nómina de promoción & Escuela Profesional / Comisión & Revisa y confirma con un clic a los egresantes detectados ($\le 30$ créditos pendientes). \\ \hline
+\textbf{CU1.7} & Calcular mérito, ficha y turnos & Operador DIRCE & Calcula el promedio ponderado, tope de créditos y orden de mérito, generando la ficha reactiva y turnos. \\ \hline
+\textbf{CU1.8} & Monitorear cierre de actas y alertas & Operador DIRCE & Supervisa el cierre oportuno de actas y reclamos, disparando avisos automáticos antes del plazo. \\ \hline
+\end{tabular}
+\caption{Resumen de casos de uso del Subproceso 1}
+\label{tab:cu_sp1}
+\end{table}

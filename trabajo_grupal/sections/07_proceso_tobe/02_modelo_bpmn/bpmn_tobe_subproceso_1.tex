@@ -1,11 +1,14 @@
-\subsubsection{Subproceso 1: Acreditaci\'on y Pre-requisitos}
+\subsubsection{Subproceso 1: Acreditación y Pre-requisitos}
 
-% TODO: Describir e insertar el modelo BPMN TO BE (en Bizagi) del subproceso propuesto.
-\textit{[Pendiente: Adjuntar el modelo BPMN TO BE del Subproceso 1.]}
+El modelo BPMN TO BE del Subproceso 1 (Figura~\ref{fig:tobe_1_bpmn}) reorganiza la secuencia actual en cinco carriles verticales equivalentes a los del modelo AS IS, incorporando automatización de reglas, integración entre sistemas y eliminación de traslados físicos de expedientes.
 
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.9\textwidth]{tobe_subproceso_1_bpmn.png}
-%     \caption{Modelo BPMN (TO BE) del Subproceso 1}
-%     \label{fig:tobe_1_bpmn}
-% \end{figure}
+El flujo inicia con la generación de la orden de pago del autoseguro en el Portal Unificado (disponible 24/7) y la regularización de materiales en Facultad. Tanto la Caja UNI / pasarela de pagos como las bibliotecas y laboratorios reportan sus movimientos en tiempo real sobre una base integrada. En paralelo, el sistema supervisa el cierre de actas y reclamos de notas mediante alertas preventivas antes del límite reglamentario de tres días hábiles~\cite[Art.~6\textdegree{}]{reglamento2022}. Para los casos especiales, el docente tutor registra el pase de consejería en línea, la Escuela Profesional confirma con un clic la nómina de egresantes predetectada automáticamente ($\le 30$ créditos pendientes)~\cite[Art.~42\textdegree{}]{reglamento2022}, y los cambios de plan o convalidaciones se resuelven digitalmente aplicando tablas de equivalencia curricular.
+
+Posteriormente, el motor del SIGA ejecuta la validación automática integrada de autoseguro, adeudos de Facultad (excluyendo carné universitario y multas electorales, conforme al Art.~47\textdegree{}) y pase de tutoría. Si falta algún requisito, el sistema bloquea la ficha, notifica el motivo exacto al estudiante y habilita el desbloqueo inmediato en cuanto el registro pendiente sea subsanado. Con los requisitos conformes, el sistema calcula el promedio ponderado de los dos últimos semestres regulares, determina el tope de créditos y el orden de mérito, genera de forma reactiva la Ficha de Matrícula actualizada y publica en el Portal Unificado 24/7 el cronograma de turnos junto con los cuatro controles en verde, dejando al alumno listo para el Subproceso 2.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{tobe_subproceso_1_bpmn.png}
+    \caption{Modelo BPMN vertical (TO BE) del Subproceso 1}
+    \label{fig:tobe_1_bpmn}
+\end{figure}

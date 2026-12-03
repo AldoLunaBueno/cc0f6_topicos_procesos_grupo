@@ -1,14 +1,23 @@
-\subsubsection{Subproceso 1: Acreditaci\'on y Pre-requisitos}
+\subsubsection{Subproceso 1: Acreditación y Pre-requisitos}
 
-% TODO: Listar los requerimientos funcionales que debe realizar el sistema para este subproceso (registrar, consultar, calcular, validar, modificar, etc.).
-\textit{[Pendiente: Completar el catálogo de requerimientos funcionales del Subproceso 1.]}
+La Tabla~\ref{tab:rf_sp1} detalla los requerimientos funcionales definidos para automatizar e integrar las actividades del Subproceso 1 dentro de la plataforma propuesta, asignados principalmente al módulo \textbf{M2} y al módulo transversal \textbf{M6}.
 
-% \begin{table}[H]
-% \centering
-% \begin{tabular}{|l|l|p{8.5cm}|}
-% \hline
-% \textbf{Código} & \textbf{Módulo} & \textbf{Requerimiento funcional} \\ \hline
-% RF01 & ... & ... \\ \hline
-% \end{tabular}
-% \caption{Requerimientos funcionales del Subproceso 1}
-% \end{table}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|l|p{10.4cm}|}
+\hline
+\textbf{Código} & \textbf{Módulo} & \textbf{Requerimiento funcional} \\ \hline
+\textbf{RF1.1} & M2 & Sincronizar y validar en tiempo real el pago del Fondo de Autoseguro Estudiantil registrado en Caja UNI o entidades bancarias autorizadas~\cite{autoseguro2023}. \\ \hline
+\textbf{RF1.2} & M2 & Registrar y consultar en línea los adeudos de libros, equipos o materiales por Facultad, aplicando bloqueo automático de matrícula y desbloqueo inmediato al regularizar (excluyendo carné universitario y multas electorales, conforme al Art.~47\textdegree{})~\cite{reglamento2022}. \\ \hline
+\textbf{RF1.3} & M6 & Monitorear el cierre de actas de notas y reclamos pendientes del semestre previo, emitiendo alertas automáticas a Facultades y Escuelas antes del plazo de tres días hábiles~\cite[Art.~6\textdegree{}]{reglamento2022}. \\ \hline
+\textbf{RF1.4} & M2 & Permitir al docente tutor registrar la constancia digital de consejería previa y habilitar directamente en el sistema el código de los estudiantes en riesgo académico~\cite[Arts.~8\textdegree{} y 48\textdegree{}]{reglamento2022}. \\ \hline
+\textbf{RF1.5} & M2 & Gestionar digitalmente solicitudes de convalidación, exoneración y cambio de plan de estudios entre Escuela Profesional y DIRCE, aplicando tablas digitales de equivalencia curricular~\cite[Arts.~17\textdegree{} y 43\textdegree{}]{reglamento2022}. \\ \hline
+\textbf{RF1.6} & M2 & Calcular automáticamente el promedio ponderado de los dos últimos semestres regulares con matrícula, el tope máximo de créditos autorizados y el orden de mérito por Facultad~\cite[Art.~9\textdegree{}]{reglamento2022}. \\ \hline
+\textbf{RF1.7} & M2 & Detectar automáticamente desde el historial académico a los estudiantes elegibles para turno preferencial de promoción ($\le 30$ créditos pendientes) y habilitar su validación en línea por la Escuela Profesional~\cite[Art.~42\textdegree{}]{reglamento2022}. \\ \hline
+\textbf{RF1.8} & M2 & Generar y recalcular de forma reactiva la Ficha de Matrícula personalizada con el avance curricular actualizado, asignando el grupo de atención (Riesgo, Promoción o Regular) y su franja horaria. \\ \hline
+\textbf{RF1.9} & M6 & Publicar en línea de forma continua (24/7) los cuatro controles de habilitación y el cronograma de turnos, enviando notificaciones automáticas ante bloqueos, actualizaciones de ficha o apertura de turno. \\ \hline
+\end{tabular}
+\caption{Catálogo de requerimientos funcionales del Subproceso 1}
+\label{tab:rf_sp1}
+\end{table}

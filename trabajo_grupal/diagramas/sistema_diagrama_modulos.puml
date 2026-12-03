@@ -1,0 +1,46 @@
+@startuml sistema_diagrama_modulos
+title Diagrama de Módulos - Plataforma Integrada de Matrícula Regular UNI
+top to bottom direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam linetype ortho
+skinparam dpi 130
+skinparam defaultFontSize 12
+skinparam nodesep 25
+skinparam ranksep 35
+skinparam rectangle {
+    RoundCorner 10
+    BorderThickness 1.5
+}
+
+rectangle "<b>Plataforma Integrada de Matrícula Regular UNI</b>\n(Sistema de Información Propuesto)" as ROOT #1B365D;text:FFFFFF
+
+rectangle "<b>M1. Seguridad, Roles y Auditoría</b>\n<i>(Transversal)</i>\n• Autenticación institucional (@uni.pe)\n• Control de acceso basado en roles (RBAC)\n• Permisos delegados a Facultades\n• Bitácora inmutable de cambios" as M1 #EAF2F8;line:2E6B9E
+
+rectangle "<b>M2. Acreditación, Habilitación y Turnos</b>\n<i>(Subproceso 1)</i>\n• Cruce en línea de autoseguro y adeudos\n• Pase digital de tutoría (riesgo académico)\n• Equivalencias y convalidaciones digitales\n• Cálculo de mérito, turnos y ficha reactiva" as M2 #E8F8F5;line:1E8449
+
+rectangle "<b>M3. Oferta Académica y Selección</b>\n<i>(Subproceso 2)</i>\n• Programación oportuna de horarios\n• Simulador previo de horarios\n• Control de límites de créditos y cruces\n• Reserva atómica concurrente de vacantes" as M3 #FEF9E7;line:B7950B
+
+rectangle "<b>M4. Auditoría Académica y Rectificaciones</b>\n<i>(Subproceso 3.A)</i>\n• Validación de prerrequisitos y Grupo Cero\n• Control de 3.ª y 4.ª desaprobación\n• Bandeja única de solicitudes digitales\n• Trazabilidad de dictámenes de Escuela" as M4 #FDEDEC;line:B03A2E
+
+rectangle "<b>M5. Confirmación Oficial e Interoperabilidad</b>\n<i>(Subproceso 3.B)</i>\n• Cierre conjunto Facultad–DIRCE\n• Visado digital de Boleta y Reporte\n• Padrones oficiales para docentes\n• Exportación validada a SUNEDU / MINEDU" as M5 #F4ECF7;line:7D3C98
+
+rectangle "<b>M6. Notificaciones y Reportes de Gestión</b>\n<i>(Transversal)</i>\n• Alertas de cierre de actas (3 días hábiles)\n• Notificaciones de bloqueos y turnos\n• Tableros de avance para DIRCE y Escuelas\n• Seguimiento de solicitudes en tiempo real" as M6 #F2F4F4;line:566573
+
+M1 -[hidden]right-> M2
+M2 -[hidden]right-> M3
+M4 -[hidden]right-> M5
+M5 -[hidden]right-> M6
+
+ROOT -down-> M1
+ROOT -down-> M2
+ROOT -down-> M3
+
+M1 -[hidden]down-> M4
+M2 -[hidden]down-> M5
+M3 -[hidden]down-> M6
+
+ROOT -down-> M4
+ROOT -down-> M5
+ROOT -down-> M6
+@enduml

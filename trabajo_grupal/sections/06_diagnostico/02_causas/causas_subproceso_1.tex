@@ -1,4 +1,15 @@
-\subsubsection{Subproceso 1: Acreditaci\'on y Pre-requisitos}
+\subsubsection{Subproceso 1: Acreditación y Pre-requisitos}
 
-% TODO: Detallar los factores o condiciones que originan cada problema identificado en el subproceso.
-\textit{[Pendiente: Redactar las causas de los problemas del Subproceso 1.]}
+El análisis de los hallazgos del periodo 2026-2 permite establecer las causas operativas y tecnológicas que originan cada problema identificado en el Subproceso 1:
+
+\begin{itemize}
+    \item \textbf{Causas de P1.1 (Control inoperativo de adeudos):} Falta de integración en línea entre los registros de bibliotecas y laboratorios de cada Facultad y la base central del SIGA-ORCE. Al no existir un canal estructurado ni una regla de bloqueo vinculada automáticamente a dichos registros, el proceso termina validando solo el cruce bancario del autoseguro.
+
+    \item \textbf{Causas de P1.2 (Indisponibilidad nocturna y saturación):} Política de apagado o mantenimiento nocturno no redundante sobre los servidores web de Intralu e Intranet DIRCE, combinada con una arquitectura centralizada sin balanceo de carga ni escalado automático para soportar picos simultáneos de consulta durante la matrícula.
+
+    \item \textbf{Causas de P1.3 (Trámites manuales de convalidación y cambio de plan):} Flujo basado en expedientes físicos u oficios entre la Escuela Profesional y la DIRCE sin trazabilidad digital; generación estática de la ficha de matrícula a partir de una copia cerrada del ciclo anterior; y ausencia de matrices digitales de equivalencia curricular que apliquen automáticamente las convalidaciones al migrar un plan de estudios.
+
+    \item \textbf{Causas de P1.4 (Error en turnos de promoción):} Dependencia de nóminas elaboradas y enviadas manualmente por la Escuela Profesional (con plazo límite de tres días hábiles), en lugar de calcular automáticamente desde el historial académico del SIGA qué estudiantes tienen 30 créditos o menos pendientes para egresar.
+
+    \item \textbf{Causas de P1.5 (Retrasos en cierre de actas y reclamos):} Ausencia de alertas tempranas, control de plazos bloqueantes y tablero de seguimiento en tiempo real sobre actas abiertas, reclamos de calificación pendientes y registros de consejería de tutoría para estudiantes en riesgo académico antes de la ventana de tres días hábiles previa a la matrícula~\cite[Art.~6\textdegree{}]{reglamento2022}.
+\end{itemize}

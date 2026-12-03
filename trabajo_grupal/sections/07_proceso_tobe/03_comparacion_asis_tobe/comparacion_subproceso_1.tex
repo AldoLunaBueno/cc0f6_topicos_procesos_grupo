@@ -1,4 +1,21 @@
-\subsubsection{Subproceso 1: Acreditaci\'on y Pre-requisitos}
+\subsubsection{Subproceso 1: Acreditación y Pre-requisitos}
 
-% TODO: Comparar el proceso actual (AS IS) frente al proceso propuesto (TO BE), destacando actividades eliminadas, simplificadas o automatizadas.
-\textit{[Pendiente: Redactar la comparación AS IS vs. TO BE del Subproceso 1.]}
+La Tabla~\ref{tab:comparacion_sp1} sintetiza las diferencias operativas y tecnológicas entre el proceso actual (AS IS) y el proceso rediseñado (TO BE) para el Subproceso 1.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|p{3.1cm}|p{4.6cm}|p{4.8cm}|}
+\hline
+\textbf{Dimensión} & \textbf{Proceso Actual (AS IS)} & \textbf{Proceso Propuesto (TO BE)} \\ \hline
+Control de adeudos de Facultad & Inoperativo en la práctica; los registros de Facultad no bloqueaban la matrícula en 2026-2. & Integrado en línea con bibliotecas y laboratorios; bloqueo automático y desbloqueo inmediato al pagar o devolver. \\ \hline
+Disponibilidad del portal & Corte nocturno desde las 11:00~p.\,m. y caídas por saturación en horas pico. & Operación continua 24/7 con alta disponibilidad, escalado horizontal y notificaciones activas. \\ \hline
+Convalidaciones y cambio de plan & Expediente físico enviado de Facultad a DIRCE para digitación manual sobre ficha estática. & Flujo 100\,\% digital con matrices de equivalencia curricular y recálculo reactivo de la ficha. \\ \hline
+Turno preferencial de promoción & Nómina manual elaborada por la Escuela; propensa a omisiones (caso Física 2026-2). & Detección automática en SIGA ($\le 30$ créditos) y validación digital rápida por la Escuela. \\ \hline
+Cierre de actas y riesgo académico & Seguimiento manual sin alertas tempranas; demora en activar códigos tras tutoría. & Alertas automáticas 3 días hábiles antes del cierre y registro digital directo del pase por el tutor. \\ \hline
+\end{tabular}
+\caption{Comparación entre el proceso AS IS y TO BE del Subproceso 1}
+\label{tab:comparacion_sp1}
+\end{table}
+
+En síntesis, el modelo TO BE elimina el traslado físico de expedientes entre Facultades y DIRCE, suprime la digitación manual repetitiva de convalidaciones y nóminas de promoción, y reemplaza la generación estática de fichas por un motor de reglas reactivo e integrado.
