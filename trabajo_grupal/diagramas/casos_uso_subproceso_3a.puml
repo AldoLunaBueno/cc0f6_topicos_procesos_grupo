@@ -1,0 +1,40 @@
+@startuml casos_uso_subproceso_3a
+title Diagrama de Casos de Uso - Subproceso 3.A: Verificación y Control de Reglas Académicas
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 130
+skinparam defaultFontSize 12
+skinparam nodesep 20
+skinparam ranksep 50
+skinparam actorStyle awesome
+skinparam usecase {
+    BackgroundColor #EAF2F8
+    BorderColor #1B365D
+    ArrowColor #333333
+}
+
+actor "Estudiante Regular" as Est
+actor "Dirección de Escuela\nProfesional" as Esc
+actor "Comisión de Matrícula\nde la Facultad" as Com
+actor "Sistema SIGA-ORCE\n(Motor de Reglas)" as Siga
+
+rectangle "Módulo M4: Auditoría Académica y Rectificaciones (y soporte M6)" {
+    usecase "CU3A.1\nConsultar estado de\nPre-Ficha y observaciones" as CU1
+    usecase "CU3A.2\nRegistrar solicitud única\nde rectificación" as CU2
+    usecase "CU3A.3\nEvaluar solicitud en\nbandeja priorizada" as CU3
+    usecase "CU3A.4\nAutorizar cruce teórico\no ampliación de cupos" as CU4
+    usecase "CU3A.5\nAuditar reglas, Grupo Cero,\nequivalencias y sanciones" as CU5
+    usecase "CU3A.6\nAplicar dictamen y emitir\nPre-Ficha Subsanada" as CU6
+}
+
+Est --> CU1
+Est --> CU2
+Esc --> CU3
+Com --> CU4
+Siga --> CU5
+
+CU3 ..> CU6 : <<include>>
+CU2 ..> CU5 : <<include>>
+CU4 ..> CU3 : <<extend>>
+@enduml

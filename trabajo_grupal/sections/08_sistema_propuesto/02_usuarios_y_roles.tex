@@ -1,3 +1,22 @@
-% TODO: Describir las personas que interactúan con la solución informática (Administrador, Usuario operativo, Supervisor, Usuario gerencial, Estudiante, etc.) y diferenciar explícitamente entre usuarios y roles.
+En la \textbf{Plataforma Integrada de Matrícula Regular UNI}, los \textbf{usuarios} son las personas reales (miembros de la comunidad universitaria) que interactúan con el sistema mediante su cuenta institucional (\texttt{@uni.pe}), mientras que los \textbf{roles} representan conjuntos lógicos de permisos y responsabilidades asignados dentro del control de acceso basado en roles (RBAC, módulo \textbf{M1}). Una misma persona puede desempeñar más de un rol (por ejemplo, un docente que además ejerce como tutor o miembro de la Comisión de Matrícula), pero cada acción en la plataforma queda auditada bajo el rol específico con el que fue ejecutada.
 
-\textit{[Pendiente: Definir los usuarios y roles del sistema propuesto.]}
+La Tabla~\ref{tab:usuarios_roles_sistema} detalla los tipos de usuario, su categoría funcional según la estructura organizacional y los roles asociados dentro del sistema.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{|p{3.0cm}|p{2.3cm}|p{3.1cm}|p{4.3cm}|}
+\hline
+\textbf{Usuario} & \textbf{Categoría} & \textbf{Rol en el sistema} & \textbf{Permisos principales} \\ \hline
+Estudiante Regular / Condicionado & Usuario final & \texttt{Estudiante} & Consultar habilitación, ficha y turnos (24/7); simular y registrar cursos; enviar solicitud única de rectificación; descargar Reporte y Boleta visada. \\ \hline
+Docente Tutor & Usuario operativo & \texttt{Tutor Académico} & Registrar consejería obligatoria y habilitar en línea el código de estudiantes en riesgo académico. \\ \hline
+Docente de Asignatura & Usuario operativo & \texttt{Docente} & Consultar y descargar los padrones oficiales definitivos de asistencia por asignatura y sección. \\ \hline
+Personal de Biblioteca y Laboratorios & Usuario operativo & \texttt{Gestor de Adeudos} & Registrar y levantar en línea adeudos de materiales o equipos por Facultad. \\ \hline
+Oficina de Estadística de Facultad & Usuario operativo & \texttt{Estadística Facultad} & Ejecutar ajustes de horario autorizados (edición acotada), visar digitalmente boletas y validar el cierre de Facultad. \\ \hline
+Director de Escuela / Comisión de Matrícula & Supervisor / Decisor & \texttt{Autoridad Académica} & Validar nómina de promoción, aprobar convalidaciones, resolver rectificaciones y autorizar cruces teóricos ($\le 4$~h). \\ \hline
+Especialista de DIRCE / ORCE & Supervisor / Operador central & \texttt{Operador DIRCE} & Gestionar parámetros del periodo, auditar cierres conjuntos, generar padrones y transmitir reportes a SUNEDU/MINEDU. \\ \hline
+Administrador de TI / Seguridad & Administrador & \texttt{Administrador} & Administrar cuentas, asignar roles RBAC, configurar reglas globales y auditar la bitácora de eventos. \\ \hline
+\end{tabular}
+\caption{Diferenciación entre usuarios y roles de la plataforma propuesta}
+\label{tab:usuarios_roles_sistema}
+\end{table}

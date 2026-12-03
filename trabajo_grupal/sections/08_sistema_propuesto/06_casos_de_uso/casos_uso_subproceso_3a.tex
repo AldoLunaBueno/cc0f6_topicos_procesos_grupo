@@ -1,11 +1,29 @@
-\subsubsection{Subproceso 3.A: Verificaci\'on y Control de Reglas Acad\'emicas}
+\subsubsection{Subproceso 3.A: Verificación y Control de Reglas Académicas}
 
-% TODO: Representar los casos de uso (actores, interacciones y relaciones <<include>>, <<extend>>, generalización) correspondientes a este subproceso.
-\textit{[Pendiente: Adjuntar el diagrama y descripción de casos de uso del Subproceso 3.A.]}
+La Figura~\ref{fig:cu_3a} representa los casos de uso del módulo \textbf{M4} para la auditoría automática de reglas académicas y la gestión digital de rectificaciones. El flujo contempla asociaciones directas con los actores y relaciones \texttt{<<include>>} (prevalidación automática de reglas al enviar una solicitud y generación de la Pre-Ficha Subsanada al aprobarse un dictamen) y \texttt{<<extend>>} (intervención de la Comisión de Matrícula ante cruces teóricos o ampliación de vacantes).
 
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.9\textwidth]{casos_uso_subproceso_3a.png}
-%     \caption{Diagrama de casos de uso del Subproceso 3.A}
-%     \label{fig:cu_3a}
-% \end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{casos_uso_subproceso_3a.png}
+    \caption{Diagrama de casos de uso del Subproceso 3.A}
+    \label{fig:cu_3a}
+\end{figure}
+
+La Tabla~\ref{tab:cu_sp3a} resume cada caso de uso identificado.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{|l|p{3.6cm}|p{3.2cm}|p{5.3cm}|}
+\hline
+\textbf{Código} & \textbf{Caso de uso} & \textbf{Actor principal} & \textbf{Descripción} \\ \hline
+\textbf{CU3A.1} & Consultar estado de Pre-Ficha & Estudiante Regular & Visualiza el resultado de la auditoría automática, observaciones activas y estado de su solicitud. \\ \hline
+\textbf{CU3A.2} & Registrar solicitud única de rectificación & Estudiante Regular & Ingresa un único pedido activo de inclusión, retiro o cambio de sección evitando duplicados. \\ \hline
+\textbf{CU3A.3} & Evaluar solicitud en bandeja priorizada & Dirección de Escuela & Revisa expedientes con historial y equivalencias precargadas para aprobar o rechazar el pedido. \\ \hline
+\textbf{CU3A.4} & Autorizar cruce teórico o cupos & Comisión de Matrícula & Evalúa excepcionalmente cruces de teoría ($\le 4$~h) o ampliaciones de vacantes solicitadas. \\ \hline
+\textbf{CU3A.5} & Auditar reglas y sanciones & Sistema SIGA-ORCE & Verifica automáticamente prerrequisitos, equivalencias, Grupo Cero y sanciones (3.\textsuperscript{a}/4.\textsuperscript{a} desaprobación). \\ \hline
+\textbf{CU3A.6} & Aplicar dictamen en SIGA & Sistema SIGA-ORCE & Ejecuta automáticamente el ajuste aprobado y emite la Pre-Ficha Aprobada o Subsanada hacia el Subproceso~3.B. \\ \hline
+\end{tabular}
+\caption{Resumen de casos de uso del Subproceso 3.A}
+\label{tab:cu_sp3a}
+\end{table}

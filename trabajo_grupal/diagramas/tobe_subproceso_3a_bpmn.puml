@@ -1,0 +1,95 @@
+@startuml tobe_subproceso_3a_bpmn
+title Modelo BPMN TO BE - Subproceso 3.A: Verificación y Control de Reglas Académicas (carriles por actor)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #333333
+skinparam ConditionEndStyle diamond
+skinparam dpi 120
+skinparam ActivityFontSize 12
+skinparam NoteFontSize 11
+
+|Sistema SIGA-ORCE / Módulo Auditoría (M4)|
+start
+:Recibe Pre-Ficha de Matrícula Registrada
+(proveniente del Subproceso 2);
+:Audita automáticamente con motor unificado:
+1. Prerrequisitos y equivalencias (reincorporados/convalidados)
+2. Límite de créditos, Grupo Cero y sanciones (3.ª/4.ª desaprobación)
+3. Cruces de práctica/lab (0 h) y cruce teórico (<= 4 h);
+note right
+Mejoras M3A.2 y M3A.4:
+Incluye reglas automáticas para reincorporados,
+convalidados y detección inmediata de sanciones
+end note
+
+if (¿Presenta causal de sanción o bloqueo normativo?) then (sí)
+  :Anula Pre-Ficha, libera vacantes y notifica
+  inhabilitación o suspensión al estudiante;
+  stop
+else (no)
+endif
+
+if (¿Pre-Ficha cumple todas las reglas automáticas?) then (sí)
+  :Asigna estado "Aprobada preliminar"
+  y notifica al estudiante;
+else (no)
+  :Asigna estado "Observada" indicando regla
+  incumplida y plazo de subsanación;
+endif
+
+|Estudiante Regular|
+if (¿Requiere rectificación por cupos o cruce teórico?) then (sí)
+  :Registra solicitud única activa en línea
+  (prevalida cruce <= 4 h y disponibilidad);
+  note right
+  Mejora M3A.3:
+  Bloquea duplicados y muestra estado
+  en tiempo real (M6)
+  end note
+
+  |Dirección de Escuela Profesional|
+  :Evalúa solicitud priorizada en bandeja digital
+  con historial y equivalencias precargadas;
+
+  if (¿Requiere autorización de cruce teórico o cupos?) then (sí)
+    |Comisión de Matrícula de la Facultad|
+    :Evalúa cruce teórico (<= 4 h) o ampliación
+    de vacantes en línea;
+    |Dirección de Escuela Profesional|
+  else (no)
+  endif
+
+  if (¿Solicitud procedente?) then (sí)
+    :Emite dictamen de aprobación digital;
+    |Sistema SIGA-ORCE / Módulo Auditoría (M4)|
+    :Aplica ajuste automáticamente en el SIGA
+    y genera Pre-Ficha Subsanada;
+    note right
+    Mejora M3A.1:
+    Elimina digitación manual en SIGA y
+    reduce tiempo de respuesta de 48-72 h a horas
+    end note
+  else (no)
+    :Registra rechazo motivado y notifica al alumno;
+    |Sistema SIGA-ORCE / Módulo Auditoría (M4)|
+    if (¿Subsanado dentro del plazo de depuración?) then (no)
+      :Libera automáticamente reserva temporal de vacantes;
+      stop
+    else (sí)
+      :Conserva última Pre-Ficha válida;
+    endif
+  endif
+else (no)
+endif
+
+|Sistema SIGA-ORCE / Módulo Auditoría (M4)|
+:Emite Pre-Ficha Aprobada o Subsanada y
+habilita paso inmediato al Subproceso 3.B;
+
+|Estudiante Regular|
+:Visualiza Pre-Ficha validada en el portal;
+:Fin: Pre-Ficha aprobada lista para confirmación
+(inicia el Subproceso 3.B: Confirmación y Registro Oficial);
+stop
+@enduml

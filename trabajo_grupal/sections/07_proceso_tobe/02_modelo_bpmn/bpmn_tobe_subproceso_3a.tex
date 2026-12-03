@@ -1,11 +1,14 @@
-\subsubsection{Subproceso 3.A: Verificaci\'on y Control de Reglas Acad\'emicas}
+\subsubsection{Subproceso 3.A: Verificación y Control de Reglas Académicas}
 
-% TODO: Describir e insertar el modelo BPMN TO BE (en Bizagi) del subproceso propuesto.
-\textit{[Pendiente: Adjuntar el modelo BPMN TO BE del Subproceso 3.A.]}
+El modelo BPMN TO BE del Subproceso 3.A (Figura~\ref{fig:tobe_3a_bpmn}) conserva la estructura de cuatro carriles por actor del modelo AS IS, incorporando automatización en la auditoría de casos especiales, control preventivo en la bandeja de rectificaciones y aplicación automática de dictámenes sobre el SIGA.
 
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.9\textwidth]{tobe_subproceso_3a_bpmn.png}
-%     \caption{Modelo BPMN (TO BE) del Subproceso 3.A}
-%     \label{fig:tobe_3a_bpmn}
-% \end{figure}
+Al recibir la Pre-Ficha desde el Subproceso~2, el módulo de auditoría ejecuta en línea las validaciones de prerrequisitos (incluyendo equivalencias de reincorporados y convalidados), tope de créditos, inscripción obligatoria del Grupo Cero, causales de sanción por tercera o cuarta desaprobación y compatibilidad horaria. Si detecta una causal de suspensión o retiro definitivo, anula la reserva de inmediato y notifica al estudiante. En caso contrario, clasifica la Pre-Ficha como «Aprobada preliminar» o «Observada».
+
+Cuando el estudiante necesita rectificar por falta de cupos o cruce teórico permitido (hasta 4 horas), ingresa una única solicitud activa en la plataforma, la cual prevalida los requisitos básicos y evita duplicidades. La Dirección de Escuela (junto con la Comisión de Matrícula cuando corresponde evaluar cruces o ampliaciones) resuelve los pedidos desde una bandeja priorizada con el historial precargado. Al emitirse un dictamen favorable, el sistema actualiza automáticamente la matrícula en el SIGA y genera la Pre-Ficha Subsanada sin digitación manual, dejando la carga lista para el Subproceso~3.B.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{tobe_subproceso_3a_bpmn.png}
+    \caption{Modelo BPMN vertical (TO BE) del Subproceso 3.A}
+    \label{fig:tobe_3a_bpmn}
+\end{figure}
