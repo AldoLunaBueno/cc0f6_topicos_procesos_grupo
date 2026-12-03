@@ -1,4 +1,56 @@
 \subsubsection{Subproceso 2: Selecci\'on y Registro de Cursos}
 
 % TODO: Identificar las actividades críticas del subproceso que requieren mayor atención porque condicionan el funcionamiento de otras.
-\textit{[Pendiente: Redactar las actividades críticas del Subproceso 2.]}
+\textit{[\subsection*{Actividades críticas — Subproceso 2: Selección y Registro de Cursos}
+
+Las actividades críticas son aquellas que, por su naturaleza, condicionan el
+avance del subproceso y cuyo fallo o demora impacta directamente en el resultado
+final de la matrícula del estudiante.
+
+\begin{table}[H]
+\centering
+\caption{Actividades críticas del Subproceso 2}
+\label{tab:actividades_criticas_sp2}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{1cm}|p{4.5cm}|p{4cm}|p{5.5cm}|}
+\hline
+\textbf{N.º} & \textbf{Actividad} & \textbf{Responsable} & \textbf{¿Por qué es crítica?} \\
+\hline
+1 &
+  Consulta de disponibilidad de cursos y secciones &
+  Estudiante / Sistema académico &
+  Es el punto de entrada del subproceso. Si la información de vacantes es
+  incorrecta o no está disponible, el resto del flujo parte de datos inválidos,
+  generando selecciones erróneas. \\
+\hline
+2 &
+  Selección de cursos y secciones por el estudiante &
+  Estudiante &
+  Define el plan académico del semestre. Un error aquí (cruce de horarios,
+  pre-requisito incumplido) no tiene corrección automática y requiere
+  intervención administrativa posterior. \\
+\hline
+3 &
+  Validación de reglas académicas (pre-requisitos, créditos, compatibilidad de horario) &
+  Sistema académico / Área académica &
+  Actividad de control que garantiza la integridad del registro. Su ausencia
+  o demora permite inscripciones inválidas que generan retrabajos y perjuicios
+  al estudiante. \\
+\hline
+4 &
+  Registro formal del curso en el sistema &
+  Sistema académico &
+  Concreta la matrícula. Es la transacción principal del subproceso; cualquier
+  fallo (caída del sistema, timeout, registro incompleto) obliga al estudiante
+  a reiniciar el proceso y puede provocar pérdida de vacantes. \\
+\hline
+5 &
+  Emisión de confirmación o constancia de matrícula &
+  Sistema académico &
+  Cierra el subproceso desde la perspectiva del estudiante. Sin confirmación,
+  el estudiante no tiene certeza del éxito de la operación, lo que genera
+  reintentos y sobredemanda del sistema. \\
+\hline
+\end{tabular}
+\end{table}
+]}
