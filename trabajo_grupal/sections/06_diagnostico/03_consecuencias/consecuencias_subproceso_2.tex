@@ -1,4 +1,72 @@
 \subsubsection{Subproceso 2: Selecci\'on y Registro de Cursos}
 
 % TODO: Explicar los efectos negativos que los problemas ocasionan en la organización y los usuarios.
-\textit{[Pendiente: Redactar las consecuencias de los problemas del Subproceso 2.]}
+\textit{[
+% ============================================================
+%  06 · DIAGNÓSTICO — Consecuencias
+%  Subproceso 2: Selección y Registro de Cursos
+%  Responsable: Bianca
+% ============================================================
+
+\subsection*{Consecuencias de los problemas — Subproceso 2: Selección y Registro de Cursos}
+
+\begin{table}[H]
+\centering
+\caption{Consecuencias de los problemas identificados en el Subproceso 2}
+\label{tab:consecuencias_sp2}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{1.5cm}|p{3.5cm}|p{4.5cm}|p{5cm}|}
+\hline
+\textbf{Código} & \textbf{Problema} & \textbf{Causa} & \textbf{Consecuencia} \\
+\hline
+P2-01 &
+  Interfaz desactualizada &
+  Sistema sin modernización ni retroalimentación en tiempo real &
+  Los estudiantes cometen errores de selección (cursos duplicados o incompatibles
+  en horario), lo que genera reportes inconsistentes que el área de registros
+  debe corregir manualmente, aumentando la carga operativa del personal
+  administrativo. \\
+\hline
+P2-02 &
+  Validación manual de pre-requisitos &
+  Reglas académicas desconectadas del sistema &
+  Registros inválidos que deben ser anulados días después de la matrícula.
+  El estudiante pierde tiempo, cursa el semestre incompleto o incurre en
+  sanciones académicas por materias inscritas sin cumplir los requisitos.
+  Genera retrabajos en el área académica y afecta la integridad del historial. \\
+\hline
+P2-03 &
+  Saturación del sistema &
+  Infraestructura sin escalado para picos de demanda &
+  Pérdida de sesiones activas y necesidad de reiniciar el proceso desde cero.
+  Desigualdad en el acceso: estudiantes con mejor conexión o que ingresan
+  en horarios menos congestionados obtienen mejores cursos y secciones.
+  Reclamos masivos a la oficina de registros. \\
+\hline
+P2-04 &
+  Sin confirmación inmediata &
+  Ausencia de notificaciones automatizadas &
+  Registros duplicados: el estudiante, al no recibir confirmación, intenta
+  registrarse múltiples veces, saturando aún más el sistema. Incertidumbre que
+  genera ansiedad en el estudiante y llamadas reiteradas al área de soporte. \\
+\hline
+P2-05 &
+  Dificultad para modificar la selección &
+  Sin canal digital de modificación post-registro &
+  Colas presenciales y esperas de hasta 3 días hábiles. El estudiante puede
+  perder la oportunidad de inscribir cursos con cupo limitado. El personal
+  administrativo dedica tiempo excesivo a la atención de solicitudes de cambio
+  que podrían resolverse de forma autónoma. \\
+\hline
+P2-06 &
+  Sin visibilidad del cupo disponible &
+  Campo de vacantes no expuesto en la interfaz &
+  El estudiante desperdicia intentos de registro en secciones ya cerradas.
+  La percepción de la plataforma es negativa, erosionando la confianza en el
+  sistema institucional. Incremento en el tiempo medio del proceso de selección
+  por sección (estimado en +8 minutos por estudiante). \\
+\hline
+\end{tabular}
+\end{table}
+ 
+]}

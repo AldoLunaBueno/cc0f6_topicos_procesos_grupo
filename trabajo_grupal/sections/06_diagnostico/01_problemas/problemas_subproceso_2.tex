@@ -1,14 +1,65 @@
 \subsubsection{Subproceso 2: Selecci\'on y Registro de Cursos}
 
 % TODO: Identificar los problemas que afectan el funcionamiento del subproceso (código P1, problema identificado y descripción).
-\textit{[Pendiente: Redactar los problemas identificados del Subproceso 2.]}
+\textit{[
+\subsection*{Problemas identificados — Subproceso 2: Selección y Registro de Cursos}
 
-% \begin{table}[H]
-% \centering
-% \begin{tabular}{|l|p{4.5cm}|p{7.5cm}|}
-% \hline
-% \textbf{Código} & \textbf{Problema identificado} & \textbf{Descripción} \\ \hline
-% P1 & ... & ... \\ \hline
-% \end{tabular}
-% \caption{Problemas identificados en el Subproceso 2}
-% \end{table}
+A continuación se presentan los problemas identificados en el subproceso de
+selección y registro de cursos del proceso de matrícula de la Universidad
+Nacional de Ingeniería (UNI).
+
+\begin{table}[H]
+\centering
+\caption{Problemas identificados en el Subproceso 2}
+\label{tab:problemas_sp2}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{1.5cm}|p{4.5cm}|p{8.5cm}|}
+\hline
+\textbf{Código} & \textbf{Problema identificado} & \textbf{Descripción} \\
+\hline
+P2-01 &
+  Interfaz de selección de cursos desactualizada y poco intuitiva &
+  El módulo de selección de cursos del sistema académico presenta una interfaz
+  anticuada que no muestra en tiempo real la disponibilidad de vacantes, horarios
+  o posibles cruces de horarios. El estudiante debe navegar entre múltiples
+  pantallas sin retroalimentación inmediata, lo que genera confusión y errores
+  en la selección. \\
+\hline
+P2-02 &
+  Validación manual de pre-requisitos en la etapa de selección &
+  Durante la selección, el sistema no verifica automáticamente si el estudiante
+  cumple los pre-requisitos de cada curso. La verificación depende de la revisión
+  posterior por parte del área académica, lo que permite selecciones inválidas
+  que son rechazadas días después de realizada la matrícula. \\
+\hline
+P2-03 &
+  Saturación del sistema en el horario pico de matrícula &
+  En los primeros días del periodo de matrícula, el servidor académico experimenta
+  caídas o tiempos de respuesta superiores a 30 segundos por transacción.
+  Los estudiantes pierden las selecciones realizadas al expirar la sesión, lo que
+  los obliga a comenzar el proceso desde el inicio. \\
+\hline
+P2-04 &
+  Ausencia de confirmación inmediata del registro de cursos &
+  Tras completar la selección, el sistema no emite una constancia ni confirmación
+  en tiempo real. El estudiante solo puede verificar su registro horas después,
+  lo que genera incertidumbre y múltiples intentos de registro duplicado. \\
+\hline
+P2-05 &
+  Dificultad para modificar la selección de cursos una vez registrada &
+  El proceso de adición o retiro de cursos luego de la selección inicial requiere
+  que el estudiante acuda presencialmente a la oficina de registros o envíe un
+  correo electrónico, sin un canal digital habilitado. Esto genera colas y demoras
+  de hasta 3 días hábiles para concretar el cambio. \\
+\hline
+P2-06 &
+  Falta de visibilidad del cupo disponible por sección &
+  El sistema no muestra en tiempo real el número de vacantes disponibles por
+  sección o grupo de clase. Los estudiantes desconocen si una sección está
+  llena hasta intentar registrarla y recibir un mensaje de error, lo que provoca
+  frustración y pérdida de tiempo. \\
+\hline
+\end{tabular}
+\end{table}
+]}
+

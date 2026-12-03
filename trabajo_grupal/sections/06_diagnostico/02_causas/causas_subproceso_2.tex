@@ -1,4 +1,62 @@
 \subsubsection{Subproceso 2: Selecci\'on y Registro de Cursos}
 
 % TODO: Detallar los factores o condiciones que originan cada problema identificado en el subproceso.
-\textit{[Pendiente: Redactar las causas de los problemas del Subproceso 2.]}
+\textit{[
+\subsection*{Causas de los problemas — Subproceso 2: Selección y Registro de Cursos}
+
+\begin{table}[H]
+\centering
+\caption{Causas de los problemas identificados en el Subproceso 2}
+\label{tab:causas_sp2}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{1.5cm}|p{4.5cm}|p{8.5cm}|}
+\hline
+\textbf{Código} & \textbf{Problema} & \textbf{Causa} \\
+\hline
+P2-01 &
+  Interfaz de selección desactualizada &
+  El sistema académico fue desarrollado hace más de diez años y no ha sido
+  modernizado. No cuenta con actualización de estado en tiempo real (sin uso de
+  tecnologías como WebSocket o polling periódico), ni con diseño responsivo.
+  La institución no ha destinado presupuesto para su renovación tecnológica. \\
+\hline
+P2-02 &
+  Validación manual de pre-requisitos &
+  La base de datos del sistema académico no tiene implementada la lógica de
+  validación de pre-requisitos en la capa de aplicación. Las reglas académicas
+  están documentadas en documentos externos (Excel) que el área académica consulta
+  manualmente, sin integración con el módulo de matrícula. \\
+\hline
+P2-03 &
+  Saturación del sistema en horario pico &
+  La arquitectura del servidor es monolítica y no cuenta con mecanismos de
+  escalado automático (escalado horizontal o balanceo de carga). La capacidad de
+  cómputo provisionada fue dimensionada para carga promedio, no para los picos
+  de demanda concentrados en las primeras horas de apertura del periodo de
+  matrícula. \\
+\hline
+P2-04 &
+  Ausencia de confirmación inmediata &
+  El módulo de registro no tiene integrado un mecanismo de notificación automática
+  (correo electrónico, SMS o mensaje en plataforma). La confirmación depende de la
+  actualización manual de la base de datos, proceso que se realiza en lotes
+  (batch) con frecuencia baja. \\
+\hline
+P2-05 &
+  Dificultad para modificar la selección &
+  No existe un módulo digital de gestión de cambios post-registro. Las
+  modificaciones se procesan como solicitudes manuales porque el sistema
+  no contempla un flujo de trabajo digital para adición y retiro de cursos dentro
+  del periodo habilitado por la universidad. \\
+\hline
+P2-06 &
+  Falta de visibilidad del cupo disponible &
+  El campo de vacantes disponibles en la base de datos no se expone en la
+  interfaz de usuario. La consulta de disponibilidad requiere acceso directo
+  a tablas del sistema que solo tiene el personal administrativo. No existe
+  una API o vista pública que consuma esa información en tiempo real. \\
+\hline
+\end{tabular}
+\end{table}
+
+]}

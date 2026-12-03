@@ -1,0 +1,84 @@
+@startuml tobe_subproceso_3b_bpmn
+title Modelo BPMN TO BE - Subproceso 3.B (carriles por actor)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #333333
+skinparam ConditionEndStyle diamond
+skinparam dpi 100
+skinparam ActivityFontSize 12
+skinparam NoteFontSize 11
+
+|Dirección de Registro\nCentral y Estadística (DIRCE)|
+start
+:Recibe la pre-ficha aprobada o
+subsanada del Subproceso 3.A;
+:Valida y asienta la matrícula en el
+SIGA de forma automática
+(aprobación automática, TUPA PA5400954D);
+:Genera el Reporte de Matrícula
+desde el registro único;
+
+|Oficina de Estadística de la Facultad|
+if (¿Ajustes de horario o de carga?) then (sí)
+  :Registra el ajuste con su perfil
+  de edición acotada, con trazabilidad
+  de autor y resolución;
+else (no)
+endif
+repeat
+  :Valida el Reporte y la Boleta
+  con verificación previa de campos;
+  backward:Corrección en línea del campo observado;
+repeatwhile (¿Campos conforme?) is (no)
+:Visa electrónicamente el Reporte
+y la Boleta de Matrícula;
+note right
+  El visado en línea reemplaza
+  la revisión manual secuencial
+end note
+
+|Oficina de Estadística de la Facultad|
+:Prepara el cierre de matrícula con
+cruce automático de los archivos
+digitales y genera el acta digital
+(verificación conjunta, Art. 78°);
+if (¿Cruce conforme?) then (no)
+  :Subsana las observaciones y
+  regenera el acta digital;
+else (sí)
+endif
+:Remite el archivo digital de
+consolidación y el acta a la DIRCE;
+
+|Dirección de Registro\nCentral y Estadística (DIRCE)|
+:Genera los padrones de clase
+automáticamente desde el registro;
+
+|Docentes de Asignatura|
+:Accede al padrón de su asignatura
+el primer día hábil de la segunda
+semana (Art. 78°);
+
+|Dirección de Registro\nCentral y Estadística (DIRCE)|
+:Genera y transmite el padrón nacional
+a SUNEDU y MINEDU con validación
+de campos previa (Art. 79°);
+
+|Organismos Nacionales\n(SUNEDU y MINEDU)|
+:Recibe el padrón nacional
+de matriculados validado;
+
+|Dirección de Registro\nCentral y Estadística (DIRCE)|
+:Pone a disposición de las Facultades
+el registro, las Boletas y el SIGA
+actualizado en hasta 10 días hábiles
+tras el cierre (Art. 80°);
+
+|Estudiante Regular|
+:Consulta su Boleta de Matrícula
+visada y la descarga desde el SIGA;
+
+:Matrícula oficializada;
+stop
+@enduml

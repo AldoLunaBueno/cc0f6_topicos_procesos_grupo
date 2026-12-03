@@ -1,7 +1,83 @@
 \subsubsection{Subproceso 2: Selecci\'on y Registro de Cursos}
 
 % TODO: Representar los casos de uso (actores, interacciones y relaciones <<include>>, <<extend>>, generalización) correspondientes a este subproceso.
-\textit{[Pendiente: Adjuntar el diagrama y descripción de casos de uso del Subproceso 2.]}
+\textit{[\subsection*{Diagrama de casos de uso — Subproceso 2: Selección y Registro de Cursos}
+
+\subsubsection*{Actores identificados}
+
+\begin{itemize}
+  \item \textbf{Estudiante:} actor principal del subproceso. Interactúa con el
+    sistema para consultar el catálogo, seleccionar cursos, confirmar el registro
+    y solicitar modificaciones.
+  \item \textbf{Personal de Registros:} actor con perfil administrativo. Supervisa
+    el proceso en tiempo real, amplía cupos y gestiona solicitudes de modificación
+    que requieren aprobación.
+  \item \textbf{Sistema Académico:} actor de sistema. Proporciona el historial
+    académico del estudiante para la validación de pre-requisitos, actualiza la
+    base de datos con cada registro y envía notificaciones automáticas.
+\end{itemize}
+
+\subsubsection*{Descripción de los principales casos de uso}
+
+\begin{table}[H]
+\centering
+\caption{Descripción de casos de uso principales — Subproceso 2}
+\label{tab:cu_sp2}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{1.5cm}|p{4cm}|p{2.5cm}|p{5.5cm}|}
+\hline
+\textbf{Código} & \textbf{Caso de uso} & \textbf{Actor principal} & \textbf{Descripción breve} \\
+\hline
+CU2-01 & Consultar catálogo de cursos disponibles & Estudiante &
+  El estudiante accede al catálogo de cursos del semestre activo.
+  \textit{Incluye:} visualizar vacantes en tiempo real y filtrar por horario/créditos. \\
+\hline
+CU2-02 & Seleccionar curso y sección & Estudiante &
+  El estudiante elige un curso y una sección.
+  \textit{Incluye:} validar pre-requisitos, verificar límite de créditos, detectar
+  conflictos de horario y reservar cupo temporal.
+  \textit{Extiende} con alerta si alguna validación falla. \\
+\hline
+CU2-03 & Confirmar registro de curso & Estudiante &
+  El estudiante confirma la selección.
+  \textit{Incluye:} actualizar vacantes por sección, generar comprobante PDF
+  y enviar notificación por correo institucional. \\
+\hline
+CU2-04 & Solicitar adición de curso & Estudiante &
+  El estudiante solicita añadir un curso después del registro inicial.
+  \textit{Incluye:} validar que el periodo de modificaciones esté vigente. \\
+\hline
+CU2-05 & Solicitar retiro de curso & Estudiante &
+  El estudiante solicita retirar un curso previamente registrado.
+  \textit{Incluye:} validar que el periodo de modificaciones esté vigente. \\
+\hline
+CU2-06 & Visualizar dashboard en tiempo real & Personal de Registros &
+  El personal de registros supervisa el proceso de matrícula con métricas
+  en tiempo real: matrículas registradas, vacantes y alertas de incidencias. \\
+\hline
+CU2-07 & Ampliar cupo de sección & Personal de Registros &
+  El personal administrativo incrementa el cupo de una sección desde el
+  tablero de control, con registro del cambio en el histórico. \\
+\hline
+CU2-08 & Gestionar solicitudes de modificación & Personal de Registros &
+  El personal de registros revisa y resuelve las solicitudes de adición o
+  retiro que requieren aprobación manual, notificando al estudiante. \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+% Reemplazar con la imagen generada desde el archivo .puml
+% Comando para generar: plantuml casos_uso_subproceso_2.puml
+\includegraphics[width=\textwidth]{sections/08_sistema_propuesto/06_casos_de_uso/images/casos_uso_subproceso_2.png}
+\caption{Diagrama de casos de uso — Subproceso 2: Selección y Registro de Cursos}
+\label{fig:cu_sp2}
+\end{figure}
+
+\textit{Nota: el diagrama fue modelado en PlantUML. El archivo fuente editable
+se encuentra en \texttt{diagramas/casos\_uso\_subproceso\_2.puml}.}
+]}
 
 % \begin{figure}[H]
 %     \centering

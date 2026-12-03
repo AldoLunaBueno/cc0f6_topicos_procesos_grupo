@@ -1,0 +1,150 @@
+@startuml
+' ============================================================
+'  BPMN TO BE — Subproceso 2: Selección y Registro de Cursos
+'  Notación: Swimlanes con carriles (Activity Diagram estilo BPMN)
+'  Responsable: Bianca
+' ============================================================
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #2C5F8A
+skinparam ActivityBackgroundColor #D6E8F7
+skinparam ActivityDiamondBorderColor #2C5F8A
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam swimlaneBorderColor #2C5F8A
+skinparam swimlaneTitleFontStyle bold
+skinparam swimlaneTitleFontSize 12
+
+|Estudiante|
+start
+:Ingresa al portal académico y
+se autentica con credenciales UNI;
+
+:Accede al módulo de
+**Selección de Cursos**;
+
+:Consulta catálogo de cursos
+disponibles para el semestre;
+
+note right
+  El sistema muestra en tiempo real:
+  - Vacantes disponibles por sección
+  - Horarios y aulas asignadas
+  - Indicadores de cupo (🟢🟡🔴)
+end note
+
+:Selecciona curso y sección deseados;
+
+|Sistema Académico|
+:Valida automáticamente:
+- Pre-requisitos aprobados
+- Límite de créditos no superado
+- Compatibilidad de horarios;
+
+if (¿Validación exitosa?) then (Sí)
+  :Reserva temporal del cupo
+  (bloqueo por 10 minutos);
+else (No)
+  :Muestra mensaje de error
+  detallado con motivo del rechazo;
+  |Estudiante|
+  :Revisa el error y elige
+  otro curso o sección;
+  note right
+    Puede ser:
+    - Pre-requisito incumplido
+    - Cruce de horarios
+    - Sin vacantes
+  end note
+  |Sistema Académico|
+  :Regresa al catálogo de cursos;
+  stop
+endif
+
+|Estudiante|
+:Revisa el resumen de selección
+(cursos, secciones, horarios, créditos);
+
+if (¿Confirma la selección?) then (Sí)
+  |Sistema Académico|
+  :Registra formalmente el curso
+  en la base de datos académica;
+
+  :Actualiza el contador de
+  vacantes de la sección;
+
+  :Genera comprobante de matrícula
+  en PDF con número de transacción;
+
+  :Envía notificación automática
+  al correo institucional del estudiante;
+
+  |Estudiante|
+  :Descarga comprobante en PDF
+  y visualiza confirmación en pantalla;
+
+  :Evalúa si desea registrar
+  otro curso;
+
+  if (¿Registrar otro curso?) then (Sí)
+    :Regresa al catálogo de cursos;
+    note right: Repite el flujo por cada curso
+  else (No — selección completa)
+    |Sistema Académico|
+    :Genera resumen final de matrícula
+    con todos los cursos registrados;
+
+    :Envía resumen completo
+    al correo institucional;
+
+    |Estudiante|
+    :Visualiza resumen final
+    de matrícula;
+  endif
+
+else (No — cancela)
+  |Sistema Académico|
+  :Libera la reserva temporal
+  del cupo;
+  |Estudiante|
+  :Regresa al catálogo o
+  abandona el proceso;
+endif
+
+|Área de Registros / Supervisión|
+:Monitorea el proceso de matrícula
+en tiempo real (dashboard);
+
+note right
+  Acciones disponibles:
+  - Ampliar cupos por sección
+  - Atender excepciones vía módulo digital
+  - Generar reportes en tiempo real
+end note
+
+:Gestiona solicitudes de modificación
+(adición/retiro) a través del
+módulo digital;
+
+if (¿Solicitud de modificación recibida?) then (Sí)
+  |Sistema Académico|
+  :Valida si está dentro del
+  periodo de modificaciones habilitado;
+
+  if (¿Periodo vigente?) then (Sí)
+    :Procesa la modificación
+    automáticamente y actualiza el registro;
+    :Notifica al estudiante
+    el resultado del cambio;
+  else (No)
+    :Rechaza la solicitud e informa
+    al estudiante el cierre del periodo;
+  endif
+else (No)
+  :Proceso de matrícula concluido;
+endif
+
+stop
+@enduml

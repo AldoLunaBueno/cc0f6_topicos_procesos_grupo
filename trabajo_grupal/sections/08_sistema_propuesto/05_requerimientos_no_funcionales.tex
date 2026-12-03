@@ -1,14 +1,24 @@
-% TODO: Listar los requerimientos no funcionales (seguridad, rendimiento, disponibilidad, usabilidad, escalabilidad, compatibilidad, recuperabilidad, mantenibilidad).
+El cat\'alogo de requerimientos no funcionales aplica a todo el sistema y complementa los requerimientos por subproceso. Sus categor\'ias cubren rendimiento, seguridad, disponibilidad, usabilidad, escalabilidad, compatibilidad, recuperabilidad y mantenibilidad. La tabla~\ref{tab:rnf_sistema} presenta el cat\'alogo.
 
-\textit{[Pendiente: Completar el catálogo de requerimientos no funcionales del sistema propuesto.]}
-
-% \begin{table}[H]
-% \centering
-% \begin{tabular}{|l|l|p{9cm}|}
-% \hline
-% \textbf{Código} & \textbf{Categoría} & \textbf{Requerimiento no funcional} \\ \hline
-% RNF01 & Rendimiento & ... \\ \hline
-% RNF02 & Seguridad & ... \\ \hline
-% \end{tabular}
-% \caption{Catálogo de requerimientos no funcionales}
-% \end{table}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|p{9cm}|}
+\hline
+\textbf{Código} & \textbf{Categoría} & \textbf{Requerimiento no funcional} \\ \hline
+RNF01 & Rendimiento & Las consultas de matr\'icula responden en menos de 3 segundos en las horas pico del periodo de matr\'icula. \\ \hline
+RNF02 & Rendimiento & La generaci\'on del padr\'on nacional se completa en menos de 30 minutos desde la solicitud del cierre. \\ \hline
+RNF03 & Seguridad & El acceso se controla con perfiles diferenciados para las Facultades, la DIRCE, los estudiantes y los docentes. \\ \hline
+RNF04 & Seguridad & Cada modificaci\'on queda en una bit\'acora de auditor\'ia con autor, fecha y resoluci\'on, sin posibilidad de edici\'on posterior. \\ \hline
+RNF05 & Seguridad & La informaci\'on acad\'emica viaja cifrada en tr\'ansito y se respalda de forma diaria. \\ \hline
+RNF06 & Disponibilidad & El sistema mantiene una disponibilidad del 99.5 \% en los periodos de matr\'icula, verificaci\'on y cierre. \\ \hline
+RNF07 & Disponibilidad & El servicio soporta ca\'idas parciales sin perder los asientos en curso del registro de matr\'icula. \\ \hline
+RNF08 & Usabilidad & La interfaz opera en espa\~nol y funciona en los navegadores comunes sin instalaci\'on adicional. \\ \hline
+RNF09 & Usabilidad & Las tareas de visado y de cierre se completan en pantalla con un m\'aximo de tres pasos. \\ \hline
+RNF10 & Escalabilidad & La arquitectura modular incorpora los dem\'as subprocesos de la cadena de valor sin redise\~no. \\ \hline
+RNF11 & Compatibilidad & El sistema intercambia informaci\'on con el SIGA vigente y con los formatos de los archivos digitales de consolidaci\'on. \\ \hline
+RNF12 & Recuperabilidad & Ante una falla, el sistema restaura el registro al \'ultimo punto de verificaci\'on en un m\'aximo de 4 horas. \\ \hline
+RNF13 & Mantenibilidad & Los m\'odulos del sistema se actualizan de forma independiente durante el periodo acad\'emico sin suspender el servicio. \\ \hline
+\end{tabular}
+\caption{Catálogo de requerimientos no funcionales del sistema propuesto}
+\label{tab:rnf_sistema}
+\end{table}

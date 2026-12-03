@@ -1,0 +1,94 @@
+@startuml casos_uso_subproceso_2
+' ============================================================
+'  DIAGRAMA DE CASOS DE USO
+'  Subproceso 2: Selección y Registro de Cursos
+'  Actores: Estudiante, Sistema Académico, Personal de Registros
+'  Responsable: Bianca
+' ============================================================
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam ActorBorderColor #2C5F8A
+skinparam ActorBackgroundColor #D6E8F7
+skinparam UsecaseBorderColor #2C5F8A
+skinparam UsecaseBackgroundColor #EEF6FF
+skinparam ArrowColor #333333
+skinparam packageBorderColor #2C5F8A
+skinparam packageBackgroundColor #F7FBFF
+skinparam packageStyle rectangle
+
+' ─── ACTORES ───────────────────────────────────────────────
+actor "Estudiante" as EST
+actor "Personal de\nRegistros" as REG
+actor "Sistema\nAcadémico" as SIS <<sistema>>
+
+' ─── SISTEMA (rectángulo del sistema) ──────────────────────
+rectangle "Sistema de Selección y Registro de Cursos" as SSRC {
+
+  ' --- Consulta de catálogo ---
+  usecase "Consultar catálogo\nde cursos disponibles" as UC01
+  usecase "Visualizar vacantes\nen tiempo real" as UC02
+  usecase "Filtrar cursos por\nhorario / créditos" as UC03
+
+  ' --- Selección ---
+  usecase "Seleccionar curso\ny sección" as UC04
+  usecase "Validar pre-requisitos\nautomáticamente" as UC05
+  usecase "Verificar límite\nde créditos" as UC06
+  usecase "Detectar conflictos\nde horario" as UC07
+  usecase "Reservar cupo\ntemporal (10 min)" as UC08
+
+  ' --- Registro ---
+  usecase "Confirmar registro\nde curso" as UC09
+  usecase "Actualizar vacantes\npor sección" as UC10
+  usecase "Generar comprobante\nde matrícula en PDF" as UC11
+  usecase "Enviar notificación\npor correo institucional" as UC12
+
+  ' --- Modificación ---
+  usecase "Solicitar adición\nde curso" as UC13
+  usecase "Solicitar retiro\nde curso" as UC14
+  usecase "Validar periodo de\nmodificaciones vigente" as UC15
+
+  ' --- Supervisión ---
+  usecase "Visualizar dashboard\nen tiempo real" as UC16
+  usecase "Ampliar cupo\nde sección" as UC17
+  usecase "Gestionar solicitudes\nde modificación" as UC18
+
+}
+
+' ─── RELACIONES ESTUDIANTE ─────────────────────────────────
+EST --> UC01 : consulta
+EST --> UC04 : selecciona
+EST --> UC09 : confirma
+EST --> UC13 : solicita
+EST --> UC14 : solicita
+
+' ─── INCLUDE (flujos obligatorios) ─────────────────────────
+UC01 ..> UC02 : <<include>>
+UC01 ..> UC03 : <<include>>
+UC04 ..> UC05 : <<include>>
+UC04 ..> UC06 : <<include>>
+UC04 ..> UC07 : <<include>>
+UC04 ..> UC08 : <<include>>
+UC09 ..> UC10 : <<include>>
+UC09 ..> UC11 : <<include>>
+UC09 ..> UC12 : <<include>>
+UC13 ..> UC15 : <<include>>
+UC14 ..> UC15 : <<include>>
+
+' ─── EXTEND (flujos alternativos/excepcionales) ─────────────
+UC05 ..> UC04 : <<extend>>\n[pre-requisito\nno cumplido]
+UC07 ..> UC04 : <<extend>>\n[conflicto\nde horario]
+UC06 ..> UC04 : <<extend>>\n[límite de\ncréditos superado]
+
+' ─── RELACIONES PERSONAL DE REGISTROS ──────────────────────
+REG --> UC16 : supervisa
+REG --> UC17 : amplía cupo
+REG --> UC18 : gestiona
+
+' ─── RELACIONES SISTEMA ACADÉMICO (actor externo) ───────────
+SIS --> UC05 : verifica historial
+SIS --> UC10 : actualiza BD
+SIS --> UC12 : envía correo
+
+@enduml
