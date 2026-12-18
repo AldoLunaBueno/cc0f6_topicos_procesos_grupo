@@ -121,7 +121,23 @@ trabajo_grupal/
     │   ├── 06_casos_de_uso/              # casos_uso_subproceso_{1,2,3a,3b}.tex
     │   └── 07_historias_usuario/         # historias_usuario_subproceso_{1,2,3a,3b}.tex
     │
-    └── 99_referencias.tex                # Referencias bibliográficas
+    ├── 09_prototipos.tex                 # Sección 9: Prototipos (N.º 12 de la guía)
+    ├── 09_prototipos/
+    │   ├── 01_arquitectura_basica.tex    # Transversal (Aldo)
+    │   ├── 02_pantallas_principales/     # prototipos_subproceso_{1,2,3a,3b}.tex
+    │   └── 03_flujo_navegacion.tex       # Transversal (Bianca)
+    │
+    ├── 10_trazabilidad.tex               # Sección 10: Trazabilidad (N.º 13 de la guía)
+    ├── 10_trazabilidad/
+    │   └── trazabilidad_subproceso_{1,2,3a,3b}.tex
+    │
+    ├── 11_cierre.tex                     # Sección 11: Cierre (N.º 14 de la guía)
+    ├── 11_cierre/
+    │   ├── 01_conclusiones.tex           # Transversal (Andrew)
+    │   └── 02_recomendaciones.tex        # Transversal (Anthony)
+    │
+    ├── 99_referencias.tex                # Referencias bibliográficas
+    └── 99_anexos.tex                     # Anexos de entrega final (Anthony)
 ```
 
 ---
@@ -157,6 +173,17 @@ Dentro de cada archivo encontrarás:
 | `03_fuentes_consultadas/` | `fuentes_subproceso_X.tex` | De dónde provino la información del subproceso (personas, áreas, reglamentos, documentos o sistemas consultados). |
 | `04_resultados/` | `resultados_subproceso_X.tex` | Principales hallazgos obtenidos en el subproceso al aplicar la técnica e instrumento (actividades observadas, tiempos de espera, problemas encontrados). |
 | `05_evidencias/` | `evidencias_subproceso_X.tex` | Elementos que respaldan o comprueban los resultados del subproceso (capturas, formatos, comunicados, registros, etc.). |
+
+### 3.3. Último avance: Prototipos, Trazabilidad y Cierre
+
+Cada integrante completa **2 pantallas de su subproceso** (usando la plantilla única [`trabajo_grupal/prototipos/plantilla_pantalla.html`](trabajo_grupal/prototipos/plantilla_pantalla.html) con estilo INTRALU y colores UNI, exportadas a PNG en `trabajo_grupal/images/`), su subtabla en `10_trazabilidad/`, y **1 bloque transversal**:
+
+| Integrante | Subproceso | Pantallas (`images/`) | Bloque transversal |
+| :--- | :--- | :--- | :--- |
+| **Aldo** | `subproceso_1` | `prototipo_00_acceso.png`, `prototipo_1_1_habilitacion_turno.png`, `prototipo_1_2_gestion_habilitacion.png` | `01_arquitectura_basica.tex` + plantilla HTML |
+| **Bianca** | `subproceso_2` | `prototipo_2_1_catalogo_seleccion.png`, `prototipo_2_2_dashboard_registros.png` | `03_flujo_navegacion.tex` |
+| **Andrew** | `subproceso_3a` | `prototipo_3a_1_preficha_solicitud.png`, `prototipo_3a_2_bandeja_dictamen.png` | `01_conclusiones.tex` |
+| **Anthony** | `subproceso_3b` | `prototipo_3b_1_cierre_visado.png`, `prototipo_3b_2_boleta_padrones.png` | `02_recomendaciones.tex` + `99_anexos.tex` |
 
 ---
 
