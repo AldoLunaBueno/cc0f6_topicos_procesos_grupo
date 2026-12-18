@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- EDITAR AQUI: Título de la pestaña / código de pantalla -->
+  <title>PROT-XX | Plataforma Integrada de Matrícula Regular UNI</title>
+  <style>
+    :root {
+      /* Paleta institucional UNI + apariencia INTRALU */
+      --uni-granate: #711610;        /* Manual 2015: RGB(113, 22, 16) */
+      --uni-granate-osc: #5a110c;
+      --uni-crema: #e6d9aa;          /* Manual 2015: RGB(230, 217, 170) */
+      --uni-crema-suave: #f6f0dc;    /* Fondo de ítem activo estilo INTRALU */
+      --uni-azul: #003891;           /* Manual 2019: Pantone 661 C */
+      --uni-azul-suave: #e8eef8;
+      --uni-gris: #9a999d;           /* Manual 2015: RGB(154, 153, 157) */
+      --bg-canvas: #e9ebee;
+      --surface: #ffffff;
+      --text-main: #2c2e33;
+      --text-muted: #6c7078;
+      --border: #e1e4e8;
+      --table-head: #4a4a4a;
+
+      /* Semántica de estados */
+      --ok-bg: #e7f6ec;
+      --ok-fg: #1d6f42;
+      --warn-bg: #fff4df;
+      --warn-fg: #9a6100;
+      --err-bg: #fdebec;
+      --err-fg: #a12029;
+      --info-bg: #e3f5fb;
+      --info-fg: #0b6b88;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      background: #d7dade;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* Lienzo fijo 1280x800 para capturas uniformes en todo el grupo */
+    .app-frame {
+      width: 1280px;
+      min-height: 800px;
+      background: var(--bg-canvas);
+      display: flex;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+    }
+
+    /* Sidebar izquierdo estilo INTRALU */
+    .sidebar {
+      width: 235px;
+      background: var(--uni-granate);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 18px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 14px;
+    }
+
+    .brand img {
+      width: 28px;
+      height: 34px;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 4px;
+      padding: 2px;
+    }
+
+    .brand-text {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--uni-crema);
+      letter-spacing: 0.2px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-item.active {
+      background: var(--uni-crema-suave);
+      color: var(--uni-granate);
+      font-weight: 700;
+    }
+
+    .nav-sub {
+      padding: 8px 12px 8px 26px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .nav-sub.active {
+      background: rgba(230, 217, 170, 0.24);
+      color: #ffffff;
+      font-weight: 600;
+      border-left: 3px solid var(--uni-crema);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 11px;
+      color: var(--uni-crema);
+      opacity: 0.9;
+    }
+
+    /* Zona principal */
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 24px 24px 24px;
+      gap: 16px;
+    }
+
+    /* Barra superior blanca flotante */
+    .topbar {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .module-chip {
+      background: var(--uni-azul-suave);
+      color: var(--uni-azul);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 56, 145, 0.2);
+    }
+
+    .user-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .user-meta {
+      text-align: right;
+      line-height: 1.25;
+    }
+
+    .user-name { font-weight: 700; color: var(--text-main); }
+    .user-role { font-size: 11px; color: var(--text-muted); }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--uni-granate);
+      color: var(--uni-crema-suave);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* Breadcrumb y acciones */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .breadcrumb {
+      font-size: 18px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .breadcrumb strong {
+      color: #4c515b;
+      font-weight: 700;
+    }
+
+    .period-select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+
+    /* Alertas */
+    .alert {
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-left: 4px solid;
+    }
+
+    .alert-ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-fg); }
+    .alert-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-fg); }
+    .alert-err { background: var(--err-bg); color: var(--err-fg); border-color: var(--err-fg); }
+    .alert-info { background: var(--uni-azul-suave); color: var(--uni-azul); border-color: var(--uni-azul); }
+
+    /* Tarjetas KPI */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-value { font-size: 20px; font-weight: 700; color: var(--text-main); }
+    .kpi-label { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+    .kpi-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      background: var(--uni-crema-suave);
+      color: var(--uni-granate);
+    }
+
+    /* Paneles y tablas */
+    .card {
+      background: var(--surface);
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-title { font-size: 14.5px; font-weight: 700; color: var(--text-main); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    thead th {
+      background: var(--table-head);
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 11.5px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Píldoras y botones */
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .pill-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .pill-err { background: var(--err-bg); color: var(--err-fg); }
+    .pill-info { background: var(--info-bg); color: var(--info-fg); }
+    .pill-granate { background: #f3e6e5; color: var(--uni-granate); }
+
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--uni-granate); color: #ffffff; }
+    .btn-secondary { background: var(--uni-azul); color: #ffffff; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--uni-gris);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-frame">
+    <!-- SIDEBAR FIJO (mantener igual, solo mover la clase .active al módulo correspondiente) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="../images/logo-uni.png" alt="UNI" />
+        <div class="brand-text">
+          INTRALU
+          <span class="brand-sub">Matrícula Regular UNI</span>
+        </div>
+      </div>
+
+      <ul class="nav-list">
+        <li class="nav-item">Inicio</li>
+        <li class="nav-item active">Matrícula Regular</li>
+        <!-- EDITAR AQUI: marcar con .active la subvista correspondiente -->
+        <li class="nav-sub active">Habilitación y Turno (M2)</li>
+        <li class="nav-sub">Selección de Cursos (M3)</li>
+        <li class="nav-sub">Auditoría y Rectificación (M4)</li>
+        <li class="nav-sub">Cierre y Boleta (M5)</li>
+        <li class="nav-item">Reportes y Alertas (M6)</li>
+        <li class="nav-item">Seguridad y Roles (M1)</li>
+      </ul>
+
+      <div class="sidebar-footer">
+        Plataforma Integrada UNI · v2.0
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-area">
+      <!-- Barra superior -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <!-- EDITAR AQUI: Código de pantalla y módulo -->
+          <span class="module-chip">PROT-XX · Módulo M2</span>
+          <span>Periodo académico activo: <strong>2026-2</strong></span>
+        </div>
+        <div class="user-box">
+          <div class="user-meta">
+            <!-- EDITAR AQUI: Nombre y rol del usuario mostrado en la vista -->
+            <div class="user-name">ALDO LUNA BUENO</div>
+            <div class="user-role">Rol: Estudiante Regular</div>
+          </div>
+          <div class="avatar">AL</div>
+        </div>
+      </header>
+
+      <!-- Breadcrumb -->
+      <div class="page-header">
+        <!-- EDITAR AQUI: Ruta de navegación de la pantalla -->
+        <div class="breadcrumb">Matrícula Regular / <strong>Título de la Pantalla</strong></div>
+        <div class="period-select">Periodo: <strong>2026-2</strong></div>
+      </div>
+
+      <!-- EDITAR AQUI: Banner informativo o de estado (usar alert-ok, alert-warn, alert-err o alert-info) -->
+      <div class="alert alert-info">
+        <span><strong>Estado del flujo:</strong> Mensaje breve de confirmación, alerta o instrucción del caso de uso.</span>
+        <button class="btn btn-secondary">Acción secundaria</button>
+      </div>
+
+      <!-- EDITAR AQUI: Fila de tarjetas KPI (eliminar o ajustar según la pantalla) -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-value">14.85</div>
+            <div class="kpi-label">Promedio ponderado</div>
+          </div>
+          <div class="kpi-icon">P</div>
+        </div>
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-value">24</div>
+            <div class="kpi-label">Tope de créditos</div>
+          </div>
+          <div class="kpi-icon">C</div>
+        </div>
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-value">Habilitado</div>
+            <div class="kpi-label">Autoseguro y adeudos</div>
+          </div>
+          <div class="kpi-icon">OK</div>
+        </div>
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-value">Turno 1</div>
+            <div class="kpi-label">09:00 - 11:00 h</div>
+          </div>
+          <div class="kpi-icon">T</div>
+        </div>
+      </section>
+
+      <!-- EDITAR AQUI: Tabla principal o formulario del caso de uso -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">Listado principal de registros / cursos / solicitudes</div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline">Exportar PDF</button>
+            <button class="btn btn-primary">Confirmar operación</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Descripción</th>
+              <th>Detalle</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CC0F6-A</td>
+              <td>TÓPICOS DE CIENCIA DE LA COMPUTACIÓN III</td>
+              <td>4 créditos · Sección A</td>
+              <td><span class="pill pill-ok">Habilitado</span></td>
+              <td><button class="btn btn-outline">Ver detalle</button></td>
+            </tr>
+            <tr>
+              <td>CC3M2-A</td>
+              <td>MATEMÁTICA COMPUTACIONAL</td>
+              <td>4 créditos · Sección A</td>
+              <td><span class="pill pill-warn">Pendiente</span></td>
+              <td><button class="btn btn-secondary">Gestionar</button></td>
+            </tr>
+            <tr>
+              <td>CC412-B</td>
+              <td>PROYECTO DE TESIS I</td>
+              <td>4 créditos · Sección B</td>
+              <td><span class="pill pill-granate">Obligatorio</span></td>
+              <td><button class="btn btn-primary">Seleccionar</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
