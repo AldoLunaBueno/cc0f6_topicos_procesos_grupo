@@ -1,0 +1,32 @@
+% TODO (Responsable: Aldo):
+% 1. Redactar la descripción de la arquitectura conceptual en 4 capas de la
+%    Plataforma Integrada de Matrícula Regular UNI (Presentación Web,
+%    Lógica de Negocio M1-M6, Persistencia/Auditoría e Integraciones Externas:
+%    SIGA, Caja UNI/Autoseguro, SUNEDU/MINEDU).
+% 2. Crear el diagrama conceptual en trabajo_grupal/diagramas/arquitectura_basica.puml
+%    y compilarlo a trabajo_grupal/images/arquitectura_basica.png.
+% 3. Descomentar el bloque \begin{figure} cuando la imagen exista.
+
+La arquitectura conceptual del sistema propuesto organiza la solución en cuatro capas desacopladas para garantizar disponibilidad continua durante el periodo de matrícula, trazabilidad transaccional e interoperabilidad con los sistemas institucionales vigentes. La Tabla~\ref{tab:arquitectura_capas} resume las responsabilidades de cada capa.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|p{3.4cm}|p{4.6cm}|p{5.6cm}|}
+\hline
+\textbf{Capa} & \textbf{Componentes principales} & \textbf{Responsabilidad} \\ \hline
+Presentación Web & Portal único responsivo (perfiles Estudiante, Docente, Facultad, Escuela y DIRCE) & Exponer las interfaces de consulta, selección, rectificación y cierre sin instalación local. \\ \hline
+Lógica de Negocio & Módulos M1--M6 (Seguridad RBAC, Habilitación, Selección, Auditoría, Cierre y Notificaciones) & Ejecutar reglas académicas, reservas concurrentes de vacantes, dictámenes y alertas. \\ \hline
+Persistencia y Auditoría & Base de datos transaccional y bitácora inmutable de operaciones & Almacenar registros de matrícula, estados de Pre-Ficha y trazabilidad de cambios. \\ \hline
+Integraciones Externas & SIGA-ORCE, Caja UNI / Recaudación, SUNEDU / MINEDU y correo institucional & Sincronizar pagos de autoseguro, consolidar el registro oficial y emitir padrones nacionales. \\ \hline
+\end{tabular}
+\caption{Capas de la arquitectura conceptual del sistema propuesto}
+\label{tab:arquitectura_capas}
+\end{table}
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.95\textwidth]{arquitectura_basica.png}
+%     \caption{Diagrama conceptual de arquitectura básica de la plataforma propuesta}
+%     \label{fig:arquitectura_basica}
+% \end{figure}

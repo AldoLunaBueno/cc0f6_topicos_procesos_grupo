@@ -1,0 +1,21 @@
+% TODO (Responsable: Bianca):
+% 1. Crear el diagrama de flujo de navegación entre pantallas (PROT-00 hasta PROT-3B.2)
+%    en trabajo_grupal/diagramas/flujo_navegacion.puml y compilarlo a
+%    trabajo_grupal/images/flujo_navegacion.png.
+% 2. Completar la explicación narrativa del recorrido para el Estudiante y para los
+%    actores administrativos/académicos.
+% 3. Descomentar el bloque \begin{figure} cuando la imagen exista.
+
+El flujo de navegación de la plataforma articula de manera continua las pantallas principales de los cuatro subprocesos a partir de un único punto de acceso institucional (\textbf{PROT-00}). Según el rol asignado en el módulo de seguridad (\textbf{M1}), el usuario accede a su recorrido operativo correspondiente:
+
+\begin{enumerate}
+  \item \textbf{Recorrido del Estudiante Regular:} inicia sesión en \textbf{PROT-00} y consulta su estado de habilitación, ficha reactiva y turno en \textbf{PROT-1.1}. Al abrirse su franja horaria, pasa al catálogo y registro de cursos en \textbf{PROT-2.1}. Si la auditoría automática detecta observaciones en su Pre-Ficha, revisa el detalle y envía su solicitud única de rectificación en \textbf{PROT-3A.1}. Finalmente, tras el cierre oficial, descarga su Boleta de Matrícula visada desde \textbf{PROT-3B.2}.
+  \item \textbf{Recorrido Administrativo y Académico (Facultad, Escuela, Registros y DIRCE):} ingresa mediante \textbf{PROT-00}. El personal de Facultad y tutores habilita adeudos, consejerías y nóminas en \textbf{PROT-1.2}; el área de Registros supervisa vacantes y amplía cupos en \textbf{PROT-2.2}; la Dirección de Escuela y Comisión emiten dictámenes en \textbf{PROT-3A.2}; y Estadística de Facultad junto con DIRCE ejecutan el cierre, visado electrónico y reporte nacional en \textbf{PROT-3B.1}, habilitando los padrones definitivos para docentes en \textbf{PROT-3B.2}.
+\end{enumerate}
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.95\textwidth]{flujo_navegacion.png}
+%     \caption{Flujo de navegación entre pantallas principales de la plataforma}
+%     \label{fig:flujo_navegacion}
+% \end{figure}
