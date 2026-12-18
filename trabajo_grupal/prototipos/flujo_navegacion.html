@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Flujo de navegación | Plataforma Integrada de Matrícula Regular UNI</title>
+<!--
+  Diagrama de flujo de navegación entre pantallas principales (PROT-00 a PROT-3B.2).
+  Responsable: Bianca.
+  Captura: abrir en Chrome/Edge al 100 % y guardar como trabajo_grupal/images/flujo_navegacion.png
+  (lienzo fijo de 1640 x 750 px; se exportó con factor de escala 2 para mayor nitidez).
+-->
+<style>
+  body { margin: 0; background: #fff; }
+  svg { display: block; font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+  .panel { fill: #f6f0dc; stroke: #e6d9aa; stroke-width: 1.5; }
+  .ptitle { fill: #711610; font-size: 14px; font-weight: 700; }
+  .psub { fill: #711610; font-size: 12px; }
+  .node { fill: #fff; stroke: #9a999d; stroke-width: 1.4; }
+  .ncode { font-size: 14px; font-weight: 700; fill: #2c2e33; }
+  .ntxt { font-size: 12.5px; fill: #2c2e33; }
+  .root { fill: #711610; stroke: #5a110c; }
+  .root-t { fill: #fff; }
+  .stu { stroke: #711610; stroke-width: 2.6; fill: none; }
+  .adm { stroke: #003891; stroke-width: 2; fill: none; }
+  .inf { stroke: #9a999d; stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; }
+  .l-stu { fill: #711610; font-size: 12px; font-weight: 600; }
+  .l-adm { fill: #003891; font-size: 12px; font-weight: 600; }
+  .l-inf { fill: #6c7078; font-size: 11.5px; font-style: italic; }
+  .rowlbl { fill: #6c7078; font-size: 11px; letter-spacing: .5px; }
+</style>
+</head>
+<body>
+<svg width="1640" height="750" viewBox="0 90 1640 750" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a-stu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#711610"/></marker>
+    <marker id="a-adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#003891"/></marker>
+    <marker id="a-inf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9a999d" stroke-width="1.6"/></marker>
+  </defs>
+
+  <!-- ===== Columnas por subproceso ===== -->
+  <rect class="panel" x="260"  y="140" width="310" height="540" rx="12"/>
+  <rect class="panel" x="590"  y="140" width="310" height="540" rx="12"/>
+  <rect class="panel" x="920"  y="140" width="310" height="540" rx="12"/>
+  <rect class="panel" x="1250" y="140" width="310" height="540" rx="12"/>
+  <text class="ptitle" x="415"  y="168" text-anchor="middle">Subproceso 1 · Módulo M2</text>
+  <text class="psub"   x="415"  y="186" text-anchor="middle">Acreditación y Pre-requisitos</text>
+  <text class="ptitle" x="745"  y="168" text-anchor="middle">Subproceso 2 · Módulo M3</text>
+  <text class="psub"   x="745"  y="186" text-anchor="middle">Selección y Registro de Cursos</text>
+  <text class="ptitle" x="1075" y="168" text-anchor="middle">Subproceso 3.A · Módulo M4</text>
+  <text class="psub"   x="1075" y="186" text-anchor="middle">Verificación y Control de Reglas</text>
+  <text class="ptitle" x="1405" y="168" text-anchor="middle">Subproceso 3.B · Módulo M5</text>
+  <text class="psub"   x="1405" y="186" text-anchor="middle">Confirmación y Registro Oficial</text>
+
+
+  <!-- ===== PROT-00 ===== -->
+  <rect class="root" x="30" y="380" width="190" height="90" rx="12"/>
+  <text class="ncode root-t" x="125" y="408" text-anchor="middle">PROT-00</text>
+  <text class="ntxt root-t" x="125" y="428" text-anchor="middle">Acceso institucional @uni.pe</text>
+  <text class="ntxt root-t" x="125" y="446" text-anchor="middle">y selección de rol (M1)</text>
+
+  <!-- ===== Nodos fila superior (Estudiante) ===== -->
+  <rect class="node" x="295"  y="230" width="240" height="80" rx="10"/>
+  <text class="ncode" x="415" y="258" text-anchor="middle">PROT-1.1</text>
+  <text class="ntxt"  x="415" y="277" text-anchor="middle">Habilitación, ficha reactiva</text>
+  <text class="ntxt"  x="415" y="294" text-anchor="middle">y turno asignado</text>
+
+  <rect class="node" x="625"  y="230" width="240" height="80" rx="10" style="stroke:#711610;stroke-width:2.2"/>
+  <text class="ncode" x="745" y="258" text-anchor="middle">PROT-2.1</text>
+  <text class="ntxt"  x="745" y="277" text-anchor="middle">Catálogo, validaciones</text>
+  <text class="ntxt"  x="745" y="294" text-anchor="middle">y confirmación de matrícula</text>
+
+  <rect class="node" x="955"  y="230" width="240" height="80" rx="10"/>
+  <text class="ncode" x="1075" y="258" text-anchor="middle">PROT-3A.1</text>
+  <text class="ntxt"  x="1075" y="277" text-anchor="middle">Pre-Ficha auditada y</text>
+  <text class="ntxt"  x="1075" y="294" text-anchor="middle">solicitud única de rectificación</text>
+
+  <rect class="node" x="1285" y="230" width="240" height="80" rx="10"/>
+  <text class="ncode" x="1405" y="258" text-anchor="middle">PROT-3B.2</text>
+  <text class="ntxt"  x="1405" y="277" text-anchor="middle">Boleta de Matrícula visada</text>
+  <text class="ntxt"  x="1405" y="294" text-anchor="middle">y padrón oficial de aula</text>
+
+  <!-- ===== Nodos fila inferior (Administrativo / Académico) ===== -->
+  <rect class="node" x="295"  y="500" width="240" height="80" rx="10"/>
+  <text class="ncode" x="415" y="528" text-anchor="middle">PROT-1.2</text>
+  <text class="ntxt"  x="415" y="547" text-anchor="middle">Gestión de adeudos, tutoría</text>
+  <text class="ntxt"  x="415" y="564" text-anchor="middle">y nómina de promoción</text>
+
+  <rect class="node" x="625"  y="500" width="240" height="80" rx="10" style="stroke:#003891;stroke-width:2.2"/>
+  <text class="ncode" x="745" y="528" text-anchor="middle">PROT-2.2</text>
+  <text class="ntxt"  x="745" y="547" text-anchor="middle">Tablero de control, cupos</text>
+  <text class="ntxt"  x="745" y="564" text-anchor="middle">y modificaciones</text>
+
+  <rect class="node" x="955"  y="500" width="240" height="80" rx="10"/>
+  <text class="ncode" x="1075" y="528" text-anchor="middle">PROT-3A.2</text>
+  <text class="ntxt"  x="1075" y="547" text-anchor="middle">Bandeja priorizada de</text>
+  <text class="ntxt"  x="1075" y="564" text-anchor="middle">rectificaciones y dictamen</text>
+
+  <rect class="node" x="1285" y="500" width="240" height="80" rx="10"/>
+  <text class="ncode" x="1405" y="528" text-anchor="middle">PROT-3B.1</text>
+  <text class="ntxt"  x="1405" y="547" text-anchor="middle">Cierre conjunto, visado</text>
+  <text class="ntxt"  x="1405" y="564" text-anchor="middle">y reporte nacional</text>
+
+  <!-- ===== Recorrido del Estudiante ===== -->
+  <path class="stu" d="M220,400 L245,400 L245,270 L291,270" marker-end="url(#a-stu)"/>
+  <text class="l-stu" x="236" y="365" text-anchor="end">Estudiante</text>
+  <path class="stu" d="M535,270 L621,270" marker-end="url(#a-stu)"/>
+  <text class="l-stu" x="580" y="258" text-anchor="middle">turno abierto</text>
+  <path class="stu" d="M865,270 L951,270" marker-end="url(#a-stu)"/>
+  <text class="l-stu" x="910" y="244" text-anchor="middle">Pre-Ficha con</text>
+  <text class="l-stu" x="910" y="259" text-anchor="middle">observaciones</text>
+  <path class="stu" d="M1195,270 L1281,270" marker-end="url(#a-stu)"/>
+  <text class="l-stu" x="1240" y="244" text-anchor="middle">tras el</text>
+  <text class="l-stu" x="1240" y="259" text-anchor="middle">cierre</text>
+  <!-- Alternativa sin observaciones -->
+  <path class="stu" style="stroke-dasharray:9 6;stroke-width:2" d="M858,230 L858,112 L1545,112 L1545,250 L1529,250" marker-end="url(#a-stu)"/>
+  <rect x="1095" y="100" width="240" height="22" fill="#fff"/>
+  <text class="l-stu" x="1215" y="116" text-anchor="middle">Pre-Ficha sin observaciones</text>
+
+  <!-- ===== Recorrido administrativo / académico (bus inferior) ===== -->
+  <path class="adm" d="M125,470 L125,730 L1595,730 L1595,292 L1529,292" marker-end="url(#a-adm)"/>
+  <path class="adm" d="M415,730 L415,584"  marker-end="url(#a-adm)"/>
+  <path class="adm" d="M745,730 L745,584"  marker-end="url(#a-adm)"/>
+  <path class="adm" d="M1075,730 L1075,584" marker-end="url(#a-adm)"/>
+  <path class="adm" d="M1405,730 L1405,584" marker-end="url(#a-adm)"/>
+  <text class="l-adm" x="423" y="625">Facultad / Tutor /</text>
+  <text class="l-adm" x="423" y="641">Escuela Profesional</text>
+  <text class="l-adm" x="753" y="633">Personal de Registros</text>
+  <text class="l-adm" x="1083" y="625">Dirección de Escuela /</text>
+  <text class="l-adm" x="1083" y="641">Comisión de Matrícula</text>
+  <text class="l-adm" x="1413" y="625">Estadística de</text>
+  <text class="l-adm" x="1413" y="641">Facultad / DIRCE</text>
+  <text class="l-adm" x="1588" y="420" text-anchor="middle" transform="rotate(-90 1588 420)">Docente (padrón de aula)</text>
+
+  <!-- ===== Intercambio de información entre pantallas ===== -->
+  <path class="inf" d="M415,500 L415,316" marker-end="url(#a-inf)"/>
+  <text class="l-inf" x="423" y="410">habilitación y turno</text>
+  <path class="inf" d="M745,500 L745,316" marker-end="url(#a-inf)"/>
+  <text class="l-inf" x="753" y="410">cupo ampliado /</text>
+  <text class="l-inf" x="753" y="425">resultado de solicitud</text>
+  <path class="inf" d="M1050,310 L1050,494" marker-end="url(#a-inf)"/>
+  <text class="l-inf" x="1042" y="410" text-anchor="end">solicitud</text>
+  <path class="inf" d="M1100,500 L1100,316" marker-end="url(#a-inf)"/>
+  <text class="l-inf" x="1108" y="410">dictamen</text>
+  <path class="inf" d="M1405,500 L1405,316" marker-end="url(#a-inf)"/>
+  <text class="l-inf" x="1413" y="410">boleta visada</text>
+  <text class="l-inf" x="1413" y="425">y padrones</text>
+
+  <!-- ===== Leyenda ===== -->
+  <rect x="380" y="770" width="1080" height="56" rx="10" fill="#fff" stroke="#e1e4e8"/>
+  <text x="400" y="803" style="font-size:12.5px;font-weight:700;fill:#4a4a4a">Leyenda:</text>
+  <path class="stu" d="M470,798 L530,798" marker-end="url(#a-stu)"/>
+  <text x="540" y="803" style="font-size:12.5px;fill:#2c2e33">Recorrido del Estudiante</text>
+  <path class="adm" d="M720,798 L780,798" marker-end="url(#a-adm)"/>
+  <text x="790" y="803" style="font-size:12.5px;fill:#2c2e33">Recorrido administrativo / académico</text>
+  <path class="inf" d="M1040,798 L1100,798" marker-end="url(#a-inf)"/>
+  <text x="1110" y="803" style="font-size:12.5px;fill:#2c2e33">Intercambio de información</text>
+  <path class="stu" style="stroke-dasharray:9 6;stroke-width:2" d="M1280,798 L1330,798" marker-end="url(#a-stu)"/>
+  <text x="1340" y="803" style="font-size:12.5px;fill:#2c2e33">Ruta alternativa</text>
+</svg>
+</body>
+</html>
