@@ -1,32 +1,78 @@
 \subsubsection{Subproceso 3.A: Verificación y Control de Reglas Académicas}
 
-% TODO (Responsable: Andrew):
-% Generar las capturas usando trabajo_grupal/prototipos/plantilla_pantalla.html
-% y guardarlas en trabajo_grupal/images/ con los nombres exactos:
-% - PROT-3A.1 -> prototipo_3a_1_preficha_solicitud.png (CU3A.1, CU3A.2, CU3A.5; RF3A.1..RF3A.4, RF3A.8)
-%   Debe mostrar: resultado de auditoría automática de Pre-Ficha (observaciones, Grupo Cero,
-%   sanciones) y formulario de solicitud única activa con prevalidación de cruce <= 4h.
-% - PROT-3A.2 -> prototipo_3a_2_bandeja_dictamen.png (CU3A.3, CU3A.4, CU3A.6; RF3A.5, RF3A.6, RF3A.7)
-%   Debe mostrar: bandeja priorizada para Dirección de Escuela / Comisión con historial
-%   y equivalencias precargadas y botones de dictamen que actualiza SIGA.
-% Luego ampliar la descripción de controles y descomentar las figuras.
+Las pantallas del Subproceso 3.A materializan la auditor\'ia preventiva de la Pre-Ficha,
+el registro de la solicitud \'unica de rectificaci\'on y la evaluaci\'on priorizada por la
+Direcci\'on de Escuela antes de remitir los ajustes al Subproceso 3.B. La
+Figura~\ref{fig:prot_3a_1} presenta la vista de revisi\'on y solicitud del estudiante y la
+Figura~\ref{fig:prot_3a_2} la bandeja de dictamen digital de la Escuela Profesional.
 
-\paragraph{PROT-3A.1: Estado de Pre-Ficha auditada y solicitud única de rectificación (Estudiante).}
-Pantalla donde el estudiante revisa el resultado de la auditoría automática de su Pre-Ficha (prerrequisitos, Grupo Cero, sanciones y cruces) y registra una única solicitud activa de inclusión, retiro o cambio de sección (\textbf{CU3A.1}, \textbf{CU3A.2}, \textbf{CU3A.5}).
+\paragraph{PROT-3A.1: Estado de Pre-Ficha auditada y solicitud \'unica de rectificaci\'on (Estudiante).}
+Pantalla donde el estudiante revisa el resultado de la auditor\'ia autom\'atica de su
+Pre-Ficha y registra una \'unica solicitud activa de rectificaci\'on, cambio de secci\'on
+o autorizaci\'on de excepci\'on (\textbf{CU3A.1}, \textbf{CU3A.2}, \textbf{CU3A.5};
+\textbf{RF3A.1}--\textbf{RF3A.4}, \textbf{RF3A.8}). La pantalla se organiza en cuatro zonas
+de control:
 
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.92\textwidth]{prototipo_3a_1_preficha_solicitud.png}
-%     \caption{PROT-3A.1: Estado de Pre-Ficha auditada y solicitud única de rectificación}
-%     \label{fig:prot_3a_1}
-% \end{figure}
+\begin{itemize}
+  \item \textbf{Cabecera de estado y tarjetas KPI:} chip del m\'odulo M4, periodo 2026-2,
+  datos del estudiante (\texttt{20201037F}) y alerta del motor de reglas con las 2
+  observaciones detectadas (un cruce horario y una electiva sujeta a visto bueno), bloqueo
+  temporal activo y acceso al reglamento. Las tarjetas resumen las 4 de 6 asignaturas sin
+  observaci\'on, las 2 observaciones detectadas, el tope de 22 de 22 cr\'editos y el
+  contador del bloqueo temporal de vacante (14:32).
+  \item \textbf{Pre-ficha auditada por el motor de reglas:} tabla con c\'odigo, asignatura,
+  secci\'on, cr\'editos, regla evaluada y estado de los seis cursos preseleccionados,
+  resaltando visualmente la asignatura observada (\texttt{CC3M2-A}) y el cruce horario
+  (\texttt{CC412-A} con \texttt{CC4A1-A}). Incluye una nota de sugerencia autom\'atica para
+  cambiar a \texttt{CC412-B} con disponibilidad verificada (8 vacantes).
+  \item \textbf{Formulario de solicitud \'unica de rectificaci\'on:} limitado a un env\'io
+  activo, con selectores de tipo de solicitud, asignatura observada y propuesta de ajuste,
+  campo de sustento acad\'emico, carga de archivo PDF adjunto
+  (\texttt{sustento\_rectificacion\_20201037F.pdf}) y bot\'on para enviar la solicitud y
+  generar el ticket de trazabilidad hacia la Bandeja de Dictamen.
+  \item \textbf{Detalle de validaci\'on normativa autom\'atica:} matriz de pre-auditor\'ia
+  que desglosa cada regla acad\'emica (prerrequisitos y repitencias, tope de cr\'editos,
+  cruce horario y laboratorio, y excepci\'on o electiva), su resultado t\'ecnico, la
+  acci\'on sugerida, si es bloqueante y su estado.
+\end{itemize}
 
-\paragraph{PROT-3A.2: Bandeja priorizada de rectificaciones y dictamen (Escuela / Comisión).}
-Vista de evaluación para la Dirección de Escuela y Comisión de Matrícula con historial académico y equivalencias precargadas, permitiendo aprobar o rechazar solicitudes y aplicar automáticamente el dictamen en el SIGA (\textbf{CU3A.3}, \textbf{CU3A.4}, \textbf{CU3A.6}).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{prototipo_3a_1.png}
+    \caption{PROT-3A.1: Estado de Pre-Ficha auditada y solicitud \'unica de rectificaci\'on}
+    \label{fig:prot_3a_1}
+\end{figure}
 
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.92\textwidth]{prototipo_3a_2_bandeja_dictamen.png}
-%     \caption{PROT-3A.2: Bandeja priorizada de rectificaciones y dictamen}
-%     \label{fig:prot_3a_2}
-% \end{figure}
+\paragraph{PROT-3A.2: Bandeja priorizada de rectificaciones y dictamen (Escuela / Comisi\'on).}
+Vista de evaluaci\'on para la Direcci\'on de Escuela y Comisi\'on de Matr\'icula que
+prioriza las solicitudes por regla y SLA, permite emitir el dictamen digital y mantiene la
+trazabilidad hacia el Subproceso 3.B (\textbf{CU3A.3}, \textbf{CU3A.4}, \textbf{CU3A.6};
+\textbf{RF3A.5}--\textbf{RF3A.7}). La pantalla se organiza en cuatro zonas de control:
+
+\begin{itemize}
+  \item \textbf{Cabecera SLA y tarjetas KPI:} chip del m\'odulo M4, periodo 2026-2, perfil
+  del Director de Escuela (FC) y alerta de atenci\'on con 14 solicitudes pendientes, 3 con
+  vencimiento menor a 6 horas, vacantes retenidas y bot\'on para exportar el lote a 3.B. Las
+  tarjetas resumen las 14 solicitudes pendientes, las 3 de prioridad alta (SLA $< 6$~h),
+  las 96 dictaminadas para el lote 3.B y el tiempo medio de dictamen (4.2~h).
+  \item \textbf{Bandeja de solicitudes priorizadas por regla y SLA:} tabla filtrable por
+  nivel de prioridad con ticket, estudiante, causal o regla, prioridad, tiempo SLA restante
+  y estado. Ordena autom\'aticamente primero los expedientes pr\'oximos a vencer y las
+  excepciones bloqueantes, resaltando el ticket activo (\texttt{SOL-3A-0104}).
+  \item \textbf{Panel de dictamen digital:} ficha del expediente seleccionado con resumen
+  del estudiante, ajuste pedido, verificaci\'on del motor de reglas, enlace al PDF de
+  sustento, selector de resoluci\'on (aprobar y remitir a 3.B, aprobar parcialmente,
+  rechazar o derivar a OERA/DIRCE), c\'odigo de resoluci\'on (\texttt{RR-2026-121}),
+  fundamento normativo y botones para emitir dictamen, derivar a DIRCE o rechazar.
+  \item \textbf{Bit\'acora de dict\'amenes emitidos:} historial sincronizado con el archivo
+  de intercambio hacia el Subproceso 3.B (\texttt{rectificaciones\_3a\_2026-2.xlsx}),
+  detallando ticket, estudiante, ajuste dictaminado, autor y resoluci\'on, fecha y estado
+  de conciliaci\'on.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{prototipo_3a_2.png}
+    \caption{PROT-3A.2: Bandeja priorizada de rectificaciones y dictamen}
+    \label{fig:prot_3a_2}
+\end{figure}
