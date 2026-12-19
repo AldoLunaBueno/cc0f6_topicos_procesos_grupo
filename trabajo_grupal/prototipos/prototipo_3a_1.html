@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- EDITAR AQUI: Título de la pestaña / código de pantalla -->
+  <title>PROT-3A.1 | Pre-ficha Auditada y Solicitud de Rectificación — INTRALU</title>
+  <style>
+    :root {
+      /* Paleta institucional UNI + apariencia INTRALU */
+      --uni-granate: #711610;        /* Manual 2015: RGB(113, 22, 16) */
+      --uni-granate-osc: #5a110c;
+      --uni-crema: #e6d9aa;          /* Manual 2015: RGB(230, 217, 170) */
+      --uni-crema-suave: #f6f0dc;    /* Fondo de ítem activo estilo INTRALU */
+      --uni-azul: #003891;           /* Manual 2019: Pantone 661 C */
+      --uni-azul-suave: #e8eef8;
+      --uni-gris: #9a999d;           /* Manual 2015: RGB(154, 153, 157) */
+      --bg-canvas: #e9ebee;
+      --surface: #ffffff;
+      --text-main: #2c2e33;
+      --text-muted: #6c7078;
+      --border: #e1e4e8;
+      --table-head: #4a4a4a;
+
+      /* Semántica de estados */
+      --ok-bg: #e7f6ec;
+      --ok-fg: #1d6f42;
+      --warn-bg: #fff4df;
+      --warn-fg: #9a6100;
+      --err-bg: #fdebec;
+      --err-fg: #a12029;
+      --info-bg: #e3f5fb;
+      --info-fg: #0b6b88;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      background: #d7dade;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* Lienzo fijo 1280x800 para capturas uniformes en todo el grupo */
+    .app-frame {
+      width: 1280px;
+      min-height: 800px;
+      background: var(--bg-canvas);
+      display: flex;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+    }
+
+    /* Sidebar izquierdo estilo INTRALU */
+    .sidebar {
+      width: 235px;
+      background: var(--uni-granate);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 18px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 14px;
+    }
+
+    .brand img {
+      width: 28px;
+      height: 34px;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 4px;
+      padding: 2px;
+    }
+
+    .brand-text {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--uni-crema);
+      letter-spacing: 0.2px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-item.active {
+      background: var(--uni-crema-suave);
+      color: var(--uni-granate);
+      font-weight: 700;
+    }
+
+    .nav-sub {
+      padding: 8px 12px 8px 26px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .nav-sub.active {
+      background: rgba(230, 217, 170, 0.24);
+      color: #ffffff;
+      font-weight: 600;
+      border-left: 3px solid var(--uni-crema);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 11px;
+      color: var(--uni-crema);
+      opacity: 0.9;
+    }
+
+    /* Zona principal */
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 24px 20px 24px;
+      gap: 14px;
+    }
+
+    /* Barra superior blanca flotante */
+    .topbar {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .module-chip {
+      background: var(--uni-azul-suave);
+      color: var(--uni-azul);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 56, 145, 0.2);
+    }
+
+    .user-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .user-meta {
+      text-align: right;
+      line-height: 1.25;
+    }
+
+    .user-name { font-weight: 700; color: var(--text-main); }
+    .user-role { font-size: 11px; color: var(--text-muted); }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--uni-granate);
+      color: var(--uni-crema-suave);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* Breadcrumb y acciones */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .breadcrumb {
+      font-size: 18px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .breadcrumb strong {
+      color: #4c515b;
+      font-weight: 700;
+    }
+
+    .period-select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+
+    /* Alertas */
+    .alert {
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-left: 4px solid;
+    }
+
+    .alert-ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-fg); }
+    .alert-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-fg); }
+    .alert-err { background: var(--err-bg); color: var(--err-fg); border-color: var(--err-fg); }
+    .alert-info { background: var(--uni-azul-suave); color: var(--uni-azul); border-color: var(--uni-azul); }
+
+    /* Tarjetas KPI */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 13px 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-value { font-size: 20px; font-weight: 700; color: var(--text-main); }
+    .kpi-label { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+    .kpi-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      background: var(--uni-crema-suave);
+      color: var(--uni-granate);
+    }
+
+    /* Paneles y tablas */
+    .card {
+      background: var(--surface);
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title { font-size: 14px; font-weight: 700; color: var(--text-main); }
+
+    .card-footer-note {
+      margin-top: auto;
+      padding: 9px 16px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: #fafbfc;
+      border-top: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    thead th {
+      background: var(--table-head);
+      color: #ffffff;
+      text-align: left;
+      padding: 9px 12px;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    tbody td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Píldoras y botones */
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pill-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .pill-err { background: var(--err-bg); color: var(--err-fg); }
+    .pill-info { background: var(--info-bg); color: var(--info-fg); }
+    .pill-granate { background: #f3e6e5; color: var(--uni-granate); }
+
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary { background: var(--uni-granate); color: #ffffff; }
+    .btn-secondary { background: var(--uni-azul); color: #ffffff; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--uni-gris);
+    }
+
+    /* Complemento M4: formularios de solicitud */
+    .form-body {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #4c515b;
+    }
+
+    .form-control {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--text-main);
+      background: #fdfdfe;
+    }
+
+    textarea.form-control {
+      resize: none;
+      height: 54px;
+      line-height: 1.35;
+    }
+
+    .file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px dashed var(--uni-gris);
+      border-radius: 6px;
+      padding: 6px 10px;
+      background: #fafbfc;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .form-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .row-warn { background: #fffbf2; }
+    .row-err { background: #fff6f7; }
+  </style>
+</head>
+<body>
+  <div class="app-frame">
+    <!-- SIDEBAR FIJO (mantener igual, solo mover la clase .active al módulo correspondiente) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="../images/logo-uni.png" alt="UNI" />
+        <div class="brand-text">
+          INTRALU
+          <span class="brand-sub">Matrícula Regular UNI</span>
+        </div>
+      </div>
+
+      <ul class="nav-list">
+        <li class="nav-item">Inicio</li>
+        <li class="nav-item active">Matrícula Regular</li>
+        <!-- EDITAR AQUI: marcar con .active la subvista correspondiente -->
+        <li class="nav-sub">Habilitación y Turno (M2)</li>
+        <li class="nav-sub">Selección de Cursos (M3)</li>
+        <li class="nav-sub active">Auditoría y Rectificación (M4)</li>
+        <li class="nav-sub">Cierre y Boleta (M5)</li>
+        <li class="nav-item">Reportes y Alertas (M6)</li>
+        <li class="nav-item">Seguridad y Roles (M1)</li>
+      </ul>
+
+      <div class="sidebar-footer">
+        Plataforma Integrada UNI · v2.0
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-area">
+      <!-- Barra superior -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <!-- EDITAR AQUI: Código de pantalla y módulo -->
+          <span class="module-chip">PROT-3A.1 · Módulo M4</span>
+          <span>Periodo académico activo: <strong>2026-2</strong></span>
+        </div>
+        <div class="user-box">
+          <div class="user-meta">
+            <!-- EDITAR AQUI: Nombre y rol del usuario mostrado en la vista -->
+            <div class="user-name">VALERIA SOTO MENDIETA</div>
+            <div class="user-role">Rol: Estudiante Regular · 20201037F</div>
+          </div>
+          <div class="avatar">VS</div>
+        </div>
+      </header>
+
+      <!-- Breadcrumb -->
+      <div class="page-header">
+        <!-- EDITAR AQUI: Ruta de navegación de la pantalla -->
+        <div class="breadcrumb">Matrícula Regular / <strong>Pre-ficha auditada y solicitud de rectificación</strong></div>
+        <div class="period-select">Periodo: <strong>2026-2</strong></div>
+      </div>
+
+      <!-- EDITAR AQUI: Banner informativo o de estado -->
+      <div class="alert alert-warn">
+        <span><strong>Motor de reglas (pre-validación):</strong> Se detectaron <strong>2 observaciones</strong> en su pre-ficha (1 cruce horario y 1 electiva sujeta a visto bueno). Las vacantes preseleccionadas mantienen bloqueo temporal activo.</span>
+        <button class="btn btn-secondary">Ver reglamento</button>
+      </div>
+
+      <!-- EDITAR AQUI: Fila de tarjetas KPI -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-value">4 / 6</div>
+            <div class="kpi-label">Asignaturas sin observación</div>
+          </div>
+          <div class="kpi-icon">OK</div>
+        </div>
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-value">2</div>
+            <div class="kpi-label">Observaciones detectadas</div>
+          </div>
+          <div class="kpi-icon">!</div>
+        </div>
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-value">22 / 22</div>
+            <div class="kpi-label">Créditos (tope regular)</div>
+          </div>
+          <div class="kpi-icon">CR</div>
+        </div>
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-value">14:32</div>
+            <div class="kpi-label">Bloqueo temporal de vacante</div>
+          </div>
+          <div class="kpi-icon">T</div>
+        </div>
+      </section>
+
+      <!-- EDITAR AQUI: Pre-ficha auditada + Formulario de solicitud única -->
+      <section style="display:flex; gap:16px; align-items:stretch;">
+        <div class="card" style="flex:1.6;">
+          <div class="card-header">
+            <div class="card-title">Pre-ficha auditada por el motor de reglas</div>
+            <span class="pill pill-info">Pre-validación preventiva</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:13%;">Código</th>
+                <th style="width:34%;">Asignatura</th>
+                <th style="width:7%;">Sec.</th>
+                <th style="width:7%;">Créd.</th>
+                <th style="width:22%;">Regla evaluada</th>
+                <th style="width:17%;">Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>CC0F6-A</td>
+                <td>TÓPICOS DE CIENCIA DE LA COMPUTACIÓN III</td>
+                <td>A</td>
+                <td>4</td>
+                <td>Prerreq. y vacante OK</td>
+                <td><span class="pill pill-ok">Apto</span></td>
+              </tr>
+              <tr class="row-warn">
+                <td>CC3M2-A</td>
+                <td>MATEMÁTICA COMPUTACIONAL</td>
+                <td>A</td>
+                <td>4</td>
+                <td>Electiva sin visto bueno</td>
+                <td><span class="pill pill-warn">Requiere dictamen</span></td>
+              </tr>
+              <tr class="row-err">
+                <td>CC412-A</td>
+                <td>PROYECTO DE TESIS I</td>
+                <td>A</td>
+                <td>4</td>
+                <td>Cruce mar. 10–12 h (CC4A1-A)</td>
+                <td><span class="pill pill-err">Cruce horario</span></td>
+              </tr>
+              <tr>
+                <td>CC4A1-A</td>
+                <td>REDES DE COMPUTADORAS</td>
+                <td>A</td>
+                <td>4</td>
+                <td>Prerreq. y vacante OK</td>
+                <td><span class="pill pill-ok">Apto</span></td>
+              </tr>
+              <tr>
+                <td>CC4B2-B</td>
+                <td>INGENIERÍA DE SOFTWARE II</td>
+                <td>B</td>
+                <td>3</td>
+                <td>Prerreq. y vacante OK</td>
+                <td><span class="pill pill-ok">Apto</span></td>
+              </tr>
+              <tr>
+                <td>CC4C3-A</td>
+                <td>GESTIÓN DE PROYECTOS</td>
+                <td>A</td>
+                <td>3</td>
+                <td>Tope de 22 créd. conforme</td>
+                <td><span class="pill pill-ok">Apto</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="card-footer-note">
+            <strong>Sugerencia automática:</strong> Cambiar <strong>CC412-A</strong> a <strong>CC412-B</strong> (jue. 14:00–18:00 · 8 vacantes disponibles) elimina el cruce horario con <strong>CC4A1-A</strong>.
+          </div>
+        </div>
+
+        <div class="card" style="flex:1;">
+          <div class="card-header">
+            <div class="card-title">Solicitud única de rectificación</div>
+            <span class="pill pill-granate">1 envío permitido</span>
+          </div>
+          <div class="form-body">
+            <div class="form-group">
+              <label class="form-label">Tipo de solicitud</label>
+              <select class="form-control">
+                <option selected>Cambio de sección y excepción electiva</option>
+                <option>Cambio de sección por cruce horario</option>
+                <option>Autorización de repitencia / excepción</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Asignatura observada</label>
+              <select class="form-control">
+                <option selected>CC412-A — Proyecto de Tesis I (Cruce horario)</option>
+                <option>CC3M2-A — Matemática Computacional (Electiva)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Propuesta de ajuste</label>
+              <select class="form-control">
+                <option selected>Cambiar a CC412-B + mantener CC3M2-A</option>
+                <option>Retirar CC412-A del periodo 2026-2</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Sustento académico</label>
+              <textarea class="form-control">Solicito cambio a CC412-B para eliminar el cruce con CC4A1-A y autorización para cursar la electiva CC3M2-A manteniendo 22 créditos.</textarea>
+            </div>
+            <div class="file-row">
+              <span>sustento_rectificacion_20201037F.pdf</span>
+              <button class="btn btn-outline" style="padding:4px 10px;">Adjuntar</button>
+            </div>
+            <div style="border-top:1px solid var(--border); padding-top:9px; display:flex; flex-direction:column; gap:6px;">
+              <button class="btn btn-primary" style="width:100%;">Enviar solicitud única</button>
+              <span class="form-hint">Al enviar se genera el ticket de trazabilidad y se deriva a la Bandeja de Dictamen de la Escuela Profesional (FC).</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDITAR AQUI: Resumen detallado del motor de reglas -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">Detalle de validación normativa automática (pre-auditoría)</div>
+          <span class="pill pill-granate">Facultad de Ciencias — FC</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%;">Regla académica</th>
+              <th style="width:24%;">Resultado técnico</th>
+              <th style="width:28%;">Detalle / acción sugerida</th>
+              <th style="width:10%;">Bloqueante</th>
+              <th style="width:14%;">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Prerrequisitos y repitencias</td>
+              <td>6 de 6 asignaturas verificadas</td>
+              <td>Sin riesgo de baja ni 3.ª matrícula</td>
+              <td>No</td>
+              <td><span class="pill pill-ok">Conforme</span></td>
+            </tr>
+            <tr>
+              <td>Tope de créditos por periodo</td>
+              <td>22 créditos (máximo regular: 22)</td>
+              <td>Promedio ponderado ciclo ant.: 13.4</td>
+              <td>No</td>
+              <td><span class="pill pill-ok">Conforme</span></td>
+            </tr>
+            <tr>
+              <td>Cruce horario y laboratorio</td>
+              <td>1 cruce (CC412-A vs CC4A1-A)</td>
+              <td>Reemplazar por CC412-B (sin cruces)</td>
+              <td>Sí</td>
+              <td><span class="pill pill-err">Observado</span></td>
+            </tr>
+            <tr>
+              <td>Excepción / curso electivo</td>
+              <td>CC3M2-A requiere visto bueno</td>
+              <td>Pendiente de dictamen por Dirección de Escuela</td>
+              <td>Sí</td>
+              <td><span class="pill pill-warn">En revisión</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
