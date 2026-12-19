@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- EDITAR AQUI: Título de la pestaña / código de pantalla -->
+  <title>PROT-00 | Acceso institucional</title>
+  <style>
+    :root {
+      /* Paleta institucional UNI + apariencia INTRALU */
+      --uni-granate: #711610;        /* Manual 2015: RGB(113, 22, 16) */
+      --uni-granate-osc: #5a110c;
+      --uni-crema: #e6d9aa;          /* Manual 2015: RGB(230, 217, 170) */
+      --uni-crema-suave: #f6f0dc;    /* Fondo de ítem activo estilo INTRALU */
+      --uni-azul: #003891;           /* Manual 2019: Pantone 661 C */
+      --uni-azul-suave: #e8eef8;
+      --uni-gris: #9a999d;           /* Manual 2015: RGB(154, 153, 157) */
+      --bg-canvas: #e9ebee;
+      --surface: #ffffff;
+      --text-main: #2c2e33;
+      --text-muted: #6c7078;
+      --border: #e1e4e8;
+      --table-head: #4a4a4a;
+
+      /* Semántica de estados */
+      --ok-bg: #e7f6ec;
+      --ok-fg: #1d6f42;
+      --warn-bg: #fff4df;
+      --warn-fg: #9a6100;
+      --err-bg: #fdebec;
+      --err-fg: #a12029;
+      --info-bg: #e3f5fb;
+      --info-fg: #0b6b88;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      background: #d7dade;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* Lienzo fijo 1280x800 para capturas uniformes en todo el grupo */
+    .app-frame {
+      width: 1280px;
+      min-height: 800px;
+      background: var(--bg-canvas);
+      display: flex;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+    }
+
+    /* Sidebar izquierdo estilo INTRALU */
+    .sidebar {
+      width: 235px;
+      background: var(--uni-granate);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 18px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 14px;
+    }
+
+    .brand img {
+      width: 28px;
+      height: 34px;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 4px;
+      padding: 2px;
+    }
+
+    .brand-text {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--uni-crema);
+      letter-spacing: 0.2px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-item.active {
+      background: var(--uni-crema-suave);
+      color: var(--uni-granate);
+      font-weight: 700;
+    }
+
+    .nav-sub {
+      padding: 8px 12px 8px 26px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .nav-sub.active {
+      background: rgba(230, 217, 170, 0.24);
+      color: #ffffff;
+      font-weight: 600;
+      border-left: 3px solid var(--uni-crema);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 11px;
+      color: var(--uni-crema);
+      opacity: 0.9;
+    }
+
+    /* Zona principal */
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 24px 24px 24px;
+      gap: 16px;
+    }
+
+    /* Barra superior blanca flotante */
+    .topbar {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .module-chip {
+      background: var(--uni-azul-suave);
+      color: var(--uni-azul);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 56, 145, 0.2);
+    }
+
+    .user-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .user-meta {
+      text-align: right;
+      line-height: 1.25;
+    }
+
+    .user-name { font-weight: 700; color: var(--text-main); }
+    .user-role { font-size: 11px; color: var(--text-muted); }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--uni-granate);
+      color: var(--uni-crema-suave);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* Breadcrumb y acciones */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .breadcrumb {
+      font-size: 18px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .breadcrumb strong {
+      color: #4c515b;
+      font-weight: 700;
+    }
+
+    .period-select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+
+    /* Alertas */
+    .alert {
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-left: 4px solid;
+    }
+
+    .alert-ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-fg); }
+    .alert-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-fg); }
+    .alert-err { background: var(--err-bg); color: var(--err-fg); border-color: var(--err-fg); }
+    .alert-info { background: var(--uni-azul-suave); color: var(--uni-azul); border-color: var(--uni-azul); }
+
+    /* Tarjetas KPI */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-value { font-size: 20px; font-weight: 700; color: var(--text-main); }
+    .kpi-label { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+    .kpi-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      background: var(--uni-crema-suave);
+      color: var(--uni-granate);
+    }
+
+    /* Paneles y tablas */
+    .card {
+      background: var(--surface);
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-title { font-size: 14.5px; font-weight: 700; color: var(--text-main); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    thead th {
+      background: var(--table-head);
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 11.5px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Píldoras y botones */
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .pill-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .pill-err { background: var(--err-bg); color: var(--err-fg); }
+    .pill-info { background: var(--info-bg); color: var(--info-fg); }
+    .pill-granate { background: #f3e6e5; color: var(--uni-granate); }
+
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--uni-granate); color: #ffffff; }
+    .btn-secondary { background: var(--uni-azul); color: #ffffff; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--uni-gris);
+    }
+  
+    body { padding: 0; background: var(--bg-canvas); }
+    .app-frame { box-shadow: none; }
+    .login-wrap { width:1280px; height:800px; background: linear-gradient(135deg, var(--uni-granate) 0 38%, var(--bg-canvas) 38% 100%); display:flex; align-items:center; justify-content:center; }
+    .login-card { width:760px; background:#fff; border-radius:12px; box-shadow:0 12px 34px rgba(0,0,0,.18); padding:30px 36px; }
+    .login-head { display:flex; align-items:center; gap:14px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:18px; }
+    .login-head img { width:46px; height:56px; object-fit:contain; }
+    .login-head h1 { font-size:20px; color:var(--uni-granate); }
+    .login-head p { font-size:12px; color:var(--text-muted); margin-top:2px; }
+    .field { margin-bottom:12px; }
+    .field label { display:block; font-size:12px; color:var(--text-muted); margin-bottom:4px; }
+    .field .input { border:1px solid var(--uni-gris); border-radius:6px; padding:9px 12px; font-size:13px; background:#fafafa; }
+    .role-title { font-size:13px; font-weight:700; margin:16px 0 8px; }
+    .role-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .role { border:1px solid var(--border); border-radius:8px; padding:9px 11px; font-size:12px; }
+    .role strong { display:block; font-size:12.5px; margin-bottom:2px; }
+    .role span { color:var(--text-muted); font-size:11px; }
+    .role.sel { border:2px solid var(--uni-granate); background:var(--uni-crema-suave); }
+    .grid2 { display:grid; grid-template-columns:1.25fr 1fr; gap:14px; }
+    .check { display:flex; align-items:center; justify-content:space-between; padding:10px 18px; border-bottom:1px solid var(--border); font-size:12.5px; }
+    .check:last-child { border-bottom:none; }
+    .check small { display:block; color:var(--text-muted); font-size:11px; margin-top:2px; }
+    .ficha { padding:14px 18px; font-size:12.5px; line-height:1.7; }
+    .ficha b { color:var(--uni-granate); }
+  </style>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-head">
+        <img src="../images/logo-uni.png" alt="UNI" />
+        <div>
+          <h1>Plataforma Integrada de Matrícula Regular UNI</h1>
+          <p>Universidad Nacional de Ingeniería · Módulo M1 Seguridad y Roles</p>
+        </div>
+      </div>
+      <div class="field"><label>Cuenta institucional</label><div class="input">alunab@uni.pe</div></div>
+      <div class="field"><label>Contraseña</label><div class="input">••••••••••••</div></div>
+      <div class="role-title">Seleccione el rol con el que desea ingresar</div>
+      <div class="role-grid">
+          <div class="role sel"><strong>Estudiante</strong><span>Habilitación, cursos y boleta</span></div>
+          <div class="role"><strong>Tutor Académico</strong><span>Consejería y pase de tutoría</span></div>
+          <div class="role"><strong>Docente</strong><span>Padrones de asignatura</span></div>
+          <div class="role"><strong>Gestor de Adeudos</strong><span>Biblioteca y laboratorios</span></div>
+          <div class="role"><strong>Estadística Facultad</strong><span>Ajustes, visado y cierre</span></div>
+          <div class="role"><strong>Autoridad Académica</strong><span>Dictámenes y nómina</span></div>
+          <div class="role"><strong>Operador DIRCE</strong><span>Turnos, padrones y reportes</span></div>
+          <div class="role"><strong>Administrador</strong><span>Cuentas y roles RBAC</span></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px;">
+        <span style="font-size:11.5px; color:var(--text-muted);">Cada acción queda registrada en la bitácora bajo el rol elegido.</span>
+        <button class="btn btn-primary" style="padding:10px 26px;">Ingresar como Estudiante</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

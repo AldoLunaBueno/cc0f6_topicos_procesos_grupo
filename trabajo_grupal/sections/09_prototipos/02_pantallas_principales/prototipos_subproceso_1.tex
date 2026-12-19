@@ -1,39 +1,33 @@
 \subsubsection{Subproceso 1: Acreditación y Pre-requisitos}
 
-% TODO (Responsable: Aldo):
-% Generar las capturas usando trabajo_grupal/prototipos/plantilla_pantalla.html
-% y guardarlas en trabajo_grupal/images/ con los nombres exactos:
-% - PROT-00 -> prototipo_00_acceso.png (Acceso institucional @uni.pe y selección de rol, M1)
-% - PROT-1.1 -> prototipo_1_1_habilitacion_turno.png (CU1.1, CU1.3, CU1.7; RF1.1, RF1.6, RF1.8, RF1.9)
-% - PROT-1.2 -> prototipo_1_2_gestion_habilitacion.png (CU1.2, CU1.4, CU1.5, CU1.6; RF1.2, RF1.4, RF1.5, RF1.7)
-% Luego redactar la descripción de cada vista y descomentar las figuras.
+Las tres pantallas siguientes materializan el módulo \textbf{M2} (con soporte de \textbf{M1} y \textbf{M6}) y cubren los casos de uso principales del Subproceso 1. Todas comparten el estilo visual de INTRALU y la identidad institucional de la UNI.
 
 \paragraph{PROT-00: Acceso institucional y selección de rol.}
-Vista transversal de inicio de sesión mediante cuenta institucional (\texttt{@uni.pe}) y selección del rol autorizado (Módulo M1).
+Pantalla transversal a todos los subprocesos. El usuario ingresa con su cuenta \texttt{@uni.pe} y elige el rol con el que va a operar (Estudiante, Tutor Académico, Docente, Gestor de Adeudos, Estadística de Facultad, Autoridad Académica, Operador DIRCE o Administrador). Cada acción posterior queda registrada en la bitácora bajo el rol elegido (Figura~\ref{fig:prot_00}).
 
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.92\textwidth]{prototipo_00_acceso.png}
-%     \caption{PROT-00: Acceso institucional y selección de rol}
-%     \label{fig:prot_00}
-% \end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{prototipo_00_acceso.png}
+    \caption{PROT-00: Acceso institucional y selección de rol}
+    \label{fig:prot_00}
+\end{figure}
 
-\paragraph{PROT-1.1: Consulta de habilitación, ficha reactiva y turno (Estudiante).}
-Pantalla principal del estudiante para verificar en línea (24/7) los cuatro controles de estado (autoseguro, adeudos, tutoría y notas), el tope de créditos calculado y el turno asignado (\textbf{CU1.1}, \textbf{CU1.3}, \textbf{CU1.7}).
+\paragraph{PROT-1.1: Habilitación, ficha reactiva y turno (Estudiante).}
+El estudiante consulta en cualquier horario los cuatro controles de habilitación (autoseguro, adeudos de Facultad, tutoría y cierre de actas), su promedio ponderado, el tope de créditos, el orden de mérito y el turno asignado. Un aviso destaca el control pendiente y la ficha se descarga desde la misma vista (Figura~\ref{fig:prot_1_1}). Corresponde a \textbf{CU1.1}, \textbf{CU1.3} y \textbf{CU1.7}.
 
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.92\textwidth]{prototipo_1_1_habilitacion_turno.png}
-%     \caption{PROT-1.1: Consulta de habilitación, ficha reactiva y turno}
-%     \label{fig:prot_1_1}
-% \end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{prototipo_1_1_habilitacion_turno.png}
+    \caption{PROT-1.1: Habilitación, ficha reactiva y turno}
+    \label{fig:prot_1_1}
+\end{figure}
 
-\paragraph{PROT-1.2: Gestión de adeudos, tutoría y nómina de promoción (Facultad / Escuela).}
-Panel operativo para que Facultad, Docente Tutor y Escuela Profesional levanten adeudos en línea, registren la consejería académica y validen la nómina de egresantes (\textbf{CU1.2}, \textbf{CU1.4}, \textbf{CU1.5}, \textbf{CU1.6}).
+\paragraph{PROT-1.2: Gestión de adeudos, tutoría, nómina y convalidaciones (Facultad y Escuela).}
+Panel operativo donde el personal de Facultad registra y levanta adeudos, el docente tutor registra la consejería de sus tutorados en riesgo, la Escuela confirma la nómina de promoción (alumnos con 30 créditos pendientes o menos) y aprueba convalidaciones o cambios de plan. Cada acción actualiza de inmediato la habilitación y la ficha del estudiante (Figura~\ref{fig:prot_1_2}). Corresponde a \textbf{CU1.2}, \textbf{CU1.4}, \textbf{CU1.5}, \textbf{CU1.6} y \textbf{CU1.8}.
 
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.92\textwidth]{prototipo_1_2_gestion_habilitacion.png}
-%     \caption{PROT-1.2: Gestión de adeudos, tutoría y nómina de promoción}
-%     \label{fig:prot_1_2}
-% \end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{prototipo_1_2_gestion_habilitacion.png}
+    \caption{PROT-1.2: Gestión de adeudos, tutoría, nómina y convalidaciones}
+    \label{fig:prot_1_2}
+\end{figure}
