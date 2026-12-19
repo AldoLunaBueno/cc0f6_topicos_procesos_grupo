@@ -1,31 +1,41 @@
 \subsubsection{Subproceso 2: Selección y Registro de Cursos}
 
-% TODO (Responsable: Bianca):
-% Generar las capturas usando trabajo_grupal/prototipos/plantilla_pantalla.html
-% y guardarlas en trabajo_grupal/images/ con los nombres exactos:
-% - PROT-2.1 -> prototipo_2_1_catalogo_seleccion.png (CU2-01, CU2-02, CU2-03; RF2-01..RF2-10)
-%   Debe mostrar: catálogo con semáforo de vacantes en tiempo real, alertas de
-%   pre-requisitos/cruces, temporizador de reserva (10 min) y confirmación/PDF.
-% - PROT-2.2 -> prototipo_2_2_dashboard_registros.png (CU2-06, CU2-07, CU2-08; RF2-11..RF2-14)
-%   Debe mostrar: tablero en tiempo real, ampliación de cupo y bandeja de adición/retiro.
-% Luego ampliar la descripción de controles y descomentar las figuras.
+% Responsable: Bianca
+% Fuentes HTML: trabajo_grupal/prototipos/prototipo_2_1_catalogo_seleccion.html
+%               trabajo_grupal/prototipos/prototipo_2_2_dashboard_registros.html
+% Capturas PNG (1280 px de ancho, Chrome al 100 %): trabajo_grupal/images/
 
 \paragraph{PROT-2.1: Catálogo de cursos, validaciones y confirmación de matrícula (Estudiante).}
-Interfaz principal de selección de cursos donde el estudiante consulta vacantes en tiempo real mediante indicadores de color, recibe validación automática de pre-requisitos, créditos y cruces de horario, y confirma su reserva temporal (\textbf{CU2-01}, \textbf{CU2-02}, \textbf{CU2-03}).
+Interfaz principal de selección de cursos del Módulo M3, a la que el estudiante accede cuando se abre su turno asignado en PROT-1.1. Reúne en una sola vista el catálogo, las validaciones automáticas y el resumen de la selección (\textbf{CU2-01}, \textbf{CU2-02}, \textbf{CU2-03}). Sus elementos principales son los siguientes:
 
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.92\textwidth]{prototipo_2_1_catalogo_seleccion.png}
-%     \caption{PROT-2.1: Catálogo de cursos, validaciones y confirmación de matrícula}
-%     \label{fig:prot_2_1}
-% \end{figure}
+\begin{itemize}
+  \item \textbf{Catálogo con semáforo de vacantes (RF2-01, RF2-02, RF2-03):} cada sección muestra código, nombre, créditos, pre-requisitos, horario y vacantes disponibles. El contador se actualiza sin recargar la página y se acompaña de un indicador verde (más del 50\,\%), amarillo (entre 10\,\% y 50\,\%) o rojo (menos del 10\,\% o sin vacantes). La parte superior incluye filtros por ciclo, horario y créditos.
+  \item \textbf{Validación inmediata (RF2-04, RF2-05, RF2-06):} la columna \emph{Validación} indica si el estudiante cumple los pre-requisitos y si la sección genera un cruce de horario. Los cursos con pre-requisito pendiente o sin vacantes aparecen atenuados y con el botón \emph{Seleccionar} deshabilitado, lo que evita registros inválidos desde el origen.
+  \item \textbf{Reserva temporal (RF2-07):} un aviso con temporizador visible indica el tiempo restante de los 10 minutos durante los cuales los cupos seleccionados permanecen bloqueados a favor del estudiante.
+  \item \textbf{Panel \emph{Mi selección} (RF2-05, RF2-06, HU2-05):} resume los cursos elegidos con su horario y créditos, muestra el total frente al tope permitido y describe de forma específica el cruce detectado (cursos y franja horaria que se solapan). Mientras exista una alerta, el botón \emph{Confirmar matrícula} permanece deshabilitado.
+  \item \textbf{Confirmación y comprobante (RF2-08, RF2-09, RF2-10):} al confirmar, el registro se formaliza de inmediato, se habilita la descarga del comprobante en PDF y se envía la constancia con número de transacción único al correo institucional \texttt{@uni.pe}.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{prototipo_2_1_catalogo_seleccion.png}
+    \caption{PROT-2.1: Catálogo de cursos, validaciones y confirmación de matrícula}
+    \label{fig:prot_2_1}
+\end{figure}
 
 \paragraph{PROT-2.2: Tablero de control y gestión de cupos y modificaciones (Registros).}
-Vista de supervisión en tiempo real para monitorear matrículas registradas, alertas de secciones próximas a llenarse, ampliación directa de vacantes y atención digital de solicitudes de adición o retiro (\textbf{CU2-06}, \textbf{CU2-07}, \textbf{CU2-08}).
+Vista de supervisión del Módulo M3 destinada al Personal de Registros con perfil de supervisor. Permite monitorear el avance de la matrícula, actuar sobre las secciones con alta demanda y resolver en línea las solicitudes de adición o retiro (\textbf{CU2-06}, \textbf{CU2-07}, \textbf{CU2-08}). Sus elementos principales son los siguientes:
 
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.92\textwidth]{prototipo_2_2_dashboard_registros.png}
-%     \caption{PROT-2.2: Tablero de control y gestión de cupos y modificaciones}
-%     \label{fig:prot_2_2}
-% \end{figure}
+\begin{itemize}
+  \item \textbf{Indicadores en tiempo real (RF2-13):} tarjetas con el total de matrículas registradas, vacantes disponibles, solicitudes de modificación pendientes y secciones en alerta, junto con un aviso cuando varias secciones superan el 90\,\% de ocupación.
+  \item \textbf{Ocupación por sección:} tabla con barra de ocupación, vacantes restantes y estado (\emph{Llena}, \emph{Crítica}, \emph{Moderada} o \emph{Disponible}), filtrable por nivel de ocupación y exportable a PDF.
+  \item \textbf{Ampliación directa de cupo (RF2-14):} desde la misma fila de la sección, el supervisor ingresa el nuevo cupo y el motivo; al guardar, el cambio se refleja de inmediato en el catálogo del estudiante (PROT-2.1) y queda registrado en el histórico de modificaciones administrativas.
+  \item \textbf{Bandeja de adición y retiro (RF2-11, RF2-12):} lista las solicitudes con el resultado de la validación automática de reglas académicas, el plazo restante dentro de las 24 horas de respuesta y los botones \emph{Aprobar} o \emph{Rechazar}. Cuando una regla no se cumple, el sistema sugiere el motivo de rechazo, y el resultado se notifica automáticamente al correo institucional del estudiante.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{prototipo_2_2_dashboard_registros.png}
+    \caption{PROT-2.2: Tablero de control y gestión de cupos y modificaciones}
+    \label{fig:prot_2_2}
+\end{figure}

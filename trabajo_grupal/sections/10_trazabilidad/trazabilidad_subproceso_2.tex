@@ -1,15 +1,11 @@
 \subsection{Matriz de Trazabilidad --- Subproceso 2: Selección y Registro de Cursos}
 
-% TODO (Responsable: Bianca):
-% Completar todas las filas de trazabilidad usando los códigos exactos del Subproceso 2:
-% - Problemas: P2-01, P2-02, P2-03, P2-04, P2-05, P2-06
-% - Mejoras TO BE: Mejoras de la Tabla tab:propuesta_mejora_sp2
-%   (Interfaz SPA en tiempo real, Motor de reglas, Escalado automático/colas,
-%    Confirmación inmediata/PDF, Módulo digital de adición/retiro)
-% - Req. Funcionales: RF2-01 .. RF2-14
-% - Casos de Uso: CU2-01 .. CU2-08
-% - Hist. Usuario: HU2-01 .. HU2-09
-% - Prototipos: PROT-2.1, PROT-2.2
+% Responsable: Bianca
+% Códigos usados: P2-01..P2-06 (tab:problemas_sp2), mejoras de tab:propuesta_mejora_sp2,
+% RF2-01..RF2-14 (tab:rf_sp2), CU2-01..CU2-08 (tab:cu_sp2), HU2-01..HU2-09 (tab:hu_sp2),
+% PROT-2.1 y PROT-2.2.
+
+La Tabla~\ref{tab:trazabilidad_sp2} enlaza los seis problemas del Subproceso 2 con las mejoras del cuadro comparativo TO BE (Tabla~\ref{tab:propuesta_mejora_sp2}). Las cinco mejoras cubren los seis problemas porque la interfaz con semáforo de vacantes atiende tanto P2-01 como P2-06. En conjunto, la matriz cubre los 14 requerimientos funcionales, los 8 casos de uso y las 9 historias de usuario del subproceso.
 
 \begin{table}[H]
 \centering
@@ -19,7 +15,11 @@
 \hline
 \textbf{Problema} & \textbf{Mejora TO BE} & \textbf{Req. Func.} & \textbf{Caso de Uso} & \textbf{Hist. Usuario} & \textbf{Prototipo} \\ \hline
 \textbf{P2-01} & Interfaz SPA con semáforo de vacantes & RF2-01, RF2-02, RF2-03 & CU2-01 & HU2-01, HU2-05 & PROT-2.1 \\ \hline
-% TODO: Completar filas para P2-02, P2-03, P2-04, P2-05 y P2-06 siguiendo el mismo formato.
+\textbf{P2-02} & Motor de reglas que valida pre-requisitos, créditos y cruces al seleccionar & RF2-04, RF2-05, RF2-06 & CU2-02 & HU2-02 & PROT-2.1 \\ \hline
+\textbf{P2-03} & Escalado automático, colas y reserva temporal de cupo & RF2-07 (y RNF01, RNF06, RNF07) & CU2-02 & HU2-06 & PROT-2.1 \\ \hline
+\textbf{P2-04} & Confirmación inmediata por correo y plataforma con comprobante PDF & RF2-08, RF2-09, RF2-10 & CU2-03 & HU2-03 & PROT-2.1 \\ \hline
+\textbf{P2-05} & Módulo digital de adición y retiro con aprobación en línea & RF2-11, RF2-12 & CU2-04, CU2-05, CU2-08 & HU2-04, HU2-09 & PROT-2.2 \\ \hline
+\textbf{P2-06} & Vacantes por sección en tiempo real y tablero de control con ampliación de cupo & RF2-02, RF2-03, RF2-13, RF2-14 & CU2-01, CU2-06, CU2-07 & HU2-01, HU2-07, HU2-08 & PROT-2.1, PROT-2.2 \\ \hline
 \end{tabular}
 \caption{Matriz de trazabilidad del Subproceso 2: Selección y Registro de Cursos}
 \label{tab:trazabilidad_sp2}
