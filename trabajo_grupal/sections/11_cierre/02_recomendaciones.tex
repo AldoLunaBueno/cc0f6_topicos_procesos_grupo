@@ -1,12 +1,10 @@
-% TODO (Responsable: Anthony):
-% Redactar recomendaciones GENERALES (operativas/normativas y técnicas) para la
-% implementación viable del proceso TO BE y la plataforma propuesta en la UNI.
-
-Con el fin de viabilizar la transición hacia el proceso TO BE y la implementación progresiva de la Plataforma Integrada de Matrícula Regular UNI, se formulan las siguientes recomendaciones generales:
+Con el fin de viabilizar la transici\'on hacia el proceso TO BE y la implementaci\'on progresiva de la Plataforma Integrada de Matr\'icula Regular UNI, se formulan las siguientes recomendaciones generales:
 
 \begin{enumerate}
-  \item \textbf{Despliegue modular y piloto controlado por Facultad:} implementar de forma gradual los módulos propuestos (iniciando por M1, M2 y M3 en un piloto con una Facultad antes del despliegue institucional completo), reduciendo el riesgo operativo durante las semanas pico.
-  \item \textbf{Integración y sincronización en línea con Caja UNI y SIGA:} \textit{(Completar con la recomendación técnica sobre servicios de interoperabilidad y disponibilidad 24/7).}
-  \item \textbf{Capacitación y delegación formal de roles RBAC:} \textit{(Completar con la recomendación organizacional para tutores, Escuelas Profesionales, Estadística de Facultad y operadores DIRCE).}
-  \item \textbf{Estandarización de validaciones previas a reportes externos:} \textit{(Completar sobre controles de calidad de datos antes de la exportación a SUNEDU y MINEDU).}
+  \item \textbf{Despliegue modular y piloto controlado por Facultad:} implementar de forma gradual los m\'odulos propuestos (iniciando por M1, M2 y M3 en un piloto con una Facultad antes del despliegue institucional completo), reduciendo el riesgo operativo durante las semanas pico. La simplificaci\'on y automatizaci\'on de los tr\'amites de matr\'icula cuenta con respaldo normativo en la Disposici\'on Transitoria \'Unica del Reglamento de Matr\'icula~\cite{reglamento2022}.
+  \item \textbf{Integraci\'on y sincronizaci\'on en l\'inea con Caja UNI y el SIGA:} exponer servicios de interoperabilidad con Caja UNI (autoseguro y adeudos de Facultad), el SIGA y el directorio institucional, con disponibilidad continua durante las semanas de matr\'icula, monitoreo de sincronizaci\'on y reintentos controlados, de modo que la atenci\'on del procedimiento PA5400954D se resuelva dentro de los dos d\'ias h\'abiles que fija el TUPA~\cite{tupa2024}.
+  \item \textbf{Capacitaci\'on y delegaci\'on formal de roles RBAC:} formalizar mediante directiva interna los perfiles de tutor, Direcci\'on de Escuela, Oficina de Estad\'istica de la Facultad y operador de la DIRCE, con permisos m\'inimos necesarios, vigencia definida y revocaci\'on inmediata, y capacitar a los usuarios en el m\'odulo M1 antes de la puesta en producci\'on, asegurando que la delegaci\'on de edici\'on acotada sea verificable y auditable.
+  \item \textbf{Estandarizaci\'on de validaciones previas a los reportes externos:} incorporar listas de validaci\'on autom\'aticas (campos obligatorios, longitudes, c\'odigos de estudiante y asignatura, unicidad y coherencia con el registro del SIGA) que bloqueen la exportaci\'on del padr\'on nacional cuando existan observaciones, antes de su transmisi\'on a SUNEDU y MINEDU dentro del plazo reglamentario~\cite{reglamento2022}.
+  \item \textbf{Gobierno de datos y auditor\'ia inmutable:} designar responsables de la calidad del dato en la DIRCE y en cada Facultad, conservar la bit\'acora inmutable de ajustes, visados y env\'ios, y conciliar peri\'odicamente el registro del SIGA con los padrones oficiales para sostener la trazabilidad de la informaci\'on.
+  \item \textbf{Gesti\'on del cambio y comunicaci\'on a la comunidad universitaria:} publicar gu\'ias operativas por rol, difundir el calendario de cierre y visado, y acompa\~nar la migraci\'on con un plan de soporte en la semana de matr\'icula para estudiantes, docentes y personal administrativo.
 \end{enumerate}
