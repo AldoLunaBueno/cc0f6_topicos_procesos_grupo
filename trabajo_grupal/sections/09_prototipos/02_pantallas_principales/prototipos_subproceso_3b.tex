@@ -1,31 +1,67 @@
-\subsubsection{Subproceso 3.B: Confirmación y Registro Transaccional Oficial}
+\subsubsection{Subproceso 3.B: Confirmaci\'on y Registro Transaccional Oficial}
 
-% TODO (Responsable: Anthony):
-% Generar las capturas usando trabajo_grupal/prototipos/plantilla_pantalla.html
-% y guardarlas en trabajo_grupal/images/ con los nombres exactos:
-% - PROT-3B.1 -> prototipo_3b_1_cierre_visado.png (UC01..UC10, UC12, UC15; RF01..RF06, RF09, RF10)
-%   Debe mostrar: panel de cierre conjunto Facultad-DIRCE, cruce automático de archivos,
-%   registro de ajustes acotados, visado electrónico y envío validado a SUNEDU/MINEDU.
-% - PROT-3B.2 -> prototipo_3b_2_boleta_padrones.png (UC11, UC13, UC14; RF07, RF08)
-%   Debe mostrar: consulta de matrícula oficial y descarga de Boleta visada / padrón de aula.
-% Luego ampliar la descripción de controles y descomentar las figuras.
+Las pantallas del Subproceso 3.B materializan el cierre conjunto entre la Facultad y la
+DIRCE, el visado electr\'onico de los documentos oficiales y su disponibilidad para el
+estudiante y el docente. La Figura~\ref{fig:prot_3b_1} presenta el panel de trabajo de la
+Oficina de Estad\'istica de la Facultad y la Figura~\ref{fig:prot_3b_2} la vista de consulta
+de la Boleta de Matr\'icula y del padr\'on de aula.
 
-\paragraph{PROT-3B.1: Panel de cierre conjunto, visado electrónico y reporte nacional (Facultad / DIRCE).}
-Interfaz operativa para ejecutar ajustes acotados con bitácora, validar el cruce automático al cierre de Facultad, visar electrónicamente Reportes y Boletas, y transmitir el padrón validado a SUNEDU y MINEDU (\textbf{UC01}--\textbf{UC10}, \textbf{UC12}, \textbf{UC15}).
+\paragraph{PROT-3B.1: Panel de cierre conjunto, visado electr\'onico y reporte nacional (Facultad / DIRCE).}
+Interfaz operativa para ejecutar ajustes acotados con bit\'acora, validar el cruce
+autom\'atico al cierre de Facultad, visar electr\'onicamente Reportes y Boletas, y transmitir
+el padr\'on validado a SUNEDU y MINEDU (\textbf{UC01}--\textbf{UC10}, \textbf{UC12},
+\textbf{UC15}; \textbf{RF01}--\textbf{RF06}, \textbf{RF09}, \textbf{RF10}). La pantalla se
+organiza en cuatro zonas de control:
 
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.92\textwidth]{prototipo_3b_1_cierre_visado.png}
-%     \caption{PROT-3B.1: Panel de cierre conjunto, visado electrónico y reporte nacional}
-%     \label{fig:prot_3b_1}
-% \end{figure}
+\begin{itemize}
+  \item \textbf{Cabecera de estado y tarjetas KPI:} chip del m\'odulo M5, periodo 2026-2 y
+  alerta del cruce autom\'atico con 1\,839 de 1\,842 registros conciliados, 3 diferencias por
+  subsanar y acceso al acta digital. Las tarjetas resumen los 1\,842 registros del padr\'on,
+  los 1\,839 conciliados con el SIGA, las 3 diferencias por subsanar y los 12 visados
+  pendientes.
+  \item \textbf{Panel de cruce autom\'atico de archivos (UC08--UC09):} tabla con la
+  consolidaci\'on remitida por la Facultad, las rectificaciones del Subproceso 3.A y el
+  registro del SIGA (UC01--UC02), su origen, cantidad de registros, estado de conciliaci\'on
+  y acciones para re-ejecutar el cruce o revisar las diferencias.
+  \item \textbf{Visado electr\'onico y env\'io nacional:} estado del visado del Reporte y la
+  Boleta (UC06--UC07), verificaci\'on de campos en l\'inea, generaci\'on de padrones de clase
+  (UC10) y del padr\'on nacional (UC12), con el bot\'on de transmisi\'on a SUNEDU y MINEDU y
+  la ventana de env\'io restante.
+  \item \textbf{Bit\'acora de ajustes acotados (UC03, UC04, UC15):} registro con estudiante,
+  ajuste, autor y resoluci\'on, fecha y estado; incluye la resoluci\'on extempor\'anea
+  (UC05) y el bot\'on para registrar un nuevo ajuste con el perfil de edici\'on acotado de la
+  Facultad.
+\end{itemize}
 
-\paragraph{PROT-3B.2: Consulta de Boleta de Matrícula visada y padrón oficial de aula (Estudiante / Docente).}
-Vista final de consulta donde el estudiante descarga su Boleta de Matrícula oficial visada electrónicamente y el docente accede al padrón definitivo de su asignatura y sección (\textbf{UC11}, \textbf{UC13}, \textbf{UC14}).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{prototipo_3b_1_cierre_visado.png}
+    \caption{PROT-3B.1: Panel de cierre conjunto, visado electr\'onico y reporte nacional}
+    \label{fig:prot_3b_1}
+\end{figure}
 
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.92\textwidth]{prototipo_3b_2_boleta_padrones.png}
-%     \caption{PROT-3B.2: Consulta de Boleta de Matrícula visada y padrón oficial de aula}
-%     \label{fig:prot_3b_2}
-% \end{figure}
+\paragraph{PROT-3B.2: Consulta de Boleta de Matr\'icula visada y padr\'on oficial de aula (Estudiante / Docente).}
+Vista final de consulta donde el estudiante descarga su Boleta de Matr\'icula oficial visada
+electr\'onicamente y el docente accede al padr\'on definitivo de su asignatura y secci\'on
+(\textbf{UC11}, \textbf{UC13}, \textbf{UC14}; \textbf{RF07}, \textbf{RF08}). Sus controles
+comprenden:
+
+\begin{itemize}
+  \item \textbf{Estado oficial de la matr\'icula:} alerta de confirmaci\'on con el estado
+  oficializado y visado, la consulta del estado de matr\'icula (UC14) y el acceso directo de
+  descarga de la Boleta (UC13). Las tarjetas resumen el estado de la matr\'icula, los 22
+  cr\'editos registrados, los 6 cursos matriculados y el estado visado de la Boleta.
+  \item \textbf{Boleta de Matr\'icula 2026-2 (UC13):} tabla con c\'odigo, asignatura,
+  secci\'on, cr\'editos y condici\'on de los seis cursos matriculados, y bot\'on para
+  descargar el PDF oficial (\textbf{RF07}).
+  \item \textbf{Padr\'on oficial de aula (UC11):} listado definitivo por n\'umero de orden,
+  estudiante y condici\'on, con la vista del docente y la fecha de actualizaci\'on
+  (\textbf{RF08}).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{prototipo_3b_2_boleta_padrones.png}
+    \caption{PROT-3B.2: Consulta de Boleta de Matr\'icula visada y padr\'on oficial de aula}
+    \label{fig:prot_3b_2}
+\end{figure}
