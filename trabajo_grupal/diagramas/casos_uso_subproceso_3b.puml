@@ -19,7 +19,7 @@ actor "SUNEDU /\nMINEDU" as Estado
 Inst <|-- "Oficina de Estadística\nde la Facultad"
 Inst <|-- "Personal de la\nDIRCE"
 
-rectangle "Sistema de Información de Matrícula Regular (SIGA)" {
+rectangle "Plataforma Integrada de Matrícula Regular UNI" {
   usecase "UC01\nRegistrar la matrícula\nen el SIGA" as UC01
   usecase "UC02\nValidar la pre-ficha\naprobada" as UC02
   usecase "UC03\nModificar la matrícula\ncon perfil acotado" as UC03
