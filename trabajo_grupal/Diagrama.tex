@@ -1,0 +1,811 @@
+
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage{lmodern}               % Fuentes Type 1 escalables (incluye \texttt)
+\usepackage{tgheros}               % Sans-serif limpia (clon Helvetica, tildes nítidas)
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, babel, positioning, arrows.meta, calc, fit, backgrounds}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}              % Necesario para \rowcolor y \arrayrulecolor
+\usepackage{array}
+\usepackage[most]{tcolorbox}       % Paneles planos con barra lateral guinda/carbón
+\graphicspath{{./}{images/}{../images/}{diagramas/}}
+
+\definecolor{uniGuinda}{HTML}{812227}      % Barra lateral, kickers y acentos
+\definecolor{uniGuindaDark}{HTML}{63181C}  % Variación oscura para énfasis
+\definecolor{uniGuindaSoft}{HTML}{F7F1F2}  % Fondo suave de paneles y encabezados
+\definecolor{uniGuindaLine}{HTML}{D8C2C4}  % Líneas finas y bordes de marcos
+\definecolor{uniYear}{HTML}{E3B4B7}        % Color del año "2026" en la barra lateral
+\definecolor{uniCharcoal}{HTML}{343434}    % Títulos principales
+\definecolor{uniText}{HTML}{2B2B2B}        % Texto de cuerpo
+\definecolor{uniGray}{HTML}{7A7A7A}        % Subtítulos, metadatos y pies de figura
+\definecolor{uniLightGray}{HTML}{F5F5F5}   % Fondo neutro secundario
+
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=uniText}
+\setbeamercolor{structure}{fg=uniGuinda}
+\setbeamercolor{itemize item}{fg=uniGuinda}
+\setbeamercolor{itemize subitem}{fg=uniGuindaDark}
+\setbeamertemplate{itemize item}{\raisebox{0.18ex}{\tiny$\blacksquare$}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.18ex}{\tiny$\blacktriangleright$}}
+
+% Márgenes consistentes (deja espacio a la franja guinda lateral)
+\setbeamersize{text margin left=0.88cm, text margin right=0.72cm}
+
+% Franja vertical guinda en todas las diapositivas de contenido (eco de la carátula)
+\setbeamertemplate{background}{%
+  \ifnum\thepage>1\relax
+    \begin{tikzpicture}[remember picture, overlay]
+      \fill[uniGuinda] (current page.north west) rectangle ([xshift=0.22cm]current page.south west);
+    \end{tikzpicture}%
+  \fi
+}
+
+% Encabezado editorial: kicker guinda + título carbón + regla con acento guinda
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=0.88cm,rightskip=0.72cm,sep=0pt]{frametitle}
+    \vspace{0.34cm}%
+    {\fontsize{6.8}{8}\selectfont\bfseries\color{uniGuinda}%
+      \ifx\insertsectionhead\empty
+        \cursoCompleto
+      \else
+        \ifnum\thesection>0\relax
+          \ifnum\thesection<10 0\fi\thesection\hspace{0.4em}\textperiodcentered\hspace{0.4em}\MakeUppercase{\insertsectionhead}%
+        \else
+          \MakeUppercase{\insertsectionhead}%
+        \fi
+      \fi
+    }\par
+    \vspace{0.06cm}%
+    {\fontsize{14.2}{16.2}\selectfont\bfseries\color{uniCharcoal}\insertframetitle}\par
+    \vspace{0.13cm}%
+    \begin{tikzpicture}
+      \fill[uniGuindaLine] (0,0) rectangle (\dimexpr\paperwidth-1.60cm\relax, 0.02cm);
+      \fill[uniGuinda]     (0,-0.01cm) rectangle (1.65cm, 0.045cm);
+    \end{tikzpicture}%
+    \vspace{0.04cm}%
+  \end{beamercolorbox}
+}
+
+% Pie de página limpio y visible (una sola línea con regla superior fina)
+\setbeamertemplate{footline}{%
+  \ifnum\thepage>1\relax
+    \leavevmode
+    \begin{tikzpicture}[remember picture, overlay]
+      \draw[uniGuindaLine, line width=0.5pt]
+        ([xshift=0.88cm, yshift=0.56cm]current page.south west) --
+        ([xshift=-0.72cm, yshift=0.56cm]current page.south east);
+      \node[anchor=west, inner sep=0pt, font=\fontsize{6.5}{8}\selectfont, text=uniGray]
+        at ([xshift=0.88cm, yshift=0.30cm]current page.south west)
+        {UNI \textperiodcentered\ Facultad de Ciencias \textperiodcentered\ \cursoCorto};
+      \node[anchor=east, inner sep=0pt, font=\fontsize{6.5}{8}\selectfont, text=uniGray]
+        at ([xshift=-0.72cm, yshift=0.30cm]current page.south east)
+        {\textbf{\color{uniGuinda}\insertframenumber}\hspace{0.15em}/\hspace{0.15em}\inserttotalframenumber};
+    \end{tikzpicture}%
+    \vspace{0.62cm}%
+  \fi
+}
+
+% Estilo del índice general
+\setbeamertemplate{section in toc}{%
+  \leavevmode\leftskip=0pt%
+  {\color{uniGuinda}\bfseries\ifnum\inserttocsectionnumber<10 0\fi\inserttocsectionnumber.}%
+  \hspace{0.45em}{\color{uniCharcoal}\bfseries\inserttocsection}\par\vspace{0.34em}%
+}
+\setbeamertemplate{section in toc shaded}[default][35]
+
+% Paneles editoriales planos (título integrado en before upper para compatibilidad total)
+\newtcolorbox{panelGuinda}[2][]{
+  enhanced, frame hidden, sharp corners,
+  colback=uniGuindaSoft, coltext=uniText,
+  borderline west={2.6pt}{0pt}{uniGuinda},
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  boxsep=0pt, toprule=0pt, bottomrule=0pt, leftrule=0pt, rightrule=0pt,
+  before upper={%
+    {\fontsize{7.5}{9}\selectfont\bfseries\color{uniGuinda}\MakeUppercase{#2}}\par
+    \vspace{0.34em}\footnotesize\raggedright
+  },
+  #1
+}
+
+\newtcolorbox{panelGris}[2][]{
+  enhanced, frame hidden, sharp corners,
+  colback=uniLightGray, coltext=uniText,
+  borderline west={2.6pt}{0pt}{uniCharcoal},
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  boxsep=0pt, toprule=0pt, bottomrule=0pt, leftrule=0pt, rightrule=0pt,
+  before upper={%
+    {\fontsize{7.5}{9}\selectfont\bfseries\color{uniCharcoal}\MakeUppercase{#2}}\par
+    \vspace{0.34em}\footnotesize\raggedright
+  },
+  #1
+}
+
+% Ajuste global de reglas en tablas booktabs + colortbl (sin huecos blancos ni desalineación)
+\newcommand{\estiloTablaUNI}{%
+  \setlength{\aboverulesep}{0pt}%
+  \setlength{\belowrulesep}{0pt}%
+  \setlength{\extrarowheight}{2pt}%
+  \renewcommand{\arraystretch}{1.18}%
+}
+\newcommand{\cabeceraUNI}[1]{\rule[-3.5pt]{0pt}{12pt}\textbf{\color{uniGuinda}#1}}
+
+\hypersetup{hidelinks}
+
+% ============================================================
+% MACRO AUXILIAR PARA IMÁGENES Y DIAGRAMAS (MISMO FORMATO)
+% Encuadra cada PNG (BPMN, flujograma, CU, prototipo) dentro de
+% un marco blanco limpio con acento superior guinda y pie gris.
+% Uso: \incluirDiagrama{archivo.png}{anchoMax}{altoMax}{Pie breve}
+% ============================================================
+\newcommand{\incluirDiagrama}[4]{%
+  \vspace{0.04cm}
+  \begin{center}
+    \begin{tikzpicture}
+      \node[
+        draw=uniGuindaLine, line width=0.65pt,
+        fill=white, inner sep=6pt, rounded corners=1.5pt
+      ] (imgbox) {%
+        \IfFileExists{#1}{%
+          \includegraphics[width=#2,height=#3,keepaspectratio]{#1}%
+        }{%
+          \IfFileExists{images/#1}{%
+            \includegraphics[width=#2,height=#3,keepaspectratio]{images/#1}%
+          }{%
+            \IfFileExists{../images/#1}{%
+              \includegraphics[width=#2,height=#3,keepaspectratio]{../images/#1}%
+            }{%
+              \IfFileExists{diagramas/#1}{%
+                \includegraphics[width=#2,height=#3,keepaspectratio]{diagramas/#1}%
+              }{%
+                \parbox[c][3.95cm][c]{0.86\textwidth}{%
+                  \centering
+                  {\fontsize{8.5}{10}\selectfont\bfseries\color{uniGuinda}IMAGEN PENDIENTE}\\[0.35em]
+                  {\small\texttt{\detokenize{#1}}}\\[0.45em]
+                  {\scriptsize\color{uniGray}Coloca este archivo PNG en \texttt{./}, \texttt{images/} o \texttt{diagramas/} y recompila.}%
+                }%
+              }%
+            }%
+          }%
+        }%
+      };
+      % Acento superior guinda unificado en cada lámina gráfica
+      \fill[uniGuinda] (imgbox.north west) rectangle ([yshift=-2.4pt]imgbox.north east);
+    \end{tikzpicture}
+    \par\vspace{0.20em}
+    {\fontsize{7.2}{8.8}\selectfont\color{uniGray}#4}
+  \end{center}%
+}
+
+% ============================================================
+% Equivale a: sections/00_metadatos.tex
+% (Datos exactos de la carátula institucional UNI - FC)
+% ============================================================
+\newcommand{\universidadLinea}{UNIVERSIDAD\\NACIONAL DE\\INGENIERÍA}
+\newcommand{\facultadLinea}{FACULTAD DE CIENCIAS\\ESCUELA PROFESIONAL DE\\CIENCIA DE LA\\COMPUTACIÓN}
+\newcommand{\cursoCompleto}{TÓPICOS DE CIENCIA DE LA COMPUTACIÓN III}
+\newcommand{\cursoCorto}{Tópicos de Ciencia de la Computación III}
+\newcommand{\tituloPortada}{Análisis del Procedimiento\\Administrativo de Matrícula\\Regular de Estudiantes de la UNI}
+\newcommand{\organizacion}{UNI}
+\newcommand{\proceso}{Matrícula regular de estudiantes}
+\newcommand{\docenteNombre}{Johnny Richard Quispe Obregón}
+\newcommand{\anioPortada}{2026}
+\newcommand{\repositorioURL}{https://github.com/[COMPLETAR: usuario]/[repositorio]}
+
+% Barra lateral institucional reutilizada en portada y cierre
+\newcommand{\dibujarBarraLateral}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[uniGuinda] (current page.north west) rectangle ([xshift=0.293\paperwidth]current page.south west);
+
+    \node[anchor=north west, inner sep=0pt, text=white, align=left,
+          font=\fontsize{10.5}{12.6}\selectfont\bfseries]
+      at ([xshift=0.58cm, yshift=-1.02cm]current page.north west)
+      {\universidadLinea};
+
+    \node[anchor=north west, inner sep=0pt, text=white!94!uniGuinda, align=left,
+          font=\fontsize{7.3}{10.0}\selectfont]
+      at ([xshift=0.58cm, yshift=-2.78cm]current page.north west)
+      {\facultadLinea};
+
+    \node[anchor=south west, inner sep=0pt, text=uniYear, align=left,
+          font=\fontsize{14.0}{16}\selectfont\bfseries]
+      at ([xshift=0.58cm, yshift=0.60cm]current page.south west)
+      {\anioPortada};
+  \end{tikzpicture}%
+}
+
+\begin{document}
+
+% ============================================================
+% Equivale a: sections/00_caratula.tex
+% Replica fiel de la carátula institucional UNI - FC
+% ============================================================
+\begin{frame}[plain,noframenumbering]
+  \dibujarBarraLateral
+
+  \begin{tikzpicture}[remember picture, overlay]
+    % Kicker del curso
+    \node[anchor=north west, inner sep=0pt, text=uniGuinda, align=left,
+          font=\fontsize{7.8}{9.5}\selectfont\bfseries]
+      at ([xshift=5.42cm, yshift=-1.02cm]current page.north west)
+      {\cursoCompleto};
+
+    % Título principal
+    \node[anchor=north west, inner sep=0pt, text=uniCharcoal, align=left,
+          font=\fontsize{17.8}{20.5}\selectfont\bfseries]
+      at ([xshift=5.42cm, yshift=-1.52cm]current page.north west)
+      {\tituloPortada};
+
+    % Subtítulo: Organización - Proceso
+    \node[anchor=north west, inner sep=0pt, text=uniGray, align=left,
+          font=\fontsize{8.6}{11}\selectfont]
+      at ([xshift=5.42cm, yshift=-3.90cm]current page.north west)
+      {Organización: \organizacion\hspace{0.7em}--\hspace{0.7em}Proceso: \proceso};
+
+    % Integrantes
+    \node[anchor=north west, inner sep=0pt, text=uniGuinda, align=left,
+          font=\fontsize{7.6}{9.5}\selectfont\bfseries]
+      at ([xshift=5.42cm, yshift=-4.78cm]current page.north west)
+      {INTEGRANTES};
+
+    \node[anchor=north west, inner sep=0pt, text=uniText,
+          font=\fontsize{8.4}{11.5}\selectfont]
+      at ([xshift=5.42cm, yshift=-5.16cm]current page.north west)
+      {\begin{tabular}{@{}p{5.25cm}@{}l@{}}
+        Aldo Luna Bueno                 & 20170325B \\
+        Bianca Merchán Torres           & 20220425E \\
+        Inga Rojas Andrew Owim          & 20200170A \\
+        Steve Anthony Luzquiños Agama   & 20140118I \\
+      \end{tabular}};
+
+    % Docente
+    \node[anchor=north west, inner sep=0pt, text=uniGuinda, align=left,
+          font=\fontsize{7.6}{9.5}\selectfont\bfseries]
+      at ([xshift=5.42cm, yshift=-7.12cm]current page.north west)
+      {DOCENTE};
+
+    \node[anchor=north west, inner sep=0pt, text=uniText, align=left,
+          font=\fontsize{8.4}{11}\selectfont]
+      at ([xshift=5.42cm, yshift=-7.52cm]current page.north west)
+      {\docenteNombre};
+  \end{tikzpicture}
+\end{frame}
+
+% ============================================================
+% ÍNDICE GENERAL
+% ============================================================
+\begin{frame}{Contenido de la Presentación}
+  \vspace{0.25cm}
+  \begin{columns}[t]
+    \begin{column}{0.47\textwidth}
+      \tableofcontents[sections={1-6}]
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \tableofcontents[sections={7-12}]
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% 01. INTRODUCCIÓN (sections/01_introduccion.tex)
+% ============================================================
+\section{Introducción}
+\begin{frame}{Introducción y Objetivo del Proyecto}
+  \vspace{0.10cm}
+  \begin{panelGuinda}{Objetivo General}
+    Analizar la situación actual (\textbf{AS-IS}) y proponer mejoras (\textbf{TO-BE}) del procedimiento administrativo de \textbf{Matrícula Regular de Estudiantes} en la UNI, integrando modelos BPMN, flujogramas, casos de uso, arquitectura conceptual, prototipos y trazabilidad.
+  \end{panelGuinda}
+
+  \vspace{0.48cm}
+  \centering
+  \resizebox{0.97\textwidth}{!}{%
+  \begin{tikzpicture}[
+    node distance=0.45cm,
+    paso/.style={
+      draw=uniGuindaLine, fill=white, rounded corners=1.5pt, line width=0.8pt,
+      text width=2.95cm, minimum height=1.42cm, align=center, font=\footnotesize
+    },
+    flecha/.style={-{Stealth[length=2.4mm]}, thick, color=uniGuinda}
+  ]
+    \node[paso] (s1) {\textbf{\color{uniGuinda}SP1}\\[2pt]Acreditación y\\Pre-requisitos};
+    \node[paso, right=of s1] (s2) {\textbf{\color{uniGuinda}SP2}\\[2pt]Selección y\\Registro de Cursos};
+    \node[paso, right=of s2] (s3) {\textbf{\color{uniGuinda}SP3.A}\\[2pt]Verificación de\\Reglas Académicas};
+    \node[paso, right=of s3] (s4) {\textbf{\color{uniGuinda}SP3.B}\\[2pt]Confirmación y\\Registro Oficial};
+    \foreach \n in {s1,s2,s3,s4} {
+      \fill[uniGuinda] (\n.north west) rectangle ([yshift=-2.5pt]\n.north east);
+    }
+    \draw[flecha] (s1) -- (s2);
+    \draw[flecha] (s2) -- (s3);
+    \draw[flecha] (s3) -- (s4);
+  \end{tikzpicture}%
+  }
+
+  \vspace{0.40cm}
+  \raggedright
+  {\fontsize{7.2}{9}\selectfont\color{uniGray}\textbf{[CAMBIAR AQUÍ:]} Añade una línea sobre la gestión colaborativa de diagramas en GitHub (\texttt{/diagramas}).}
+\end{frame}
+
+% ============================================================
+% 02. ORGANIZACIÓN (sections/02_organizacion.tex)
+% ============================================================
+\section{Organización}
+\begin{frame}{Organización y Actores del Proceso}
+  \vspace{0.15cm}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{panelGuinda}{Unidades Centrales y de Soporte}
+        \begin{itemize}
+          \setlength{\itemsep}{6pt}
+          \item \textbf{DIRCE / SIGA-ORCE:} actas, mérito, habilitación, consolidación y reportes oficiales.
+          \item \textbf{Caja UNI:} recaudación del autoseguro estudiantil.
+          \item \textbf{Dependencias de Facultad:} reporte de adeudos de biblioteca y laboratorios.
+        \end{itemize}
+      \end{panelGuinda}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{panelGris}{Facultad y Entidades Externas}
+        \begin{itemize}
+          \setlength{\itemsep}{6pt}
+          \item \textbf{Escuela / Comisión de Matrícula:} cierre de actas, nómina de egresantes, rectificaciones y cupos.
+          \item \textbf{Estadística de Facultad:} electivas, visado de Reporte/Boleta y padrones docentes.
+          \item \textbf{Tutores y Docentes:} consejería y recepción de padrones.
+          \item \textbf{SUNEDU y MINEDU:} padrón nacional de matriculados.
+        \end{itemize}
+      \end{panelGris}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% 03. SUBPROCESOS Y ALCANCE (sections/03_subproceso_seleccionado.tex)
+% ============================================================
+\section{Subprocesos y Alcance}
+\begin{frame}{Subprocesos Seleccionados y Responsables}
+  \vspace{0.12cm}
+  {\footnotesize\estiloTablaUNI
+  \begin{tabularx}{\textwidth}{>{\leavevmode\bfseries\color{uniGuinda}}p{1.05cm} >{\raggedright\arraybackslash}p{3.25cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.45cm}}
+    \arrayrulecolor{uniGuinda}\toprule[1.2pt]
+    \rowcolor{uniGuindaSoft}
+    \cabeceraUNI{Cód.} & \cabeceraUNI{Subproceso} & \cabeceraUNI{Alcance principal} & \cabeceraUNI{Responsable} \\
+    \arrayrulecolor{uniGuindaLine}\midrule
+    SP1 & Acreditación y Pre-requisitos & Pago de autoseguro, adeudos, actas, tutoría, convalidaciones, mérito y turnos. & Aldo Luna Bueno \\
+    \midrule
+    SP2 & Selección y Registro de Cursos & Autenticación, oferta, créditos, cruces, vacantes y Pre-Ficha. & Bianca Merchán Torres \\
+    \midrule
+    SP3.A & Verificación y Control de Reglas Académicas & Auditoría de malla/prerrequisitos/Grupo Cero, rectificaciones y Pre-Ficha aprobada o subsanada. & Inga Rojas Andrew Owim \\
+    \midrule
+    SP3.B & Confirmación y Registro Oficial & Registro en SIGA, electivas en riesgo, cierre, visado, padrones y reporte nacional. & Steve Anthony Luzquiños Agama \\
+    \arrayrulecolor{uniGuinda}\bottomrule[1.1pt]
+  \end{tabularx}}
+\end{frame}
+
+% ============================================================
+% 04. LEVANTAMIENTO (sections/04_levantamiento_informacion.tex)
+% ============================================================
+\section{Levantamiento}
+\begin{frame}{Levantamiento de Información y Normativa}
+  \vspace{0.10cm}
+  \begin{panelGuinda}{Base Normativa y Evidencia de Campo (2026-2)}
+    \begin{itemize}
+      \setlength{\itemsep}{5.5pt}
+      \item \textbf{Reglamento de Matrícula (RR-0570-2022):} Arts.~6° (cierre de actas, 3 días hábiles antes), 8° y 48° (riesgo académico), 9° inc.~a (promedio ponderado de 2 semestres), 17° y 43° (convalidaciones/cambio de plan), 42° (egresantes $\leq$ 30 créd.), 75° (electivas $< 6$), 77° (rezagados/rectificaciones), 78° (cierre y padrones), 79° (SUNEDU/MINEDU, 20 días) y 80° (boletas a Facultad, 10 días hábiles).
+      \item \textbf{Autoseguro estudiantil (RR-2461-2023):} numerales 6.1.1 y 6.2.
+      \item \textbf{TUPA UNI (PA5400954D y Nota 1):} verificación de adeudos de biblioteca/materiales y aprobación automática.
+      \item \textbf{Registro de campo (2026-2):} incidencias en portales Intralu / Intranet DIRCE, validación de adeudos y tiempos de atención de rectificaciones.
+    \end{itemize}
+  \end{panelGuinda}
+  \vspace{0.24cm}
+  {\fontsize{7.2}{9}\selectfont\color{uniGray}\textbf{[CAMBIAR AQUÍ:]} Indica entrevistas, encuestas o capturas de evidencia incluidas en el informe.}
+\end{frame}
+
+% ============================================================
+% 05. PROCESO AS-IS (sections/05_proceso_asis.tex)
+% ============================================================
+\section{Proceso AS-IS}
+
+\begin{frame}{AS-IS --- Subproceso 1: Modelo BPMN}
+  \incluirDiagrama{asis_subproceso_1_bpmn.png}{0.96\textwidth}{0.64\textheight}{Figura 1. Modelo BPMN AS-IS --- SP1: Acreditación y Pre-requisitos.}
+\end{frame}
+
+\begin{frame}{AS-IS --- Subproceso 1: Flujograma}
+  \incluirDiagrama{asis_subproceso_1_flujo.png}{0.96\textwidth}{0.64\textheight}{Figura 2. Diagrama de flujo AS-IS --- SP1: Acreditación y Pre-requisitos.}
+\end{frame}
+
+\begin{frame}{AS-IS --- Subproceso 2: Modelo BPMN}
+  \incluirDiagrama{asis_subproceso_2_bpmn.png}{0.96\textwidth}{0.64\textheight}{Figura 3. Modelo BPMN AS-IS --- SP2: Selección y Registro de Cursos.}
+\end{frame}
+
+\begin{frame}{AS-IS --- Subproceso 2: Flujograma}
+  \incluirDiagrama{asis_subproceso_2_flujo.png}{0.96\textwidth}{0.64\textheight}{Figura 4. Flujograma AS-IS --- SP2: Selección y Registro de Cursos.}
+\end{frame}
+
+\begin{frame}{AS-IS --- Subproceso 3.A: Modelo BPMN}
+  \incluirDiagrama{asis_subproceso_3a_bpmn.png}{0.96\textwidth}{0.64\textheight}{Figura 5. Modelo BPMN AS-IS --- SP3.A: Verificación y Control de Reglas Académicas.}
+\end{frame}
+
+\begin{frame}{AS-IS --- Subproceso 3.A: Flujograma}
+  \incluirDiagrama{asis_subproceso_3a_flujo.png}{0.96\textwidth}{0.64\textheight}{Figura 6. Diagrama de flujo AS-IS --- SP3.A: Verificación y Control de Reglas Académicas.}
+\end{frame}
+
+\begin{frame}{AS-IS --- Subproceso 3.B: Modelo BPMN}
+  \incluirDiagrama{asis_subproceso_3b_bpmn.png}{0.96\textwidth}{0.64\textheight}{Figura 7. Modelo BPMN AS-IS --- SP3.B: Confirmación y Registro Oficial.}
+\end{frame}
+
+\begin{frame}{AS-IS --- Subproceso 3.B: Flujograma}
+  \incluirDiagrama{asis_subproceso_3b_flujo.png}{0.96\textwidth}{0.64\textheight}{Figura 8. Diagrama de flujo AS-IS --- SP3.B: Confirmación y Registro Oficial.}
+\end{frame}
+
+% ============================================================
+% 06. DIAGNÓSTICO (sections/06_diagnostico.tex)
+% ============================================================
+\section{Diagnóstico}
+\begin{frame}{Diagnóstico de Problemas Críticos (2026-2)}
+  \vspace{0.02cm}
+  {\scriptsize\estiloTablaUNI
+  \begin{tabularx}{\textwidth}{>{\leavevmode\bfseries\color{uniGuinda}}p{0.78cm} p{0.85cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.0cm}}
+    \arrayrulecolor{uniGuinda}\toprule[1.2pt]
+    \rowcolor{uniGuindaSoft}
+    \cabeceraUNI{ID} & \cabeceraUNI{Subp.} & \cabeceraUNI{Problema / Cuello de botella} & \cabeceraUNI{Impacto observado} \\
+    \arrayrulecolor{uniGuindaLine}\midrule
+    P-01 & SP1 & Solo se validó autoseguro; no se bloqueó por adeudos de Facultad (TUPA PA5400954D). & Riesgo normativo y omisión de deudas de biblioteca/lab. \\
+    \midrule
+    P-02 & SP1 & Caída de portales desde las 11:00 p.m. y saturación en días pico de matrícula. & Interrupción de consultas, turnos y selección. \\
+    \midrule
+    P-03 & SP1 & Convalidaciones y cambios de plan manuales/asíncronos sobre base congelada en SIGA. & Fichas incompletas y demoras en el turno asignado. \\
+    \midrule
+    P-04 & SP2 & Sin reserva temporal de cupo; reiteraciones por cruces, créditos o vacantes. & Pérdida de vacantes y derivación a rectificación. \\
+    \midrule
+    P-05 & SP3.A & Acumulación de rectificaciones y revisión manual para reincorporados/convalidados. & Demoras de 48 a 72 horas. \\
+    \midrule
+    P-06 & SP3.B & Efecto de arrastre desde SP3.A y modificación extemporánea solo manual ante DIRCE. & Alumnos en clase fuera de padrón y reprocesos. \\
+    \arrayrulecolor{uniGuinda}\bottomrule[1.1pt]
+  \end{tabularx}}
+  \vspace{0.18cm}
+  {\fontsize{7.2}{9}\selectfont\color{uniGray}\textbf{[CAMBIAR AQUÍ:]} Agrega columna de prioridad (Alta/Media/Baja) o métricas si lo solicita la rúbrica.}
+\end{frame}
+
+% ============================================================
+% 07. PROCESO TO-BE (sections/07_proceso_tobe.tex)
+% ============================================================
+\section{Proceso TO-BE}
+
+\begin{frame}{Propuesta de Mejora TO-BE --- Resumen}
+  \vspace{0.08cm}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{panelGuinda}{SP1: Acreditación y Pre-requisitos}
+        Validación en línea de autoseguro y adeudos, portal 24/7 y convalidaciones digitalizadas antes del turno.
+      \end{panelGuinda}
+      \vspace{0.24cm}
+      \begin{panelGris}{SP2: Selección y Registro de Cursos}
+        Reserva temporal de vacante (10 min), control automático de cruces/créditos y comprobante PDF inmediato.
+      \end{panelGris}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{panelGris}{SP3.A: Control de Reglas Académicas}
+        Motor de reglas para reincorporados/convalidados y cola priorizada de rectificaciones.
+      \end{panelGris}
+      \vspace{0.24cm}
+      \begin{panelGuinda}{SP3.B: Confirmación y Registro Oficial}
+        Trazabilidad digital del cierre, boletas y modificaciones extemporáneas auditadas.
+      \end{panelGuinda}
+    \end{column}
+  \end{columns}
+  \vspace{0.22cm}
+  {\fontsize{7.2}{9}\selectfont\color{uniGray}\textbf{[CAMBIAR AQUÍ:]} Ajusta los puntos con las mejoras exactas de tus diagramas TO-BE.}
+\end{frame}
+
+% NOTA: bpmn_tobe_subproceso2.puml.txt contiene en realidad casos_uso_subproceso_2.
+\begin{frame}{TO-BE --- Subproceso 1: Modelo BPMN}
+  \incluirDiagrama{tobe_subproceso_1_bpmn.png}{0.96\textwidth}{0.64\textheight}{Figura 9. Modelo BPMN TO-BE --- SP1: Acreditación y Pre-requisitos.}
+\end{frame}
+
+\begin{frame}{TO-BE --- Subproceso 2: Modelo BPMN}
+  \incluirDiagrama{bpmn_tobe_subproceso_2.png}{0.96\textwidth}{0.64\textheight}{Figura 10. Modelo BPMN TO-BE --- SP2: Selección y Registro de Cursos.}
+\end{frame}
+
+\begin{frame}{TO-BE --- Subproceso 3.A: Modelo BPMN}
+  \incluirDiagrama{tobe_subproceso_3a_bpmn.png}{0.96\textwidth}{0.64\textheight}{Figura 11. Modelo BPMN TO-BE --- SP3.A: Verificación y Control de Reglas Académicas.}
+\end{frame}
+
+\begin{frame}{TO-BE --- Subproceso 3.B: Modelo BPMN}
+  \incluirDiagrama{tobe_subproceso_3b_bpmn.png}{0.96\textwidth}{0.64\textheight}{Figura 12. Modelo BPMN TO-BE --- SP3.B: Confirmación y Registro Oficial.}
+\end{frame}
+
+% ============================================================
+% 08. SISTEMA PROPUESTO (sections/08_sistema_propuesto.tex)
+% ============================================================
+\section{Sistema Propuesto}
+
+\begin{frame}{Casos de Uso --- Subproceso 1 (Módulo M2)}
+  \incluirDiagrama{casos_uso_subproceso_1.png}{0.96\textwidth}{0.64\textheight}{Figura 13. Casos de Uso SP1 --- CU1.1 a CU1.8 (Módulo M2 y soporte M6).}
+\end{frame}
+
+\begin{frame}{Casos de Uso --- Subproceso 2}
+  % Exportado desde bpmn_tobe_subproceso2.puml.txt (@startuml casos_uso_subproceso_2)
+  \incluirDiagrama{casos_uso_subproceso_2.png}{0.96\textwidth}{0.64\textheight}{Figura 14. Casos de Uso SP2 --- UC01 a UC18 (Selección y Registro de Cursos).}
+\end{frame}
+
+\begin{frame}{Casos de Uso --- Subproceso 3.A}
+  \incluirDiagrama{casos_uso_subproceso_3a.png}{0.96\textwidth}{0.64\textheight}{Figura 15. Casos de Uso SP3.A --- Verificación y Control de Reglas Académicas.}
+\end{frame}
+
+\begin{frame}{Casos de Uso --- Subproceso 3.B}
+  \incluirDiagrama{casos_uso_subproceso_3b.png}{0.96\textwidth}{0.64\textheight}{Figura 16. Casos de Uso SP3.B --- Confirmación y Registro Oficial.}
+\end{frame}
+
+\begin{frame}{Arquitectura Básica (Conceptual por Capas)}
+  \vspace{0.05cm}
+  \centering
+  \resizebox{0.96\textwidth}{!}{%
+  \begin{tikzpicture}[
+    node distance=0.26cm and 0.26cm,
+    capa/.style={
+      draw=uniGuindaLine, rounded corners=1.5pt, fill=uniGuindaSoft,
+      inner sep=5pt, line width=0.7pt
+    },
+    bloque/.style={
+      draw=uniGuindaLine, fill=white, rounded corners=1.5pt,
+      text width=2.55cm, inner xsep=4pt, minimum height=0.86cm,
+      align=center, font=\footnotesize, text=uniText
+    },
+    externo/.style={
+      draw=uniGray, dashed, fill=white, rounded corners=1.5pt,
+      text width=2.55cm, inner xsep=4pt, minimum height=0.86cm,
+      align=center, font=\footnotesize, text=uniCharcoal
+    },
+    etiqueta/.style={
+      fill=uniGuinda, text=white, rounded corners=1.5pt,
+      text width=3.15cm, minimum height=0.86cm,
+      align=center, font=\footnotesize\bfseries
+    },
+    etiquetaExt/.style={
+      fill=uniCharcoal, text=white, rounded corners=1.5pt,
+      text width=3.15cm, minimum height=0.86cm,
+      align=center, font=\footnotesize\bfseries
+    },
+    flecha/.style={
+      {Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}, thick, color=uniGuinda
+    }
+  ]
+    % Capa 1: Presentación (Cliente)
+    \node[bloque] (p1) {Portal Estudiante\\(Intranet / Intralu)};
+    \node[bloque, right=of p1] (p2) {Panel Escuela\\y Tutores};
+    \node[bloque, right=of p2] (p3) {Panel Estadística\\de Facultad};
+    \node[bloque, right=of p3] (p4) {Consola Operador\\DIRCE};
+
+    % Capa 2: Lógica de Negocio (Servidor)
+    \node[bloque, below=0.78cm of p1] (l1) {SP1 (Módulo M2)\\Acreditación y Turnos};
+    \node[bloque, right=of l1] (l2) {SP2\\Selección y Registro};
+    \node[bloque, right=of l2] (l3) {SP3.A\\Control de Reglas};
+    \node[bloque, right=of l3] (l4) {SP3.B\\Confirmación y Cierre};
+
+    % Capa 3: Datos
+    \node[bloque, text width=11.82cm, inner xsep=4pt,
+          below=0.78cm of $(l2.south)!0.5!(l3.south)$, minimum height=0.80cm] (d1)
+      {\textbf{\color{uniCharcoal}Base de Datos Central SIGA-ORCE}: historial académico, mallas, vacantes, pre-fichas, actas y boletas};
+
+    % Capa 4: Integraciones Externas
+    \node[externo, anchor=north] (e1) at ($(l1.center |- d1.south) + (0,-0.78cm)$) {Caja UNI /\\Recaudación};
+    \node[externo, right=of e1] (e2) {Dependencias\\(Bib. / Lab.)};
+    \node[externo, right=of e2] (e3) {Correo\\Institucional};
+    \node[externo, right=of e3] (e4) {SUNEDU y\\MINEDU};
+
+    \begin{scope}[on background layer]
+      \node[capa, fit=(p1)(p2)(p3)(p4)] (c1) {};
+      \node[capa, fit=(l1)(l2)(l3)(l4)] (c2) {};
+      \node[capa, fit=(d1)] (c3) {};
+      \node[capa, fill=uniLightGray, draw=uniGray!55, fit=(e1)(e2)(e3)(e4)] (c4) {};
+    \end{scope}
+
+    % Etiquetas laterales (mismo lenguaje que la barra lateral)
+    \node[etiqueta, left=0.42cm of c1.west] {1. Presentación\\(Cliente)};
+    \node[etiqueta, left=0.42cm of c2.west] {2. Lógica de Negocio\\(Servidor)};
+    \node[etiqueta, left=0.42cm of c3.west] {3. Datos\\(Base de Datos)};
+    \node[etiquetaExt, left=0.42cm of c4.west] {4. Integraciones\\Externas};
+
+    % Flechas entre capas
+    \draw[flecha] (c1.south) -- (c2.north);
+    \draw[flecha] (c2.south) -- (c3.north);
+    \draw[flecha] (c3.south) -- (c4.north);
+  \end{tikzpicture}%
+  }
+  \par\vspace{0.18em}
+  {\fontsize{7.2}{9}\selectfont\color{uniGray}Arquitectura conceptual por capas (sin tecnologías específicas ni diagrama de despliegue, según indicación docente).}
+\end{frame}
+
+% 09. PROTOTIPOS pendientes. ....
+
+\section{Prototipos}
+
+\begin{frame}{Prototipos --- Alcance y Flujo de Navegación}
+  \vspace{0.14cm}
+  \begin{panelGuinda}{Criterio del Docente}
+    Mockups estáticos (en \textbf{imágenes}) únicamente de los \textbf{principales casos de uso} de cada subproceso, no de todos.
+  \end{panelGuinda}
+  \vspace{0.62cm}
+  \centering
+  \resizebox{0.97\textwidth}{!}{%
+  \begin{tikzpicture}[
+    node distance=0.45cm,
+    vista/.style={
+      draw=uniGuindaLine, fill=white, rounded corners=1.5pt, line width=0.8pt,
+      text width=2.95cm, minimum height=1.42cm, align=center, font=\footnotesize
+    },
+    flecha/.style={-{Stealth[length=2.4mm]}, thick, color=uniGuinda}
+  ]
+    \node[vista] (v1) {\textbf{\color{uniGuinda}1. SP1}\\[2pt]Habilitación y\\Turno (CU1.1)};
+    \node[vista, right=of v1] (v2) {\textbf{\color{uniGuinda}2. SP2}\\[2pt]Catálogo y Reserva\\(UC01, UC04, UC08)};
+    \node[vista, right=of v2] (v3) {\textbf{\color{uniGuinda}3. SP3.A}\\[2pt]Revisión / Rectif.\\(si aplica)};
+    \node[vista, right=of v3] (v4) {\textbf{\color{uniGuinda}4. SP3.B}\\[2pt]Confirmación y\\Boleta Oficial};
+    \foreach \n in {v1,v2,v3,v4} {
+      \fill[uniGuinda] (\n.north west) rectangle ([yshift=-2.5pt]\n.north east);
+    }
+    \draw[flecha] (v1) -- (v2);
+    \draw[flecha] (v2) -- (v3);
+    \draw[flecha] (v3) -- (v4);
+  \end{tikzpicture}%
+  }
+\end{frame}
+
+\begin{frame}{Prototipo SP1 --- Habilitación, Ficha y Turno}
+  \incluirDiagrama{prototipo_sp1_habilitacion.png}{0.95\textwidth}{0.64\textheight}{Vista principal SP1 --- Consulta 24/7 de habilitación, ficha y turno (CU1.1).}
+\end{frame}
+
+\begin{frame}{Prototipo SP2 --- Selección y Reserva Temporal}
+  \incluirDiagrama{prototipo_sp2_seleccion.png}{0.95\textwidth}{0.64\textheight}{Vista principal SP2 --- Catálogo, horario tentativo y reserva de cupo por 10 min (UC01, UC04, UC08).}
+\end{frame}
+
+\begin{frame}{Prototipo SP3.A --- Verificación / Rectificación}
+  \incluirDiagrama{prototipo_sp3a_rectificacion.png}{0.95\textwidth}{0.64\textheight}{[CAMBIAR AQUÍ: Vista principal de verificación o solicitud de rectificación].}
+\end{frame}
+
+\begin{frame}{Prototipo SP3.B --- Confirmación y Boleta}
+  \incluirDiagrama{prototipo_sp3b_confirmacion.png}{0.95\textwidth}{0.64\textheight}{[CAMBIAR AQUÍ: Vista principal de cierre, boleta y confirmación oficial].}
+\end{frame}
+
+% ============================================================
+% 10. TRAZABILIDAD (sections/10_trazabilidad.tex)
+% ============================================================
+\section{Trazabilidad}
+\begin{frame}{Matriz de Trazabilidad Integral}
+  \vspace{0.02cm}
+  {\scriptsize\estiloTablaUNI
+  \begin{tabularx}{\textwidth}{>{\leavevmode\bfseries\color{uniGuinda}}p{0.85cm} >{\raggedright\arraybackslash}X p{0.95cm} p{0.95cm} >{\raggedright\arraybackslash}p{2.25cm} >{\raggedright\arraybackslash}p{1.95cm}}
+    \arrayrulecolor{uniGuinda}\toprule[1.2pt]
+    \rowcolor{uniGuindaSoft}
+    \cabeceraUNI{Prob.} & \cabeceraUNI{Mejora propuesta} & \cabeceraUNI{RF} & \cabeceraUNI{HU} & \cabeceraUNI{Caso de Uso} & \cabeceraUNI{Prototipo} \\
+    \arrayrulecolor{uniGuindaLine}\midrule
+    P-01 & Validación en línea de autoseguro y adeudos de Facultad. & RF-01 & HU-01 & CU1.2, CU1.3 & Prototipo SP1 \\
+    \midrule
+    P-02 & Consulta continua 24/7 de habilitación, ficha y turno. & RF-02 & HU-02 & CU1.1 & Prototipo SP1 \\
+    \midrule
+    P-03 & Gestión digital oportuna de convalidaciones y equivalencias. & RF-03 & HU-03 & CU1.5, CU1.7 & Prototipo SP1 \\
+    \midrule
+    P-04 & Reserva temporal (10 min), control de cruces y PDF. & RF-04 & HU-04 & UC01, UC04--UC12 & Prototipo SP2 \\
+    \midrule
+    P-05 & \textbf{[COMPLETAR]} Reglas automáticas y cola de rectificación. & RF-05 & HU-05 & \textbf{[CU SP3.A]} & Prototipo SP3.A \\
+    \midrule
+    P-06 & \textbf{[COMPLETAR]} Cierre, boletas y cambios extemporáneos. & RF-06 & HU-06 & \textbf{[CU SP3.B]} & Prototipo SP3.B \\
+    \arrayrulecolor{uniGuinda}\bottomrule[1.1pt]
+  \end{tabularx}}
+  \vspace{0.18cm}
+  {\fontsize{7.2}{9}\selectfont\color{uniGray}\textbf{[CAMBIAR AQUÍ:]} Ajusta los códigos \texttt{RF}, \texttt{HU} y \texttt{CU} a los identificadores exactos de tu repositorio.}
+\end{frame}
+
+% ============================================================
+% 11. CIERRE (sections/11_cierre.tex)
+% ============================================================
+\section{Cierre}
+\begin{frame}{Conclusiones y Recomendaciones Generales}
+  \vspace{0.14cm}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{panelGuinda}[top=6pt, bottom=6pt]{Conclusiones}
+        \begin{itemize}
+          \setlength{\itemsep}{3.5pt}
+          \item Los cuellos de botella del proceso provienen principalmente de validaciones manuales (adeudos, convalidaciones, rectificaciones y cambios extemporáneos) y caídas del portal.
+          \item La propuesta TO-BE, casos de uso y prototipos permiten automatizar reglas académicas y asegurar trazabilidad hasta SUNEDU/MINEDU.
+        \end{itemize}
+      \end{panelGuinda}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{panelGris}[top=6pt, bottom=6pt]{Recomendaciones}
+        \begin{itemize}
+          \setlength{\itemsep}{3.5pt}
+          \item Priorizar la integración en línea entre Caja UNI, Dependencias de Facultad y SIGA-ORCE.
+          \item Habilitar reserva temporal de vacantes (10 min) y capacidad elástica en días pico.
+        \end{itemize}
+      \end{panelGris}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 12. REFERENCIAS Y ANEXOS (sections/99_referencias y 99_anexos)
+
+\section{Referencias y Anexos}
+
+\begin{frame}{Referencias}
+  \vspace{0.15cm}
+  \begin{panelGris}{Normativa y Fuente del Proyecto}
+    \begin{itemize}
+      \setlength{\itemsep}{6.5pt}
+      \item UNI (2022). \textit{Reglamento de Matrícula (RR-0570-2022)}, Arts.~6°, 8°, 9° inc.~a, 17°, 42°, 43°, 48°, 75°, 77°--80°.
+      \item UNI (2023). \textit{Resolución Rectoral RR-2461-2023} (Autoseguro estudiantil, nums.~6.1.1 y 6.2).
+      \item UNI. \textit{TUPA --- Procedimiento PA5400954D y Nota 1}.
+      \item Equipo del proyecto (2026-2). \textit{Repositorio de diagramas en GitHub}: \url{\repositorioURL}
+    \end{itemize}
+  \end{panelGris}
+\end{frame}
+
+% anexos 
+
+\begin{frame}{Anexos: Inventario \texttt{/diagramas} y Glosario}
+  \vspace{0.08cm}
+  \begin{columns}[t]
+    \begin{column}{0.53\textwidth}
+      \begin{panelGuinda}[top=6pt, bottom=6pt]{Anexo A: Archivos fuente en GitHub}
+        \begin{itemize}
+          \setlength{\itemsep}{2.5pt}
+          \item \texttt{asis\_subproceso\_1\_\{bpmn,flujo\}.puml}
+          \item \texttt{asis\_subproceso\_2\_\{bpmn,flujo\}.puml}
+          \item \texttt{asis\_subproceso\_3a\_\{bpmn,flujo\}.puml}
+          \item \texttt{asis\_subproceso\_3b\_\{bpmn,flujo\}.puml}
+          \item \texttt{casos\_uso\_subproceso\_1.puml} (CU1.1--CU1.8)
+          \item \texttt{bpmn\_tobe\_subproceso2.puml.txt} (contiene \texttt{casos\_uso\_subproceso\_2}, UC01--UC18)
+        \end{itemize}
+      \end{panelGuinda}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{panelGris}[top=6pt, bottom=6pt]{Anexo B: Glosario de siglas}
+        \begin{itemize}
+          \setlength{\itemsep}{2.5pt}
+          \item \textbf{DIRCE:} Registro Central y Estadística.
+          \item \textbf{SIGA-ORCE:} Sistema Integrado de Gestión Académica.
+          \item \textbf{TUPA:} Texto Único de Procedimientos Administrativos.
+          \item \textbf{RF / HU / CU:} Req. Funcional / Historia de Usuario / Caso de Uso.
+          \item \textbf{SUNEDU / MINEDU:} Entidades supervisoras nacionales.
+        \end{itemize}
+      \end{panelGris}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+
+% ultima pagina 
+\begin{frame}[plain,noframenumbering]
+  \dibujarBarraLateral
+
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north west, inner sep=0pt, text=uniGuinda, align=left,
+          font=\fontsize{7.8}{9.5}\selectfont\bfseries]
+      at ([xshift=5.42cm, yshift=-2.35cm]current page.north west)
+      {CIERRE DE LA PRESENTACIÓN};
+
+    \node[anchor=north west, inner sep=0pt, text=uniCharcoal, align=left,
+          font=\fontsize{25}{28}\selectfont\bfseries]
+      at ([xshift=5.42cm, yshift=-2.90cm]current page.north west)
+      {¡Gracias por\\su atencion!!!!};
+
+    \fill[uniGuinda] ([xshift=5.42cm, yshift=-5.15cm]current page.north west)
+      rectangle ([xshift=7.65cm, yshift=-5.22cm]current page.north west);
+
+    \node[anchor=north west, inner sep=0pt, text=uniGray, align=left,
+          font=\fontsize{10}{13}\selectfont]
+      at ([xshift=5.42cm, yshift=-5.55cm]current page.north west)
+      {¿Preguntas o comentarios?};
+
+  \end{tikzpicture}
+\end{frame}
+
+\end{document}
