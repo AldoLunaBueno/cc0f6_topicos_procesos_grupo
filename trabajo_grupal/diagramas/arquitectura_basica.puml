@@ -1,0 +1,42 @@
+@startuml arquitectura_basica
+title Arquitectura básica - Plataforma Integrada de Matrícula Regular UNI
+top to bottom direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 130
+skinparam defaultFontSize 12
+skinparam nodesep 25
+skinparam ranksep 35
+skinparam rectangle {
+    RoundCorner 10
+    BorderThickness 1.5
+}
+
+rectangle "<b>CAPA DE PRESENTACIÓN</b>\nPortal web único (navegador, sin instalación)\nPerfiles: Estudiante · Docente · Facultad · Escuela · DIRCE · Administrador" as PRES #F6F0DC;line:711610
+
+rectangle "<b>CAPA DE LÓGICA DE NEGOCIO</b>" as NEG #FFFFFF;line:003891 {
+    rectangle "<b>M1</b>\nSeguridad,\nRoles y Auditoría" as M1 #EAF2F8;line:2E6B9E
+    rectangle "<b>M2</b>\nAcreditación,\nHabilitación y Turnos" as M2 #E8F8F5;line:1E8449
+    rectangle "<b>M3</b>\nOferta y\nSelección" as M3 #FEF9E7;line:B7950B
+    rectangle "<b>M4</b>\nAuditoría y\nRectificaciones" as M4 #FDEDEC;line:B03A2E
+    rectangle "<b>M5</b>\nConfirmación e\nInteroperabilidad" as M5 #F4ECF7;line:7D3C98
+    rectangle "<b>M6</b>\nNotificaciones y\nReportes" as M6 #F2F4F4;line:566573
+}
+
+rectangle "<b>CAPA DE PERSISTENCIA Y AUDITORÍA</b>\nBase de datos transaccional (matrícula, fichas, solicitudes)\nBitácora inmutable de operaciones" as DATA #EEEEEE;line:4A4A4A
+
+rectangle "<b>INTEGRACIONES EXTERNAS</b>" as EXT #FFFFFF;line:9A999D {
+    rectangle "SIGA-ORCE\n(registro oficial)" as SIGA #FFFFFF;line:9A999D
+    rectangle "Caja UNI /\nRecaudación" as CAJA #FFFFFF;line:9A999D
+    rectangle "SUNEDU /\nMINEDU" as SUNEDU #FFFFFF;line:9A999D
+    rectangle "Correo\ninstitucional" as MAIL #FFFFFF;line:9A999D
+}
+
+PRES -down-> NEG : HTTPS
+NEG -down-> DATA : lectura / escritura
+M2 -down-> CAJA : pago de autoseguro
+M4 -down-> SIGA : dictámenes
+M5 -down-> SUNEDU : padrón nacional
+M6 -down-> MAIL : alertas
+M5 -down-> SIGA : cierre y boletas
+@enduml
