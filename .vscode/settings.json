@@ -10,6 +10,13 @@
                 "latexmk",
                 "copiarPDF"
             ]
+        },
+        {
+            "name": "latexmk ➞ copiarPDF (macOS)",
+            "tools": [
+                "latexmk",
+                "copiarPDF_mac"
+            ]
         }
     ],
     "latex-workshop.latex.tools": [
@@ -45,6 +52,16 @@
             "args": [
                 "-Command",
                 "Copy-Item -Path '%DIR%/build/%DOCFILE%.pdf' -Destination '%DIR%/%DOCFILE%.pdf'; Copy-Item -Path '%DIR%/build/%DOCFILE%.synctex.gz' -Destination '%DIR%/%DOCFILE%.synctex.gz'"
+            ],
+            "env": {}
+        },
+        {
+            "name": "copiarPDF_mac",
+            "command": "cp",
+            "args": [
+                "%DIR%/build/%DOCFILE%.pdf",
+                "%DIR%/build/%DOCFILE%.synctex.gz",
+                "%DIR%/"
             ],
             "env": {}
         }
